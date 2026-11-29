@@ -9,6 +9,31 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+try:
+    from tests.expected_counts import (
+        CANDIDATE_TOTAL,
+        FINAL_TOTAL,
+        FINAL_LABELED,
+        FINAL_POSITIVES,
+        FINAL_NEGATIVES,
+        FINAL_AMBIGUOUS,
+        FINAL_NEW_TOTAL,
+        FINAL_NEW_POSITIVES,
+        FINAL_NEW_NEGATIVES,
+    )
+except ImportError:
+    from expected_counts import (
+        CANDIDATE_TOTAL,
+        FINAL_TOTAL,
+        FINAL_LABELED,
+        FINAL_POSITIVES,
+        FINAL_NEGATIVES,
+        FINAL_AMBIGUOUS,
+        FINAL_NEW_TOTAL,
+        FINAL_NEW_POSITIVES,
+        FINAL_NEW_NEGATIVES,
+    )
+
 RESOLVED_PATH    = Path("data/processed/structures_resolved.csv")
 PARENTS_PATH     = Path("data/processed/parents_candidate.csv")
 FINAL_PARENTS_PATH = Path("data/processed/parents_final.csv")
@@ -132,6 +157,9 @@ def test_tetrabamate_excluded(full_resolved_df):
 
 def test_parents_candidate_integrity(in_scope_resolved_df, parents_df):
     """parents_candidate.csv has one row per in-scope drug with no duplicate ltkb_id."""
+    assert len(parents_df) == CANDIDATE_TOTAL, (
+        f"Expected {CANDIDATE_TOTAL} rows in parents_candidate.csv, got {len(parents_df)}"
+    )
     assert len(parents_df) == len(in_scope_resolved_df), (
         f"Mismatch: parents_candidate has {len(parents_df)} rows, in_scope has {len(in_scope_resolved_df)}"
     )
@@ -201,8 +229,8 @@ def test_valproic_acid_present_divalproex_absent(final_parents_df):
 
 
 def test_parents_final_counts_and_integrity(final_parents_df):
-    """Step 6 corrections yield exactly 1,092 rows with expected label counts."""
-    assert len(final_parents_df) == 1092, f"Expected 1092 rows, got {len(final_parents_df)}"
+    """Step 6 corrections yield expected total, labeled, ambiguous, and new-v2 counts."""
+    assert len(final_parents_df) == FINAL_TOTAL, f"Expected {FINAL_TOTAL} rows, got {len(final_parents_df)}"
     assert final_parents_df["ltkb_id"].nunique() == len(final_parents_df), \
         "Duplicate ltkb_id found"
     assert final_parents_df["connectivity_key"].notna().all(), "Null connectivity_key found"
@@ -210,9 +238,15 @@ def test_parents_final_counts_and_integrity(final_parents_df):
     pos   = (final_parents_df["label"] == 1).sum()
     neg   = (final_parents_df["label"] == 0).sum()
     ambig = final_parents_df["label"].isna().sum()
-    assert pos   == 510, f"Expected 510 positives, got {pos}"
-    assert neg   == 275, f"Expected 275 negatives, got {neg}"
-    assert ambig == 307, f"Expected 307 ambiguous, got {ambig}"
+    assert pos + neg == FINAL_LABELED, f"Expected {FINAL_LABELED} labeled, got {pos + neg}"
+    assert pos   == FINAL_POSITIVES, f"Expected {FINAL_POSITIVES} positives, got {pos}"
+    assert neg   == FINAL_NEGATIVES, f"Expected {FINAL_NEGATIVES} negatives, got {neg}"
+    assert ambig == FINAL_AMBIGUOUS, f"Expected {FINAL_AMBIGUOUS} ambiguous, got {ambig}"
+
+    new_df = final_parents_df[final_parents_df["is_new_v2"] == True]
+    assert len(new_df) == FINAL_NEW_TOTAL, f"Expected {FINAL_NEW_TOTAL} is_new_v2 rows, got {len(new_df)}"
+    assert (new_df["label"] == 1).sum() == FINAL_NEW_POSITIVES
+    assert (new_df["label"] == 0).sum() == FINAL_NEW_NEGATIVES
 
 
 def test_no_row_with_mw_above_1000(final_parents_df):

@@ -236,7 +236,7 @@ def main():
     df_res = pd.read_csv(RESOLVED_PATH)
     in_scope_df = df_res[df_res["in_scope"] == True].copy().reset_index(drop=True)
     print(f"Loaded {len(in_scope_df)} in-scope rows from {RESOLVED_PATH}")
-    assert len(in_scope_df) == 1167, f"Expected 1,167 in-scope rows, got {len(in_scope_df)}"
+    assert len(in_scope_df) == 1166, f"Expected 1,166 in-scope rows, got {len(in_scope_df)}"
 
     overrides = load_overrides()
     print(f"Loaded {len(overrides)} parent overrides: {list(overrides.keys())}")
@@ -286,7 +286,7 @@ def main():
         records.append(rec)
 
     df_parents = pd.DataFrame(records)
-    assert len(df_parents) == 1167, f"Expected 1,167 output rows, got {len(df_parents)}"
+    assert len(df_parents) == 1166, f"Expected 1,166 output rows, got {len(df_parents)}"
     assert df_parents["ltkb_id"].duplicated().sum() == 0, "Duplicate ltkb_id found!"
 
     # Save data/processed/parents_candidate.csv

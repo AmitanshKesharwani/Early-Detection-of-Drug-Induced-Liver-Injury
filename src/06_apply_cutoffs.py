@@ -59,7 +59,6 @@ HEAVY_REVIEW       = PROCESSED / "review6_heavy_dropped.csv"
 CONFLICT_REVIEW    = PROCESSED / "review6_label_conflicts.csv"
 COLLAPSED_REVIEW   = PROCESSED / "review6_collapsed.csv"
 MIXED_NEW_OLD_REVIEW = PROCESSED / "review6b_new_old_mixed_groups.csv"
-DUP_COMPARE_REVIEW = PROCESSED / "review6c_dup_groups_notaut_vs_taut.csv"
 
 
 # ---------------------------------------------------------------------------
@@ -121,72 +120,27 @@ print(f"Groups under taut   keys: {n_taut}")
 # Identify added, removed, changed-membership groups
 all_notaut_ids = set(grps_notaut)
 all_taut_ids   = set(grps_taut)
-only_notaut    = all_notaut_ids - all_taut_ids   # group exists under notaut only
-only_taut      = all_taut_ids  - all_notaut_ids  # group exists under taut only
-both_id_sets   = all_notaut_ids & all_taut_ids    # same membership in both
+only_notaut    = all_notaut_ids - all_taut_ids
+only_taut      = all_taut_ids  - all_notaut_ids
+both_id_sets   = all_notaut_ids & all_taut_ids
 
-# Build review CSV
-review_rows = []
-for id_set in sorted(both_id_sets, key=lambda s: sorted(s)):
-    nk, n_names = grps_notaut[id_set]
-    tk, t_names = grps_taut[id_set]
-    same_m = (n_names == t_names)
-    key_diff = (nk != tk)
-    for ver, key_str, names in [("notaut", nk, n_names), ("taut", tk, t_names)]:
-        review_rows.append({
-            "version": ver,
-            "ckey": key_str,
-            "members": " | ".join(names),
-            "same_membership": same_m,
-            "key_string_differs": key_diff,
-        })
+# NOTE: review6c_dup_groups_notaut_vs_taut.csv is written by 06b_tautomer_diagnostic.py only.
+# Count each group once (by its frozenset of ltkb_ids) to avoid double-counting pairs
+# whose key string differs between versions.
+n_same_key    = sum(1 for ids in both_id_sets if grps_notaut[ids][0] == grps_taut[ids][0])
+n_differ_key  = sum(1 for ids in both_id_sets if grps_notaut[ids][0] != grps_taut[ids][0])
+n_only_n      = len(only_notaut)
+n_only_t      = len(only_taut)
+total_groups  = len(all_notaut_ids | all_taut_ids)   # union of groups by member-set
 
-for id_set in sorted(only_notaut, key=lambda s: sorted(s)):
-    nk, n_names = grps_notaut[id_set]
-    review_rows.append({
-        "version": "notaut",
-        "ckey": nk,
-        "members": " | ".join(n_names),
-        "same_membership": False,
-        "key_string_differs": True,
-    })
-
-for id_set in sorted(only_taut, key=lambda s: sorted(s)):
-    tk, t_names = grps_taut[id_set]
-    review_rows.append({
-        "version": "taut",
-        "ckey": tk,
-        "members": " | ".join(t_names),
-        "same_membership": False,
-        "key_string_differs": True,
-    })
-
-pd.DataFrame(review_rows).to_csv(DUP_COMPARE_REVIEW, index=False)
-print(f"Saved -> review6c_dup_groups_notaut_vs_taut.csv")
-
-# Count combinations
-rev_df = pd.DataFrame(review_rows)
-# De-duplicate to group level
-group_level = rev_df.drop_duplicates(subset=["ckey","version"])
-# Count unique groups (by member set)
-unique_groups = rev_df.drop_duplicates(subset=["members","same_membership","key_string_differs"]) \
-                       .groupby(["same_membership","key_string_differs"]).size()
 print(f"\nGroup membership comparison (each group counted once):")
-# Count by (same_membership, key_string_differs) at the group level not row level
-# Use the notaut entry for all groups that exist under both, plus any only-notaut/only-taut
-seen = set()
-combos = {}
-for _, r in rev_df.iterrows():
-    key = (r["ckey"], r["same_membership"], r["key_string_differs"])
-    if key not in seen:
-        seen.add(key)
-        combo = (r["same_membership"], r["key_string_differs"])
-        combos[combo] = combos.get(combo, 0) + 1
-
-total_groups = sum(combos.values())
-print(f"  Total unique groups (one entry per group): {total_groups}")
-for (sm, kd), cnt in sorted(combos.items()):
-    print(f"  same_membership={sm}, key_string_differs={kd}: {cnt} group(s)")
+print(f"  Total distinct groups              : {total_groups}")
+print(f"  same_membership=True, key_string_differs=False: {n_same_key} group(s)")
+print(f"  same_membership=True, key_string_differs=True : {n_differ_key} group(s)")
+if n_only_n:
+    print(f"  Groups present under notaut only   : {n_only_n}")
+if n_only_t:
+    print(f"  Groups present under taut only     : {n_only_t}")
 
 # STOP only if a group is added, removed, or has different members
 # (same membership, different key string is acceptable)
@@ -451,11 +405,11 @@ n_neg   = int((df["label"] == 0).sum())
 n_ambig = int(df["label"].isna().sum())
 n_labeled = n_pos + n_neg
 
-if n_out != 1092:
-    print(f"STOP: expected 1092 rows out, got {n_out}")
+if n_out != 1091:
+    print(f"STOP: expected 1091 rows out, got {n_out}")
     sys.exit(1)
-if n_pos != 510:
-    print(f"STOP: expected 510 positives, got {n_pos}")
+if n_pos != 509:
+    print(f"STOP: expected 509 positives, got {n_pos}")
     sys.exit(1)
 if n_neg != 275:
     print(f"STOP: expected 275 negatives, got {n_neg}")
@@ -463,7 +417,7 @@ if n_neg != 275:
 if n_ambig != 307:
     print(f"STOP: expected 307 ambiguous, got {n_ambig}")
     sys.exit(1)
-print("[PASS] Row and label counts correct (1092 total, 510 pos, 275 neg, 307 ambig)")
+print("[PASS] Row and label counts correct (1091 total, 509 pos, 275 neg, 307 ambig)")
 
 # ---------------------------------------------------------------------------
 # 9. Write output

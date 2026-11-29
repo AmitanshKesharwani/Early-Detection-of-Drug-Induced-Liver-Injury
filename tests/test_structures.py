@@ -16,6 +16,25 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+try:
+    from tests.expected_counts import (
+        RAW_TOTAL,
+        RAW_LABELED,
+        RAW_POSITIVES,
+        RAW_NEGATIVES,
+        RAW_AMBIGUOUS,
+        EXCLUSIONS_TOTAL,
+    )
+except ImportError:
+    from expected_counts import (
+        RAW_TOTAL,
+        RAW_LABELED,
+        RAW_POSITIVES,
+        RAW_NEGATIVES,
+        RAW_AMBIGUOUS,
+        EXCLUSIONS_TOTAL,
+    )
+
 RAW_PATH = Path("data/processed/structures_raw.csv")
 RESOLVED_PATH = Path("data/processed/structures_resolved.csv")
 FAILURES_PATH = Path("data/processed/pubchem_failures.csv")
@@ -42,13 +61,13 @@ def exclusions_df():
 
 
 def test_row_counts(raw_df, resolved_df):
-    """Both raw and resolved tables must have exactly 1,336 rows (982 labeled, 354 ambiguous)."""
+    """Both raw and resolved tables must have expected row counts."""
     for name, df in [("raw", raw_df), ("resolved", resolved_df)]:
-        assert len(df) == 1336, f"{name}: expected 1,336 rows, got {len(df)}"
+        assert len(df) == RAW_TOTAL, f"{name}: expected {RAW_TOTAL} rows, got {len(df)}"
         labeled_count = (df["source"] == "labeled").sum()
         ambiguous_count = (df["source"] == "ambiguous").sum()
-        assert labeled_count == 982, f"{name}: expected 982 labeled, got {labeled_count}"
-        assert ambiguous_count == 354, f"{name}: expected 354 ambiguous, got {ambiguous_count}"
+        assert labeled_count == RAW_LABELED, f"{name}: expected {RAW_LABELED} labeled, got {labeled_count}"
+        assert ambiguous_count == RAW_AMBIGUOUS, f"{name}: expected {RAW_AMBIGUOUS} ambiguous, got {ambiguous_count}"
 
 
 def test_no_duplicate_ltkb_id(raw_df, resolved_df):
@@ -67,9 +86,9 @@ def test_preserved_labels(raw_df, resolved_df):
         positives = (labeled_df["label"] == 1).sum()
         negatives = (labeled_df["label"] == 0).sum()
 
-        assert positives == 568, f"{name}: expected 568 positives, got {positives}"
-        assert negatives == 414, f"{name}: expected 414 negatives, got {negatives}"
-        assert positives + negatives == 982, f"{name}: labeled sum must equal 982"
+        assert positives == RAW_POSITIVES, f"{name}: expected {RAW_POSITIVES} positives, got {positives}"
+        assert negatives == RAW_NEGATIVES, f"{name}: expected {RAW_NEGATIVES} negatives, got {negatives}"
+        assert positives + negatives == RAW_LABELED, f"{name}: labeled sum must equal {RAW_LABELED}"
         assert ambiguous_df["label"].isna().all(), f"{name}: ambiguous must have null/blank labels"
 
 
@@ -84,7 +103,10 @@ def test_scope_exclusions_integrity(resolved_df, exclusions_df):
     missing_ids = set(exclusions_df["ltkb_id"]) - resolved_ids
     assert not missing_ids, f"Exclusion IDs not in structures_resolved: {missing_ids}"
 
-    # in_scope == False count matches len(exclusions_df)
+    # in_scope == False count matches len(exclusions_df) == EXCLUSIONS_TOTAL
+    assert len(exclusions_df) == EXCLUSIONS_TOTAL, (
+        f"Expected {EXCLUSIONS_TOTAL} exclusions, got {len(exclusions_df)}"
+    )
     excluded_count_in_resolved = (~resolved_df["in_scope"]).sum()
     assert excluded_count_in_resolved == len(exclusions_df), (
         f"Mismatched exclusion count: {excluded_count_in_resolved} vs {len(exclusions_df)}"
@@ -138,12 +160,12 @@ def test_aliases_csv(aliases_df):
 
 
 def test_resolved_row_count_and_labels(resolved_df):
-    """structures_resolved.csv must have 1,336 rows, 568 positives, 414 negatives."""
-    assert len(resolved_df) == 1336, f"Expected 1,336 rows, got {len(resolved_df)}"
+    """structures_resolved.csv must have expected total, positive, and negative counts."""
+    assert len(resolved_df) == RAW_TOTAL, f"Expected {RAW_TOTAL} rows, got {len(resolved_df)}"
     positives = (resolved_df["label"] == 1).sum()
     negatives = (resolved_df["label"] == 0).sum()
-    assert positives == 568, f"Expected 568 positives, got {positives}"
-    assert negatives == 414, f"Expected 414 negatives, got {negatives}"
+    assert positives == RAW_POSITIVES, f"Expected {RAW_POSITIVES} positives, got {positives}"
+    assert negatives == RAW_NEGATIVES, f"Expected {RAW_NEGATIVES} negatives, got {negatives}"
 
 
 def test_biologics_excluded(resolved_df):
@@ -160,6 +182,7 @@ def test_biologics_excluded(resolved_df):
         "Lanthanum carbonate",
         "Perflutren",
         "Tetrabamate",
+        "Colestipol hydrochloride",
     ]
     for name in excluded_targets:
         match = resolved_df[resolved_df["drug_name"] == name]

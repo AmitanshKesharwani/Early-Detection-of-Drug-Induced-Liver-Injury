@@ -188,7 +188,7 @@ def main():
         "Erythropoietin", "Heparin sodium", "Polidocanol", "Pentosan polysulfate sodium",
         "Aprotinin", "Lepirudin", "Dasiglucagon hydrochloride", "Dalbavancin hydrochloride",
         "Epoetin alfa", "Interferon alfa-2b", "Colistimethate sodium", "Urofollitropin",
-        "Eptifibatide", "Pentagastrin"
+        "Eptifibatide", "Pentagastrin", "Colestipol hydrochloride"
     }
     # Still not_found in df_res (excluding Verteporfin which has its own mixture category)
     still_not_found = set(df_res[df_res["smiles"].isna()]["drug_name"]) - mixture_names
@@ -234,6 +234,11 @@ def main():
                 custom_notes.append("PubChem returned a partial record; real molecule is a polypeptide or protein")
             elif name in {"Eptifibatide", "Pentagastrin"}:
                 custom_notes.append("peptide of 5 or more residues below 1000 Da; the weight rule cannot catch it")
+            elif name == "Colestipol hydrochloride":
+                custom_notes.append(
+                    "polymeric bile acid sequestrant (like cholestyramine and colesevelam, already excluded); "
+                    "PubChem returned a small amine fragment whose Morgan fingerprint is identical to Trientine's"
+                )
 
         if reasons:
             primary = reasons[0]
