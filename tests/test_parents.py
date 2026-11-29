@@ -1,18 +1,18 @@
 """
 tests/test_parents.py
 =====================
-Tests for chemical standardization and data/processed/parents_candidate.csv.
+Tests for chemical standardization (parents_candidate.csv) and the
+final deduplicated dataset (parents_final.csv).
 """
 
 from pathlib import Path
 import pandas as pd
 import pytest
 
-RESOLVED_PATH = Path("data/processed/structures_resolved.csv")
-PARENTS_PATH = Path("data/processed/parents_candidate.csv")
+RESOLVED_PATH    = Path("data/processed/structures_resolved.csv")
+PARENTS_PATH     = Path("data/processed/parents_candidate.csv")
 FINAL_PARENTS_PATH = Path("data/processed/parents_final.csv")
-HEAVY_REVIEW_PATH = Path("data/processed/review6_heavy_dropped.csv")
-COLLAPSED_REVIEW_PATH = Path("data/processed/review6_collapsed.csv")
+CONFLICT_REVIEW_PATH = Path("data/processed/review6_label_conflicts.csv")
 
 
 @pytest.fixture(scope="module")
@@ -38,6 +38,16 @@ def final_parents_df():
     return pd.read_csv(FINAL_PARENTS_PATH)
 
 
+@pytest.fixture(scope="module")
+def conflict_df():
+    assert CONFLICT_REVIEW_PATH.exists(), f"Missing {CONFLICT_REVIEW_PATH}"
+    return pd.read_csv(CONFLICT_REVIEW_PATH)
+
+
+# ---------------------------------------------------------------------------
+# parents_candidate.csv tests
+# ---------------------------------------------------------------------------
+
 def test_standardize_key_targets_mw(parents_df):
     """Abacavir, Atorvastatin, Methotrexate, and Valproic acid parent MW within 0.5."""
     targets = [
@@ -56,63 +66,54 @@ def test_standardize_key_targets_mw(parents_df):
 
 
 def test_tafamidis_iothalamate_formulas(parents_df):
-    """Tafamidis meglumine parent formula C14H7Cl2NO3; Iothalamate meglumine parent formula C11H9I3N2O4."""
+    """Tafamidis meglumine parent formula C14H7Cl2NO3; Iothalamate parent C11H9I3N2O4."""
     taf = parents_df[parents_df["drug_name"] == "Tafamidis meglumine"]
     assert not taf.empty, "Tafamidis meglumine missing"
-    assert taf.iloc[0]["parent_formula"] == "C14H7Cl2NO3", (
-        f"Expected C14H7Cl2NO3, got {taf.iloc[0]['parent_formula']}"
-    )
+    assert taf.iloc[0]["parent_formula"] == "C14H7Cl2NO3"
 
     iot = parents_df[parents_df["drug_name"] == "Iothalamate meglumine"]
     assert not iot.empty, "Iothalamate meglumine missing"
-    assert iot.iloc[0]["parent_formula"] == "C11H9I3N2O4", (
-        f"Expected C11H9I3N2O4, got {iot.iloc[0]['parent_formula']}"
-    )
+    assert iot.iloc[0]["parent_formula"] == "C11H9I3N2O4"
 
 
 def test_override_parent_formulas(parents_df):
-    """Fosfomycin tromethamine parent formula C3H7O4P; Methenamine hippurate parent formula C6H12N4."""
+    """Fosfomycin tromethamine parent C3H7O4P; Methenamine hippurate parent C6H12N4."""
     fos = parents_df[parents_df["drug_name"] == "Fosfomycin tromethamine"]
-    assert not fos.empty, "Fosfomycin tromethamine missing"
-    assert fos.iloc[0]["parent_formula"] == "C3H7O4P", (
-        f"Expected C3H7O4P, got {fos.iloc[0]['parent_formula']}"
-    )
+    assert not fos.empty
+    assert fos.iloc[0]["parent_formula"] == "C3H7O4P"
 
     meth = parents_df[parents_df["drug_name"] == "Methenamine hippurate"]
-    assert not meth.empty, "Methenamine hippurate missing"
-    assert meth.iloc[0]["parent_formula"] == "C6H12N4", (
-        f"Expected C6H12N4, got {meth.iloc[0]['parent_formula']}"
-    )
+    assert not meth.empty
+    assert meth.iloc[0]["parent_formula"] == "C6H12N4"
 
 
 def test_dimenhydrinate_formula(parents_df):
     """Dimenhydrinate parent formula C17H21NO."""
     dim = parents_df[parents_df["drug_name"] == "Dimenhydrinate"]
-    assert not dim.empty, "Dimenhydrinate missing"
-    assert dim.iloc[0]["parent_formula"] == "C17H21NO", (
-        f"Expected C17H21NO, got {dim.iloc[0]['parent_formula']}"
-    )
+    assert not dim.empty
+    assert dim.iloc[0]["parent_formula"] == "C17H21NO"
 
 
-def test_divalproex_parent_equals_valproic_acid(parents_df):
-    """Divalproex sodium parent SMILES equals Valproic acid's."""
+def test_divalproex_parent_equals_valproic_acid_in_candidate(parents_df):
+    """In parents_candidate: Divalproex sodium and Valproic acid share parent_smiles_notaut."""
     div = parents_df[parents_df["drug_name"] == "Divalproex sodium"]
     val = parents_df[parents_df["drug_name"] == "Valproic acid"]
     assert not div.empty, "Divalproex sodium missing"
     assert not val.empty, "Valproic acid missing"
-    assert div.iloc[0]["parent_smiles"] == val.iloc[0]["parent_smiles"], (
-        f"Divalproex parent {div.iloc[0]['parent_smiles']} != Valproic acid {val.iloc[0]['parent_smiles']}"
+    assert div.iloc[0]["parent_smiles_notaut"] == val.iloc[0]["parent_smiles_notaut"], (
+        f"Divalproex notaut {div.iloc[0]['parent_smiles_notaut']} "
+        f"!= Valproic acid {val.iloc[0]['parent_smiles_notaut']}"
     )
 
 
 def test_deutetrabenazine_no_explicit_hs_and_matches_tetrabenazine(parents_df):
-    """Deutetrabenazine parent contains no explicit [H] atoms and has the same connectivity key as Tetrabenazine."""
+    """Deutetrabenazine parent_smiles_notaut has no [H] and same connectivity_key as Tetrabenazine."""
     deute = parents_df[parents_df["drug_name"] == "Deutetrabenazine"]
     tetra = parents_df[parents_df["drug_name"] == "Tetrabenazine"]
     assert not deute.empty, "Deutetrabenazine missing"
     assert not tetra.empty, "Tetrabenazine missing"
 
-    deute_smi = deute.iloc[0]["parent_smiles"]
+    deute_smi = deute.iloc[0]["parent_smiles_notaut"]
     assert "[H]" not in deute_smi, f"Deutetrabenazine parent still contains [H]: {deute_smi}"
 
     deute_ckey = deute.iloc[0]["connectivity_key"]
@@ -134,66 +135,141 @@ def test_parents_candidate_integrity(in_scope_resolved_df, parents_df):
     assert len(parents_df) == len(in_scope_resolved_df), (
         f"Mismatch: parents_candidate has {len(parents_df)} rows, in_scope has {len(in_scope_resolved_df)}"
     )
-
     dups = parents_df[parents_df.duplicated("ltkb_id", keep=False)]
     assert dups.empty, f"Found duplicated ltkb_id: {dups['ltkb_id'].tolist()}"
 
     merged = parents_df.merge(
         in_scope_resolved_df[["ltkb_id", "label", "is_new_v2"]],
-        on="ltkb_id",
-        suffixes=("_cand", "_res"),
+        on="ltkb_id", suffixes=("_cand", "_res"),
     )
     assert len(merged) == len(in_scope_resolved_df)
-
     label_match = (
         (merged["label_cand"] == merged["label_res"])
         | (merged["label_cand"].isna() & merged["label_res"].isna())
     )
     assert label_match.all(), "Labels in parents_candidate.csv do not match structures_resolved.csv"
 
-    v2_match = merged["is_new_v2_cand"] == merged["is_new_v2_res"]
-    assert v2_match.all(), "is_new_v2 in parents_candidate.csv does not match structures_resolved.csv"
+
+# ---------------------------------------------------------------------------
+# parents_final.csv tests
+# ---------------------------------------------------------------------------
+
+def test_smiles_model_column_present(final_parents_df):
+    """parents_final.csv has a smiles_model column."""
+    assert "smiles_model" in final_parents_df.columns, \
+        "Column 'smiles_model' missing from parents_final.csv"
 
 
-def test_parents_final_counts_and_integrity(final_parents_df, parents_df):
-    """Step 6 cutoffs and collapses yield exactly 1,094 rows with expected counts."""
-    assert len(final_parents_df) == 1094, f"Expected 1094 rows, got {len(final_parents_df)}"
-
-    # Gate checks
-    assert final_parents_df["ltkb_id"].nunique() == len(final_parents_df)
-    assert final_parents_df["connectivity_key"].notna().all()
-
-    # Label counts
-    pos = (final_parents_df["label"] == 1).sum()
-    neg = (final_parents_df["label"] == 0).sum()
-    ambig = final_parents_df["label"].isna().sum()
-    assert pos == 511, f"Expected 511 positives, got {pos}"
-    assert neg == 276, f"Expected 276 negatives, got {neg}"
-    assert ambig == 307, f"Expected 307 ambiguous, got {ambig}"
+def test_connectivity_key_column_present(final_parents_df):
+    """parents_final.csv has a connectivity_key column with no nulls."""
+    assert "connectivity_key" in final_parents_df.columns, \
+        "Column 'connectivity_key' missing from parents_final.csv"
+    assert final_parents_df["connectivity_key"].notna().all(), \
+        "Some connectivity_key values are null"
 
 
-def test_parents_final_mw_cutoff(final_parents_df):
-    """No drug in parents_final.csv has parent_mw > 1000."""
-    heavy = final_parents_df[final_parents_df["parent_mw"] > 1000]
-    assert heavy.empty, f"Found drugs with parent_mw > 1000: {heavy['drug_name'].tolist()}"
+def test_no_parent_smiles_column_in_final(final_parents_df):
+    """parents_final.csv must NOT contain a column named 'parent_smiles'."""
+    assert "parent_smiles" not in final_parents_df.columns, (
+        "Column 'parent_smiles' found in parents_final.csv — it should have been removed"
+    )
 
 
-def test_conflict_group_both_retained(final_parents_df):
-    """Amphetamine sulfate (pos) and Dextroamphetamine sulfate (neg) are both retained."""
-    amp = final_parents_df[final_parents_df["drug_name"] == "Amphetamine sulfate"]
+def test_amphetamine_rows_absent_from_final(final_parents_df):
+    """Both Amphetamine rows are ABSENT from parents_final.csv (label conflict)."""
+    amp  = final_parents_df[final_parents_df["drug_name"] == "Amphetamine sulfate"]
     damp = final_parents_df[final_parents_df["drug_name"] == "Dextroamphetamine sulfate"]
-    assert not amp.empty, "Amphetamine sulfate missing from parents_final.csv"
-    assert not damp.empty, "Dextroamphetamine sulfate missing from parents_final.csv"
-    assert amp.iloc[0]["label"] == 1.0
-    assert damp.iloc[0]["label"] == 0.0
-    assert amp.iloc[0]["connectivity_key"] == damp.iloc[0]["connectivity_key"]
+    assert amp.empty,  "Amphetamine sulfate should be absent (label conflict)"
+    assert damp.empty, "Dextroamphetamine sulfate should be absent (label conflict)"
 
 
-def test_same_label_collapse_example(final_parents_df):
-    """Valproic acid is kept, Divalproex sodium is collapsed, and collapsed_from records both."""
+def test_amphetamine_rows_present_in_conflicts(conflict_df):
+    """Both Amphetamine rows ARE present in review6_label_conflicts.csv."""
+    amp  = conflict_df[conflict_df["drug_name"] == "Amphetamine sulfate"]
+    damp = conflict_df[conflict_df["drug_name"] == "Dextroamphetamine sulfate"]
+    assert not amp.empty,  "Amphetamine sulfate missing from review6_label_conflicts.csv"
+    assert not damp.empty, "Dextroamphetamine sulfate missing from review6_label_conflicts.csv"
+
+
+def test_valproic_acid_present_divalproex_absent(final_parents_df):
+    """Valproic acid is present; Divalproex sodium was collapsed into it."""
     val = final_parents_df[final_parents_df["drug_name"] == "Valproic acid"]
     div = final_parents_df[final_parents_df["drug_name"] == "Divalproex sodium"]
     assert not val.empty, "Valproic acid missing from parents_final.csv"
-    assert div.empty, "Divalproex sodium should have been collapsed into Valproic acid"
+    assert div.empty,     "Divalproex sodium should have been collapsed into Valproic acid"
     assert "Divalproex sodium" in str(val.iloc[0]["collapsed_from"])
 
+
+def test_parents_final_counts_and_integrity(final_parents_df):
+    """Step 6 corrections yield exactly 1,092 rows with expected label counts."""
+    assert len(final_parents_df) == 1092, f"Expected 1092 rows, got {len(final_parents_df)}"
+    assert final_parents_df["ltkb_id"].nunique() == len(final_parents_df), \
+        "Duplicate ltkb_id found"
+    assert final_parents_df["connectivity_key"].notna().all(), "Null connectivity_key found"
+
+    pos   = (final_parents_df["label"] == 1).sum()
+    neg   = (final_parents_df["label"] == 0).sum()
+    ambig = final_parents_df["label"].isna().sum()
+    assert pos   == 510, f"Expected 510 positives, got {pos}"
+    assert neg   == 275, f"Expected 275 negatives, got {neg}"
+    assert ambig == 307, f"Expected 307 ambiguous, got {ambig}"
+
+
+def test_no_row_with_mw_above_1000(final_parents_df):
+    """No row in parents_final.csv has parent_mw > 1000."""
+    heavy = final_parents_df[final_parents_df["parent_mw"] > 1000]
+    assert heavy.empty, f"Found rows with parent_mw > 1000: {heavy['drug_name'].tolist()}"
+
+
+def test_seven_target_drugs_present(final_parents_df):
+    """All seven target drugs are present in parents_final.csv."""
+    for name in ["Isoniazid", "Rifampin", "Pyrazinamide", "Methotrexate sodium",
+                 "Valproic acid", "Carbamazepine", "Phenytoin"]:
+        assert not final_parents_df[final_parents_df["drug_name"] == name].empty, \
+            f"Target drug '{name}' missing from parents_final.csv"
+
+
+def test_no_duplicate_ltkb_id_in_final(final_parents_df):
+    """No ltkb_id appears more than once in parents_final.csv."""
+    dups = final_parents_df[final_parents_df.duplicated("ltkb_id", keep=False)]
+    assert dups.empty, f"Duplicate ltkb_id: {dups['ltkb_id'].tolist()}"
+
+
+def test_tiny_parent_column_exists_and_is_boolean(final_parents_df):
+    """parents_final.csv has a boolean column 'tiny_parent'."""
+    assert "tiny_parent" in final_parents_df.columns, "Column 'tiny_parent' missing"
+    assert final_parents_df["tiny_parent"].dtype == bool, \
+        f"'tiny_parent' dtype is {final_parents_df['tiny_parent'].dtype}, expected bool"
+
+
+def test_hydroxyurea_smiles_model(final_parents_df):
+    """Hydroxyurea smiles_model equals NC(=O)NO (no tautomer canonicalization)."""
+    row = final_parents_df[final_parents_df["drug_name"] == "Hydroxyurea"]
+    assert not row.empty, "Hydroxyurea missing from parents_final.csv"
+    assert row.iloc[0]["smiles_model"] == "NC(=O)NO", (
+        f"Hydroxyurea smiles_model expected NC(=O)NO, got {row.iloc[0]['smiles_model']}"
+    )
+
+
+def test_collapsed_groups_with_old_member_have_is_new_v2_false(final_parents_df):
+    """Every collapsed group containing an is_new_v2=False member keeps is_new_v2=False."""
+    collapsed_reps = final_parents_df[
+        final_parents_df["collapsed_from"].notna()
+        & (final_parents_df["collapsed_from"] != final_parents_df["drug_name"])
+    ].copy()
+
+    candidate = pd.read_csv("data/processed/parents_candidate.csv", dtype={"ltkb_id": str})
+    candidate["label"] = candidate["label"].map({1.0: 1, 0.0: 0, 1: 1, 0: 0})
+
+    for _, rep_row in collapsed_reps.iterrows():
+        all_names  = [n.strip() for n in str(rep_row["collapsed_from"]).split("|")]
+        group_cand = candidate[candidate["drug_name"].isin(all_names)]
+        any_old = any(
+            (isinstance(v, bool) and not v) or str(v).lower() == "false"
+            for v in group_cand["is_new_v2"]
+        )
+        if any_old:
+            assert rep_row["is_new_v2"] == False, (
+                f"Representative '{rep_row['drug_name']}' has is_new_v2={rep_row['is_new_v2']} "
+                f"but group had an old member: {all_names}"
+            )

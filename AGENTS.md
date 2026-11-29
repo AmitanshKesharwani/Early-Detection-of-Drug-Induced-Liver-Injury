@@ -25,6 +25,8 @@ Goal: predict DILI concern for a drug from its chemical structure (Objective 1).
 - Add assertions for gate checks (no duplicates, no drug on both sides of a split, expected counts).
 - Do not add dependencies without telling me why.
 - Do not commit until I say a step passed.
+- Always run Python through the project virtual environment: .\.venv\Scripts\python.exe
+- If a decision is needed that is not already in PLAN.md or DECISIONS.md, STOP and ask me. Never choose defaults yourself and never continue after asking a question until I answer in this chat.
 
 ## Stack and layout
 Python 3.12, pandas, numpy, scikit-learn, rdkit, lightgbm, shap, requests, matplotlib, pytest.
