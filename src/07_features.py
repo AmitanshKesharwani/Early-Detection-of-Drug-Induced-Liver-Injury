@@ -43,6 +43,9 @@ from rdkit.Chem import MACCSkeys, Descriptors, rdFingerprintGenerator
 PROCESSED = Path("data/processed")
 FINAL     = PROCESSED / "parents_final.csv"
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from expected_counts import FINAL_TOTAL
+
 # ---------------------------------------------------------------------------
 # 0. Load input – only ltkb_id and smiles_model
 # ---------------------------------------------------------------------------
@@ -54,7 +57,7 @@ source = pd.read_csv(FINAL, dtype={"ltkb_id": str},
 # Labels are deliberately NOT loaded here.
 n_drugs = len(source)
 print(f"Input rows: {n_drugs}")
-assert n_drugs == 1091, f"Expected 1091 rows, got {n_drugs}"
+assert n_drugs == FINAL_TOTAL, f"Expected {FINAL_TOTAL} rows, got {n_drugs}"
 
 # SHA-256 of parents_final.csv
 sha256 = hashlib.sha256(FINAL.read_bytes()).hexdigest()
@@ -184,7 +187,7 @@ for fname in ["features_morgan.csv", "features_maccs.csv", "features_descriptors
     order_ok = ids.reset_index(drop=True).equals(final_ids.reset_index(drop=True))
     rc_rows.append({"file": fname, "n_rows": n, "ltkb_id_order_matches": order_ok})
     print(f"  {fname}: {n} rows, ltkb_id order matches parents_final = {order_ok}")
-    assert n == 1091,       f"FAIL: {fname} has {n} rows, expected 1091"
+    assert n == FINAL_TOTAL, f"FAIL: {fname} has {n} rows, expected {FINAL_TOTAL}"
     assert order_ok,        f"FAIL: {fname} ltkb_id order does not match parents_final.csv"
 
 pd.DataFrame(rc_rows).to_csv(PROCESSED / "review7_rowcounts.csv", index=False)

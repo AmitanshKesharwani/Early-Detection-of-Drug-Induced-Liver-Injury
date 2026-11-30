@@ -101,8 +101,8 @@ def test_tafamidis_iothalamate_formulas(parents_df):
     assert iot.iloc[0]["parent_formula"] == "C11H9I3N2O4"
 
 
-def test_override_parent_formulas(parents_df):
-    """Fosfomycin tromethamine parent C3H7O4P; Methenamine hippurate parent C6H12N4."""
+def test_override_parent_formulas(parents_df, final_parents_df):
+    """Fosfomycin tromethamine C3H7O4P; Methenamine hippurate C6H12N4; Cysteamine bitartrate C2H7NS."""
     fos = parents_df[parents_df["drug_name"] == "Fosfomycin tromethamine"]
     assert not fos.empty
     assert fos.iloc[0]["parent_formula"] == "C3H7O4P"
@@ -110,6 +110,14 @@ def test_override_parent_formulas(parents_df):
     meth = parents_df[parents_df["drug_name"] == "Methenamine hippurate"]
     assert not meth.empty
     assert meth.iloc[0]["parent_formula"] == "C6H12N4"
+
+    cys_cand = parents_df[parents_df["drug_name"] == "Cysteamine bitartrate"]
+    assert not cys_cand.empty
+    assert cys_cand.iloc[0]["parent_formula"] == "C2H7NS"
+
+    cys_final = final_parents_df[final_parents_df["drug_name"] == "Cysteamine bitartrate"]
+    assert not cys_final.empty
+    assert cys_final.iloc[0]["parent_formula"] == "C2H7NS"
 
 
 def test_dimenhydrinate_formula(parents_df):

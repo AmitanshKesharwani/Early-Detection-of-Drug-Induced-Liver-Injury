@@ -26,6 +26,8 @@ Goal: predict DILI concern for a drug from its chemical structure (Objective 1).
 - Do not add dependencies without telling me why.
 - Do not commit until I say a step passed.
 - Always run Python through the project virtual environment: .\.venv\Scripts\python.exe
+- Edit text files only with the editor tool or with Python open(..., encoding='utf-8'). Never use PowerShell Get-Content/Set-Content to rewrite files.
+- Never summarize results from memory. Paste raw command output. If a command was not run, say NOT RUN. Never describe a file's contents without printing it.
 - If a decision is needed that is not already in PLAN.md or DECISIONS.md, STOP and ask me. Never choose defaults yourself and never continue after asking a question until I answer in this chat.
 
 ## Stack and layout

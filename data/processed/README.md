@@ -1,7 +1,10 @@
-# data/processed – file inventory
+# data/processed - file inventory
 
 Every file here and the script that generates it.
 Files marked "provenance unknown" were created outside the scripted pipeline.
+
+`src/verify_state.py` prints the project's expected counts and key drug checks against the
+live data files; run it at any time to confirm the pipeline state matches `src/expected_counts.py`.
 
 | File | Generating script |
 |------|-------------------|
@@ -50,7 +53,7 @@ Files marked "provenance unknown" were created outside the scripted pipeline.
 | `review6b_tautomer_examples.csv` | `src/06b_tautomer_diagnostic.py` |
 | `review6b_tautomer_imidic.csv` | `src/06b_tautomer_diagnostic.py` |
 | `review6b_tautomer_spotcheck.csv` | `src/06b_tautomer_diagnostic.py` |
-| `review6c_dup_groups_notaut_vs_taut.csv` | `src/06b_tautomer_diagnostic.py` only — `src/06_apply_cutoffs.py` prints the comparison but does not write this file |
+| `review6c_dup_groups_notaut_vs_taut.csv` | `src/06b_tautomer_diagnostic.py` only -- `src/06_apply_cutoffs.py` prints the comparison but does not write this file |
 | `parents_final.csv` | `src/06_apply_cutoffs.py` |
 | `features_morgan.csv` | `src/07_features.py` |
 | `features_maccs.csv` | `src/07_features.py` |
@@ -64,3 +67,10 @@ Files marked "provenance unknown" were created outside the scripted pipeline.
 | `review7b_small_heavy_atoms.csv` | `src/07b_scan_final.py` |
 | `review7b_polymer_keywords.csv` | `src/07b_scan_final.py` |
 | `review7b_identical_morgan_all.csv` | `src/07b_scan_final.py` |
+| `review7d_multi_fragment.csv` | `src/07d_counterion_scan.py` |
+| `review7d_counterion_parents.csv` | `src/07d_counterion_scan.py` |
+| `review7d_parent_overrides.csv` | `src/07d_counterion_scan.py` |
+| `review7e_repeated_fragments.csv` | `src/07e_counterion_scan.py` |
+| `review7e_chosen_is_counterion.csv` | `src/07e_counterion_scan.py` |
+| `review7e_multi_fragment_sorted.csv` | `src/07e_counterion_scan.py` |
+| `review7e_simple_organics.csv` | `src/07e_counterion_scan.py` |

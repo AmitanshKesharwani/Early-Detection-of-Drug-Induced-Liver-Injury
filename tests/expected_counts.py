@@ -1,43 +1,48 @@
 """
 tests/expected_counts.py
 ========================
-Centralized expected row and label counts for the DILI pipeline tests.
+Re-exports all expected counts from src/expected_counts.py.
+Import path is explicit to avoid circular imports.
 """
+import sys
+from pathlib import Path
 
-# Raw / resolved DILIrank 2.0 counts (Step 1 & Step 3)
-RAW_TOTAL = 1336
-RAW_LABELED = 982
-RAW_POSITIVES = 568
-RAW_NEGATIVES = 414
-RAW_AMBIGUOUS = 354
+_SRC = str(Path(__file__).resolve().parent.parent / "src")
+if _SRC not in sys.path:
+    sys.path.insert(0, _SRC)
 
-RAW_NEW_LABELED = 169
-RAW_NEW_POSITIVES = 49
-RAW_NEW_NEGATIVES = 120
+# Import by explicit module name after path is set
+import importlib as _il
+_m = _il.import_module("expected_counts")
 
-RAW_OLDER_LABELED = 813
-RAW_OLDER_POSITIVES = 519
-RAW_OLDER_NEGATIVES = 294
+# Re-export everything
+from importlib import import_module as _im  # noqa
+_ec = _im("expected_counts")
 
-# Scope exclusions & candidate pool (Step 3d & Step 5)
-EXCLUSIONS_TOTAL = 170
-IN_SCOPE_TOTAL = 1166
-CANDIDATE_TOTAL = 1166
-
-# Final deduplicated dataset (Step 6: parents_final.csv) & feature tables (Step 7)
-FINAL_TOTAL = 1091
-FINAL_LABELED = 784
-FINAL_POSITIVES = 509
-FINAL_NEGATIVES = 275
-FINAL_AMBIGUOUS = 307
-
-# Temporal holdout split in parents_final.csv (is_new_v2)
-FINAL_NEW_TOTAL = 243
-FINAL_NEW_LABELED = 123
-FINAL_NEW_POSITIVES = 45
-FINAL_NEW_NEGATIVES = 78
-
-FINAL_OLDER_TOTAL = 848
-FINAL_OLDER_LABELED = 661
-FINAL_OLDER_POSITIVES = 464
-FINAL_OLDER_NEGATIVES = 197
+RAW_TOTAL            = _ec.RAW_TOTAL
+RAW_LABELED          = _ec.RAW_LABELED
+RAW_POSITIVES        = _ec.RAW_POSITIVES
+RAW_NEGATIVES        = _ec.RAW_NEGATIVES
+RAW_AMBIGUOUS        = _ec.RAW_AMBIGUOUS
+RAW_NEW_LABELED      = _ec.RAW_NEW_LABELED
+RAW_NEW_POSITIVES    = _ec.RAW_NEW_POSITIVES
+RAW_NEW_NEGATIVES    = _ec.RAW_NEW_NEGATIVES
+RAW_OLDER_LABELED    = _ec.RAW_OLDER_LABELED
+RAW_OLDER_POSITIVES  = _ec.RAW_OLDER_POSITIVES
+RAW_OLDER_NEGATIVES  = _ec.RAW_OLDER_NEGATIVES
+EXCLUSIONS_TOTAL     = _ec.EXCLUSIONS_TOTAL
+IN_SCOPE_TOTAL       = _ec.IN_SCOPE_TOTAL
+CANDIDATE_TOTAL      = _ec.CANDIDATE_TOTAL
+FINAL_TOTAL          = _ec.FINAL_TOTAL
+FINAL_LABELED        = _ec.FINAL_LABELED
+FINAL_POSITIVES      = _ec.FINAL_POSITIVES
+FINAL_NEGATIVES      = _ec.FINAL_NEGATIVES
+FINAL_AMBIGUOUS      = _ec.FINAL_AMBIGUOUS
+FINAL_NEW_TOTAL      = _ec.FINAL_NEW_TOTAL
+FINAL_NEW_LABELED    = _ec.FINAL_NEW_LABELED
+FINAL_NEW_POSITIVES  = _ec.FINAL_NEW_POSITIVES
+FINAL_NEW_NEGATIVES  = _ec.FINAL_NEW_NEGATIVES
+FINAL_OLDER_TOTAL    = _ec.FINAL_OLDER_TOTAL
+FINAL_OLDER_LABELED  = _ec.FINAL_OLDER_LABELED
+FINAL_OLDER_POSITIVES = _ec.FINAL_OLDER_POSITIVES
+FINAL_OLDER_NEGATIVES = _ec.FINAL_OLDER_NEGATIVES

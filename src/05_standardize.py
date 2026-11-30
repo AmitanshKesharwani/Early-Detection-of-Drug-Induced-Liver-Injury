@@ -25,6 +25,10 @@ import sys
 from typing import Any, Dict, List, Optional, Tuple
 
 import pandas as pd
+
+# Single source of expected counts
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from expected_counts import IN_SCOPE_TOTAL, CANDIDATE_TOTAL
 from rdkit import Chem
 from rdkit.Chem import Descriptors, rdMolDescriptors
 from rdkit.Chem.MolStandardize import rdMolStandardize
@@ -236,7 +240,8 @@ def main():
     df_res = pd.read_csv(RESOLVED_PATH)
     in_scope_df = df_res[df_res["in_scope"] == True].copy().reset_index(drop=True)
     print(f"Loaded {len(in_scope_df)} in-scope rows from {RESOLVED_PATH}")
-    assert len(in_scope_df) == 1166, f"Expected 1,166 in-scope rows, got {len(in_scope_df)}"
+    assert len(in_scope_df) == IN_SCOPE_TOTAL, \
+        f"Expected {IN_SCOPE_TOTAL} in-scope rows, got {len(in_scope_df)}"
 
     overrides = load_overrides()
     print(f"Loaded {len(overrides)} parent overrides: {list(overrides.keys())}")
@@ -286,7 +291,8 @@ def main():
         records.append(rec)
 
     df_parents = pd.DataFrame(records)
-    assert len(df_parents) == 1166, f"Expected 1,166 output rows, got {len(df_parents)}"
+    assert len(df_parents) == CANDIDATE_TOTAL, \
+        f"Expected {CANDIDATE_TOTAL} output rows, got {len(df_parents)}"
     assert df_parents["ltkb_id"].duplicated().sum() == 0, "Duplicate ltkb_id found!"
 
     # Save data/processed/parents_candidate.csv

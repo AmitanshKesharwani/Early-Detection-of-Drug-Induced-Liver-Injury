@@ -11,12 +11,16 @@ Part E: Print detailed resolution & scoping audit reports.
 import json
 from pathlib import Path
 import re
+import sys
 import time
 from typing import Any, Dict, List, Optional
 import urllib.parse
 
 import pandas as pd
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from expected_counts import EXCLUSIONS_TOTAL, IN_SCOPE_TOTAL, RAW_TOTAL
 
 PROCESSED_DIR = Path("data/processed")
 CACHE_ALIAS_DIR = Path("data/cache/pubchem_alias")
@@ -188,7 +192,7 @@ def main():
         "Erythropoietin", "Heparin sodium", "Polidocanol", "Pentosan polysulfate sodium",
         "Aprotinin", "Lepirudin", "Dasiglucagon hydrochloride", "Dalbavancin hydrochloride",
         "Epoetin alfa", "Interferon alfa-2b", "Colistimethate sodium", "Urofollitropin",
-        "Eptifibatide", "Pentagastrin", "Colestipol hydrochloride"
+        "Eptifibatide", "Pentagastrin", "Colestipol hydrochloride", "Capreomycin sulfate"
     }
     # Still not_found in df_res (excluding Verteporfin which has its own mixture category)
     still_not_found = set(df_res[df_res["smiles"].isna()]["drug_name"]) - mixture_names
@@ -239,6 +243,10 @@ def main():
                     "polymeric bile acid sequestrant (like cholestyramine and colesevelam, already excluded); "
                     "PubChem returned a small amine fragment whose Morgan fingerprint is identical to Trientine's"
                 )
+            elif name == "Capreomycin sulfate":
+                custom_notes.append(
+                    "mixture of cyclic pentapeptide components; peptide of 5 or more residues below 1000 Da"
+                )
 
         if reasons:
             primary = reasons[0]
@@ -257,8 +265,11 @@ def main():
 
     df_exclusions = pd.DataFrame(exclusions)
 
-    # Assert no duplicate ltkb_id
+    # Assert no duplicate ltkb_id and expected exclusion count
     assert df_exclusions["ltkb_id"].duplicated().sum() == 0, "Duplicate ltkb_id in scope_exclusions.csv!"
+    assert len(df_exclusions) == EXCLUSIONS_TOTAL, (
+        f"Expected {EXCLUSIONS_TOTAL} exclusions, got {len(df_exclusions)}"
+    )
     print(f"Assert passed: no duplicate ltkb_id in {len(df_exclusions)} exclusions.")
 
     # Save scope_exclusions.csv without internal label column
@@ -269,6 +280,10 @@ def main():
     # Add in_scope and exclusion_category to structures_resolved.csv
     df_res["in_scope"] = ~df_res["ltkb_id"].isin(exclusion_category_map)
     df_res["exclusion_category"] = df_res["ltkb_id"].map(exclusion_category_map).fillna("")
+    assert len(df_res) == RAW_TOTAL, f"Expected {RAW_TOTAL} resolved rows, got {len(df_res)}"
+    assert int(df_res["in_scope"].sum()) == IN_SCOPE_TOTAL, (
+        f"Expected {IN_SCOPE_TOTAL} in-scope rows, got {int(df_res['in_scope'].sum())}"
+    )
 
     # Add boolean column diagnostic_agent
     diagnostic_list = [

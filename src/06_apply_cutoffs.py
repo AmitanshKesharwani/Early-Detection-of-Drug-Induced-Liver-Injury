@@ -52,6 +52,12 @@ from rdkit.Chem.inchi import MolToInchi, InchiToInchiKey
 from rdkit import RDLogger
 RDLogger.DisableLog("rdApp.*")
 
+# Single source of expected counts
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from expected_counts import (
+    FINAL_TOTAL, FINAL_POSITIVES, FINAL_NEGATIVES, FINAL_AMBIGUOUS,
+)
+
 PROCESSED = Path("data/processed")
 INPUT     = PROCESSED / "parents_candidate.csv"
 OUTPUT    = PROCESSED / "parents_final.csv"
@@ -405,19 +411,21 @@ n_neg   = int((df["label"] == 0).sum())
 n_ambig = int(df["label"].isna().sum())
 n_labeled = n_pos + n_neg
 
-if n_out != 1091:
-    print(f"STOP: expected 1091 rows out, got {n_out}")
+if n_out != FINAL_TOTAL:
+    print(f"STOP: expected {FINAL_TOTAL} rows out, got {n_out}")
     sys.exit(1)
-if n_pos != 509:
-    print(f"STOP: expected 509 positives, got {n_pos}")
+if n_pos != FINAL_POSITIVES:
+    print(f"STOP: expected {FINAL_POSITIVES} positives, got {n_pos}")
     sys.exit(1)
-if n_neg != 275:
-    print(f"STOP: expected 275 negatives, got {n_neg}")
+if n_neg != FINAL_NEGATIVES:
+    print(f"STOP: expected {FINAL_NEGATIVES} negatives, got {n_neg}")
     sys.exit(1)
-if n_ambig != 307:
-    print(f"STOP: expected 307 ambiguous, got {n_ambig}")
+if n_ambig != FINAL_AMBIGUOUS:
+    print(f"STOP: expected {FINAL_AMBIGUOUS} ambiguous, got {n_ambig}")
     sys.exit(1)
-print("[PASS] Row and label counts correct (1091 total, 509 pos, 275 neg, 307 ambig)")
+print(f"[PASS] Row and label counts correct "
+      f"({FINAL_TOTAL} total, {FINAL_POSITIVES} pos, "
+      f"{FINAL_NEGATIVES} neg, {FINAL_AMBIGUOUS} ambig)")
 
 # ---------------------------------------------------------------------------
 # 9. Write output
