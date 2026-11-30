@@ -1,0 +1,1091 @@
+ltkb_id,drug_name,is_new_v2,role,temporal_role,g_fp,g_scaffold,g_cluster,g_lock,cv_random_s42,cv_random_s43,cv_random_s44,cv_random_s45,cv_random_s46,cv_scaffold_s42,cv_scaffold_s43,cv_scaffold_s44,cv_scaffold_s45,cv_scaffold_s46,cv_cluster_s42,cv_cluster_s43,cv_cluster_s44,cv_cluster_s45,cv_cluster_s46,cv_temporal_s42,cv_temporal_s43,cv_temporal_s44,cv_temporal_s45,cv_temporal_s46
+LT00040,Abacavir sulfate,False,dev,temporal_train,1,1,1,1,4,4,3,2,2,1,0,3,3,1,2,1,1,1,2,4,4,3,4,0
+LT03619,Abemaciclib,True,dev,temporal_test,2,2,2,2,3,4,2,3,3,0,4,1,1,4,4,2,3,4,0,,,,,
+LT02339,Abiraterone acetate,True,dev,temporal_test,3,3,3,3,2,0,1,0,0,0,0,4,4,0,4,4,4,3,0,,,,,
+LT01141,Acamprosate calcium,False,dev,temporal_train,4,4,4,4,4,4,1,3,3,0,4,4,4,1,1,0,2,4,4,4,1,1,0,3
+LT01034,Acarbose,False,locked_test,temporal_train,5,5,5,5,,,,,,,,,,,,,,,,4,2,2,1,0
+LT01035,Acebutolol hydrochloride,False,dev,temporal_train,6,6,6,6,1,2,0,2,1,0,0,0,0,0,1,1,1,3,1,0,0,4,3,1
+LT01853,Aceclofenac,False,dev,temporal_train,7,7,7,7,0,4,0,1,4,4,4,3,3,3,1,3,2,3,3,4,0,2,2,0
+LT00004,Acetaminophen,False,dev,temporal_train,8,6,8,8,4,0,1,0,0,0,0,0,0,0,4,0,2,4,0,3,0,3,3,3
+LT00498,Acetazolamide,False,dev,temporal_train,9,8,9,9,3,2,2,0,4,1,0,4,0,2,0,2,0,4,0,1,2,3,3,4
+LT02096,Acetylcholine chloride,False,dev,temporal_train,10,9,10,10,3,2,3,1,1,1,2,4,4,2,1,2,2,3,4,3,4,2,2,0
+LT01041,Acetylcysteine,False,dev,temporal_train,11,10,11,11,4,1,3,1,4,1,2,1,2,3,1,2,2,2,4,3,2,3,3,2
+LT01042,Acitretin,False,dev,temporal_train,12,6,12,12,4,2,2,0,1,0,0,0,0,0,4,3,4,2,4,4,3,3,0,2
+LT00041,Acyclovir,False,dev,temporal_train,13,11,13,13,2,0,3,0,4,1,4,1,3,4,3,4,3,4,1,0,2,4,3,1
+LT01155,Adefovir dipivoxil,False,dev,temporal_train,14,12,14,14,2,3,2,1,0,2,2,1,2,1,1,1,1,3,3,2,4,4,1,4
+LT01047,Adenosine,False,dev,temporal_train,15,13,15,15,2,1,1,4,1,2,2,3,1,0,0,3,3,0,0,2,0,0,4,0
+LT02213,Alaproclate,False,dev,temporal_train,16,6,16,16,0,2,4,1,0,0,0,0,0,0,2,2,1,3,1,2,4,0,3,0
+LT00461,Alatrofloxacin mesylate,False,dev,temporal_train,17,14,17,17,2,2,4,2,3,3,4,4,2,1,4,0,3,2,4,1,1,1,0,1
+LT00499,Albendazole,False,dev,temporal_train,18,15,18,18,2,2,0,0,4,2,2,3,2,1,0,2,2,1,4,2,0,4,3,0
+LT01051,Albuterol,False,locked_test,temporal_train,19,6,19,19,,,,,,,,,,,,,,,,1,4,2,0,4
+LT00692,Alclofenac,False,dev,temporal_train,20,6,20,20,2,2,3,4,2,0,0,0,0,0,4,3,1,4,2,1,3,4,3,3
+LT00980,Alendronate sodium,False,dev,temporal_train,21,16,21,21,0,2,2,1,1,0,4,3,3,2,2,4,2,2,2,3,3,2,0,2
+LT00925,Alfentanil hydrochloride,False,dev,temporal_train,22,17,22,22,4,2,4,0,4,3,4,2,3,1,1,1,0,4,1,1,4,1,1,4
+LT01107,Alfuzosin hydrochloride,False,dev,temporal_train,23,18,23,23,2,2,2,0,4,4,3,4,1,3,4,3,3,0,3,2,4,3,1,2
+LT01244,Aliskiren hemifumarate,False,dev,temporal_train,24,6,24,24,2,2,4,4,2,0,0,0,0,0,3,4,0,2,4,3,1,2,2,3
+LT00043,Allopurinol,False,dev,temporal_train,25,19,25,25,2,2,1,3,4,0,3,1,3,1,3,0,3,2,0,3,3,4,0,4
+LT01053,Almotriptan malate,False,dev,temporal_train,26,20,26,26,3,0,0,2,0,4,3,2,4,0,1,0,2,3,2,0,2,3,2,1
+LT01070,Alosetron hydrochloride,False,dev,temporal_train,27,21,27,27,3,1,0,0,1,3,0,2,0,1,3,2,0,3,1,2,2,4,2,2
+LT03621,Alpelisib,True,locked_test,temporal_test,28,22,28,28,,,,,,,,,,,,,,,,,,,,
+LT01060,Alpidem,False,dev,temporal_train,29,23,29,29,0,2,2,0,1,4,3,0,4,1,3,4,2,0,2,4,2,4,4,1
+LT00501,Alprazolam,False,locked_test,temporal_train,30,24,30,30,,,,,,,,,,,,,,,,4,1,0,3,1
+LT01215,Alvimopan,False,dev,temporal_train,31,25,31,31,4,4,4,2,1,4,0,4,1,2,4,4,3,1,4,4,4,4,4,0
+LT01629,Ambenonium chloride,False,dev,temporal_train,32,26,32,32,0,1,0,4,1,1,3,3,2,0,4,4,4,1,1,1,4,1,4,3
+LT03376,Amifampridine,True,locked_test,temporal_test,33,27,33,33,,,,,,,,,,,,,,,,,,,,
+LT01067,Amifostine,False,dev,temporal_train,34,28,34,34,3,2,4,2,1,3,2,0,2,2,3,3,4,2,3,3,1,2,4,1
+LT01068,Amikacin sulfate,False,dev,temporal_train,35,29,35,35,3,0,3,1,1,4,3,1,2,1,1,3,2,2,4,4,3,4,4,2
+LT02070,Amiloride hydrochloride,False,dev,temporal_train,36,30,36,36,1,1,3,0,1,3,2,3,2,3,4,0,1,3,0,4,3,1,3,1
+LT00045,Amineptine,False,dev,temporal_train,37,31,37,37,2,4,4,1,1,2,4,4,1,1,0,1,2,2,2,1,1,4,1,4
+LT01071,Aminocaproic acid,False,locked_test,temporal_train,38,32,38,38,,,,,,,,,,,,,,,,4,3,2,1,0
+LT00054,Aminohippurate sodium,False,dev,temporal_train,39,6,39,39,2,4,4,1,1,0,0,0,0,0,1,4,0,3,3,3,3,0,1,2
+LT00711,Aminophylline,False,dev,temporal_train,40,33,40,40,2,3,1,2,1,3,3,4,3,4,2,1,1,0,1,2,2,4,0,1
+LT00505,Aminosalicylic acid,False,locked_test,temporal_train,41,6,41,41,,,,,,,,,,,,,,,,3,3,4,2,2
+LT00046,Amiodarone hydrochloride,False,dev,temporal_train,42,34,42,42,3,3,3,2,3,2,1,1,2,1,1,1,2,2,2,1,1,3,4,3
+LT01793,Amisulpride,True,dev,temporal_test,43,35,43,43,1,2,2,3,4,4,4,0,2,2,2,0,2,3,4,,,,,
+LT00047,Amitriptyline hydrochloride,False,dev,temporal_train,44,36,44,44,4,1,4,1,3,3,2,2,3,1,0,4,3,1,3,3,0,4,4,2
+LT00175,Amlodipine besylate,False,locked_test,temporal_train,45,37,45,45,,,,,,,,,,,,,,,,3,4,0,2,0
+LT00507,Amoxicillin,False,locked_test,temporal_train,46,38,46,46,,,,,,,,,,,,,,,,0,0,0,0,0
+LT00048,Amphotericin B,False,dev,temporal_train,47,39,47,47,1,3,0,3,2,3,3,1,4,4,4,1,3,2,4,4,3,4,2,4
+LT00049,Ampicillin sodium,False,locked_test,temporal_train,48,38,46,46,,,,,,,,,,,,,,,,0,0,0,0,0
+LT00263,Anastrozole,False,locked_test,temporal_train,49,40,48,48,,,,,,,,,,,,,,,,4,3,1,2,3
+LT03622,Apalutamide,True,locked_test,temporal_test,50,41,49,49,,,,,,,,,,,,,,,,,,,,
+LT02418,Apixaban,True,locked_test,temporal_test,51,42,50,50,,,,,,,,,,,,,,,,,,,,
+LT00693,Aplaviroc,False,dev,temporal_train,52,43,51,51,3,3,3,0,0,2,3,2,3,0,2,3,2,3,3,3,0,2,0,3
+LT02217,Apomorphine hydrochloride,False,locked_test,temporal_train,53,44,52,52,,,,,,,,,,,,,,,,1,2,2,3,3
+LT03623,Apremilast,True,dev,temporal_test,54,45,53,53,2,4,4,4,3,2,1,3,1,2,4,1,4,4,2,,,,,
+LT01030,Argatroban,False,dev,temporal_train,55,46,54,54,3,2,1,4,0,1,2,0,1,2,1,1,2,4,1,2,2,4,3,4
+LT02077,Arginine hydrochloride,False,dev,temporal_train,56,47,55,55,0,1,2,2,4,0,4,3,4,1,0,0,0,2,2,4,2,0,1,0
+LT01143,Aripiprazole,False,dev,temporal_train,57,48,56,56,4,0,1,1,3,3,3,4,4,2,2,0,3,1,2,0,3,2,1,3
+LT03624,Aripiprazole lauroxil,True,dev,temporal_test,58,48,56,56,1,1,0,2,1,3,3,4,4,2,2,0,3,1,2,,,,,
+LT00053,Aspirin,False,dev,temporal_train,59,6,57,57,2,0,4,1,1,0,0,0,0,0,3,0,1,0,2,0,0,2,2,2
+LT01199,Atazanavir sulfate,False,locked_test,temporal_train,60,49,58,58,,,,,,,,,,,,,,,,0,4,1,0,4
+LT00277,Atenolol,False,dev,temporal_train,61,6,6,6,1,2,4,4,3,0,0,0,0,0,1,1,1,3,1,0,0,4,3,1
+LT01139,Atomoxetine hydrochloride,False,dev,temporal_train,62,50,59,59,0,4,3,3,4,3,3,2,1,3,3,4,4,3,3,2,2,3,0,3
+LT00258,Atorvastatin calcium,False,locked_test,temporal_train,63,51,60,60,,,,,,,,,,,,,,,,3,3,3,2,2
+LT00917,Atracurium,False,locked_test,temporal_train,64,52,61,61,,,,,,,,,,,,,,,,4,3,3,3,3
+LT00511,Atropine,False,dev,temporal_train,65,53,62,62,1,3,2,2,2,3,1,0,2,4,0,0,0,0,0,2,0,1,3,0
+LT02440,Avanafil,True,locked_test,temporal_test,66,54,63,63,,,,,,,,,,,,,,,,,,,,
+LT03629,Avatrombopag maleate,True,dev,temporal_test,67,55,64,64,0,0,1,1,3,3,3,2,1,1,2,3,0,1,0,,,,,
+LT00006,Azathioprine,False,locked_test,temporal_train,68,56,65,65,,,,,,,,,,,,,,,,3,2,2,2,1
+LT03630,Azilsartan kamedoxomil,True,dev,temporal_test,69,57,66,66,3,0,2,2,4,0,2,1,4,1,4,0,2,1,3,,,,,
+LT00265,Azithromycin,False,dev,temporal_train,70,58,67,67,2,0,2,3,3,0,2,0,4,1,2,0,0,0,0,4,2,2,1,0
+LT01113,Baclofen,False,dev,temporal_train,71,6,68,68,3,4,1,3,2,0,0,0,0,0,0,1,3,4,4,0,4,4,0,1
+LT03631,Baloxavir marboxil,True,dev,temporal_test,72,59,69,69,1,3,2,0,1,3,1,4,1,2,2,2,1,3,3,,,,,
+LT01116,Benazepril hydrochloride,False,dev,temporal_train,73,60,70,70,3,3,0,0,2,4,4,1,3,0,2,2,2,2,2,3,3,3,3,3
+LT00659,Bendamustine hydrochloride,False,dev,temporal_train,74,15,71,71,1,1,1,1,1,2,2,3,2,1,4,4,1,3,4,2,2,0,0,2
+LT01117,Bendazac,False,dev,temporal_train,75,61,72,72,4,4,1,2,2,3,1,3,3,4,2,1,1,4,4,4,2,0,2,2
+LT00825,Bendroflumethiazide,False,dev,temporal_train,76,62,73,73,3,0,4,1,1,3,1,3,2,3,1,4,0,0,3,1,0,2,0,2
+LT00513,Benoxaprofen,False,dev,temporal_train,77,63,74,74,0,4,1,4,2,0,3,1,3,3,0,2,1,4,3,3,1,1,2,1
+LT01120,Benzarone,False,dev,temporal_train,78,34,42,42,3,3,3,2,1,2,1,1,2,1,1,1,2,2,2,1,1,3,4,3
+LT00278,Benzbromarone,False,dev,temporal_train,79,34,42,42,4,2,1,3,1,2,1,1,2,1,1,1,2,2,2,1,1,3,4,3
+LT01121,Benziodarone,False,dev,temporal_train,80,34,42,42,3,0,1,3,4,2,1,1,2,1,1,1,2,2,2,1,1,3,4,3
+LT00800,Benzonatate,False,dev,temporal_train,81,6,75,75,1,4,0,0,2,0,0,0,0,0,1,2,1,3,1,3,2,3,3,3
+LT00832,Benzphetamine hydrochloride,False,dev,temporal_train,82,64,76,76,0,1,1,3,0,0,4,2,3,3,2,1,1,1,2,0,3,1,3,2
+LT01123,Benztropine mesylate,False,dev,temporal_train,83,65,62,62,2,3,0,2,2,4,2,3,4,2,0,0,0,0,0,2,0,1,3,0
+LT02189,Betaine,False,dev,temporal_train,84,66,77,77,1,2,0,4,4,3,1,0,3,4,0,0,3,0,0,1,1,2,1,1
+LT00730,Bethanechol chloride,False,dev,temporal_train,85,67,78,78,4,3,3,2,0,4,3,1,1,1,0,3,2,4,1,4,3,4,4,4
+LT03798,Betrixaban,True,dev,temporal_test,86,68,79,79,1,3,3,1,3,4,0,3,3,1,0,0,2,1,1,,,,,
+LT01064,Bexarotene,False,dev,temporal_train,87,69,80,80,4,4,3,0,1,2,3,4,0,0,0,1,2,4,4,2,2,0,1,0
+LT00056,Bicalutamide,False,dev,temporal_train,88,70,81,81,1,1,4,3,0,2,3,1,3,2,4,1,4,2,1,1,2,0,0,0
+LT00817,Biperiden hydrochloride,False,dev,temporal_train,89,71,82,82,1,4,3,3,0,1,2,4,2,3,0,2,2,3,0,3,1,3,4,4
+LT02190,Bisacodyl,False,dev,temporal_train,90,72,83,83,3,3,3,1,3,1,0,0,4,3,3,2,4,1,4,0,1,2,0,0
+LT01202,Bortezomib,False,dev,temporal_train,91,73,84,84,4,0,2,4,2,1,0,1,1,2,0,1,1,0,2,1,3,0,3,0
+LT01140,Bosentan,False,locked_test,temporal_train,92,74,85,85,,,,,,,,,,,,,,,,4,2,0,2,0
+LT02349,Bosutinib monohydrate,True,dev,temporal_test,93,75,86,86,4,4,0,1,2,4,4,4,1,4,3,3,1,4,4,,,,,
+LT03639,Brexanolone,True,dev,temporal_test,94,76,87,87,4,1,1,3,1,2,4,0,2,0,4,1,0,3,2,,,,,
+LT03640,Brexpiprazole,True,dev,temporal_test,95,77,56,56,0,0,4,0,4,4,4,4,1,4,2,0,3,1,2,,,,,
+LT03868,Brilliant blue g,True,dev,temporal_test,96,78,88,88,3,3,1,1,2,1,1,3,1,1,3,1,2,1,1,,,,,
+LT03643,Brivaracetam,True,dev,temporal_test,97,79,89,89,1,0,2,1,4,1,3,1,0,3,3,0,4,0,4,,,,,
+LT00519,Bromfenac sodium,False,locked_test,temporal_train,98,80,90,90,,,,,,,,,,,,,,,,4,2,1,4,4
+LT00279,Bromocriptine mesylate,False,locked_test,temporal_train,99,81,91,91,,,,,,,,,,,,,,,,0,2,3,0,3
+LT02076,Brompheniramine maleate,False,dev,temporal_train,100,82,92,92,3,4,4,0,1,1,2,3,4,1,3,2,4,1,2,3,2,3,2,3
+LT01144,Budesonide,False,dev,temporal_train,101,83,93,93,0,3,0,0,0,0,0,0,2,1,2,4,0,1,3,1,0,2,0,4
+LT00058,Bupropion hydrochloride,False,dev,temporal_train,102,6,94,94,2,3,4,2,2,0,0,0,0,0,0,1,2,3,0,3,4,2,1,3
+LT00280,Busulfan,False,dev,temporal_train,103,84,95,95,1,0,0,1,3,1,0,0,0,2,0,1,4,3,0,1,3,1,0,4
+LT01151,Butorphanol tartrate,False,dev,temporal_train,104,85,96,96,1,1,1,0,0,4,4,1,4,0,1,3,1,4,4,1,4,2,2,2
+LT01152,Cabergoline,False,locked_test,temporal_train,105,86,97,97,,,,,,,,,,,,,,,,1,3,3,4,4
+LT01888,Caffeine citrate,False,dev,temporal_train,106,33,40,40,4,4,1,4,0,3,3,4,3,4,2,1,1,0,1,2,2,4,0,1
+LT00899,Calcitriol,False,dev,temporal_train,107,87,98,98,4,4,2,3,0,3,1,1,2,3,2,1,4,3,4,0,1,3,0,3
+LT00947,Calcium acetate,False,dev,temporal_train,108,88,99,99,3,4,1,2,3,4,1,1,1,3,0,4,2,2,2,3,4,3,1,1
+LT02899,Canagliflozin,True,dev,temporal_test,109,89,100,100,1,3,1,4,1,1,1,0,1,4,1,3,4,2,1,,,,,
+LT01022,Candesartan cilexetil,False,dev,temporal_train,110,90,66,66,4,3,1,0,4,0,1,3,3,1,4,0,2,1,3,2,1,3,0,3
+LT02516,Cangrelor,True,dev,temporal_test,111,13,101,101,0,3,3,4,4,2,2,3,1,0,0,2,4,0,1,,,,,
+LT02018,Capecitabine,False,dev,temporal_train,112,91,102,102,2,1,1,2,0,4,4,2,3,4,2,0,1,0,2,2,1,0,2,0
+LT03646,Capmatinib hydrochloride,True,dev,temporal_test,113,92,103,103,3,4,0,2,2,3,0,0,4,4,1,4,4,3,2,,,,,
+LT00059,Captopril,False,dev,temporal_train,114,93,104,104,0,4,2,0,2,3,3,1,1,4,4,3,3,2,2,3,2,1,1,3
+LT00060,Carbamazepine,False,dev,temporal_train,115,94,105,105,2,2,3,0,0,2,1,1,0,1,2,2,1,4,2,2,0,0,3,4
+LT01159,Carbenicillin disodium,False,locked_test,temporal_train,116,38,46,46,,,,,,,,,,,,,,,,0,0,0,0,0
+LT00759,Carbinoxamine maleate,False,dev,temporal_train,117,82,92,92,4,4,1,4,2,1,2,3,4,1,3,2,4,1,2,3,2,3,2,3
+LT00898,Carboprost tromethamine,False,locked_test,temporal_train,118,95,106,106,,,,,,,,,,,,,,,,4,3,0,4,3
+LT02395,Carfilzomib,True,dev,temporal_test,119,96,107,107,4,1,1,3,4,3,4,1,4,2,3,4,1,0,2,,,,,
+LT00675,Carglumic acid,True,dev,temporal_test,120,97,108,108,4,3,3,3,4,4,4,0,3,3,0,0,4,1,0,,,,,
+LT02037,Carisoprodol,False,locked_test,temporal_train,121,98,109,109,,,,,,,,,,,,,,,,4,1,2,3,2
+LT00207,Carvedilol,False,dev,temporal_train,122,99,6,6,2,1,3,0,3,2,0,0,4,1,1,1,1,3,1,0,0,4,3,1
+LT01166,Cefaclor,False,locked_test,temporal_train,123,100,46,46,,,,,,,,,,,,,,,,0,0,0,0,0
+LT01167,Cefadroxil hemihydrate,False,locked_test,temporal_train,124,100,46,46,,,,,,,,,,,,,,,,0,0,0,0,0
+LT01171,Cefazolin sodium,False,dev,temporal_train,125,101,110,110,4,2,4,1,3,4,0,1,0,1,0,0,0,0,0,1,1,1,1,1
+LT01289,Cefdinir,False,dev,temporal_train,126,102,110,110,3,4,0,4,2,4,3,1,1,3,0,0,0,0,0,1,1,1,1,1
+LT01087,Cefditoren pivoxil,False,dev,temporal_train,127,103,110,110,3,4,2,4,4,4,1,2,3,1,0,0,0,0,0,1,1,1,1,1
+LT01172,Cefepime hydrochloride,False,dev,temporal_train,128,104,110,110,3,0,2,0,4,3,2,1,0,3,0,0,0,0,0,1,1,1,1,1
+LT01173,Cefixime,False,dev,temporal_train,129,102,110,110,0,1,4,2,4,4,3,1,1,3,0,0,0,0,0,1,1,1,1,1
+LT01176,Cefoperazone sodium,False,dev,temporal_train,130,105,111,111,1,2,0,4,0,4,1,3,2,4,2,4,0,3,4,0,4,2,2,1
+LT01177,Cefotaxime sodium,False,dev,temporal_train,131,102,110,110,1,0,2,4,4,4,3,1,1,3,0,0,0,0,0,1,1,1,1,1
+LT01182,Cefprozil,False,dev,temporal_train,132,100,112,112,3,3,1,2,4,3,0,1,2,4,3,0,4,2,3,2,1,2,0,0
+LT02387,Ceftaroline fosamil,True,locked_test,temporal_test,133,106,113,113,,,,,,,,,,,,,,,,,,,,
+LT00062,Ceftazidime,False,dev,temporal_train,134,107,110,110,0,3,3,2,0,3,1,2,3,2,0,0,0,0,0,1,1,1,1,1
+LT01185,Ceftriaxone sodium,False,dev,temporal_train,135,108,110,110,1,4,4,4,4,3,0,0,2,2,0,0,0,0,0,1,1,1,1,1
+LT01186,Cefuroxime sodium,False,dev,temporal_train,136,109,110,110,3,4,4,2,0,1,3,2,1,0,0,0,0,0,0,1,1,1,1,1
+LT00252,Celecoxib,False,dev,temporal_train,137,110,114,114,3,3,1,1,0,3,0,4,2,4,1,0,4,1,1,1,4,3,4,2
+LT01189,Cephalexin,False,locked_test,temporal_train,138,100,46,46,,,,,,,,,,,,,,,,0,0,0,0,0
+LT03596,Ceritinib,True,dev,temporal_test,139,111,115,115,1,1,4,4,0,0,0,3,3,4,1,2,0,3,1,,,,,
+LT01190,Cetirizine hydrochloride,False,dev,temporal_train,140,112,116,116,3,3,2,2,4,3,1,4,2,0,1,3,3,0,0,1,1,0,0,0
+LT00286,Chlorambucil,False,dev,temporal_train,141,6,71,71,3,1,0,1,3,0,0,0,0,0,4,4,1,3,4,2,2,0,0,2
+LT01196,Chloramphenicol,False,dev,temporal_train,142,6,117,117,1,0,0,4,2,0,0,0,0,0,2,0,2,3,1,0,3,0,0,0
+LT00066,Chlorcyclizine hydrochloride,False,dev,temporal_train,143,112,116,116,3,1,0,2,2,3,1,4,2,0,1,3,3,0,0,1,1,0,0,0
+LT01198,Chlordiazepoxide hydrochloride,False,dev,temporal_train,144,113,118,118,4,0,4,1,1,1,3,4,2,0,4,2,0,2,1,1,0,2,1,1
+LT01201,Chlormezanone,False,dev,temporal_train,145,114,119,119,1,3,2,3,2,1,1,4,4,0,3,3,3,4,1,4,0,2,0,2
+LT01207,Chloroquine phosphate,False,dev,temporal_train,146,115,120,120,1,4,4,3,4,2,4,3,1,2,0,0,2,2,4,3,4,1,1,1
+LT01208,Chlorothiazide,False,dev,temporal_train,147,116,121,121,1,1,1,0,0,3,2,1,0,2,2,2,0,4,1,1,2,2,2,3
+LT00009,Chlorpheniramine maleate,False,dev,temporal_train,148,82,92,92,4,1,2,1,3,1,2,3,4,1,3,2,4,1,2,3,2,3,2,3
+LT00068,Chlorpromazine hydrochloride,False,dev,temporal_train,149,117,122,122,2,3,2,1,2,4,4,1,4,1,1,1,1,1,1,2,2,2,2,2
+LT00379,Chlorpropamide,False,locked_test,temporal_train,150,6,123,123,,,,,,,,,,,,,,,,2,4,0,3,3
+LT00067,Chlorzoxazone,False,dev,temporal_train,151,118,124,124,2,1,3,3,3,4,2,4,4,2,1,0,1,0,1,4,1,1,0,3
+LT01218,Cimetidine,False,dev,temporal_train,152,119,125,125,0,1,3,2,3,2,2,3,2,3,1,2,3,3,2,0,0,3,0,4
+LT01209,Cinacalcet hydrochloride,False,locked_test,temporal_train,153,120,126,126,,,,,,,,,,,,,,,,2,0,1,4,1
+LT01219,Cinchophen,False,dev,temporal_train,154,121,127,127,0,0,0,0,0,1,4,3,4,4,1,3,0,3,1,3,4,4,3,1
+LT00178,Ciprofloxacin hydrochloride,False,dev,temporal_train,155,122,128,128,1,1,4,0,4,4,0,4,4,4,4,4,3,0,0,3,4,2,3,3
+LT01224,Cladribine,False,dev,temporal_train,156,13,15,15,2,3,3,1,3,2,2,3,1,0,0,3,3,0,0,2,0,0,4,0
+LT00187,Clarithromycin,False,dev,temporal_train,157,123,67,67,4,0,4,1,0,1,2,3,1,1,2,0,0,0,0,4,2,2,1,0
+LT02222,Clemastine fumarate,False,dev,temporal_train,158,124,129,129,4,2,4,4,0,1,0,3,3,1,2,1,0,4,1,1,2,1,4,2
+LT00644,Clevidipine,False,locked_test,temporal_train,159,37,45,45,,,,,,,,,,,,,,,,3,4,0,2,0
+LT01225,Clindamycin hydrochloride,False,dev,temporal_train,160,125,130,130,2,0,0,3,4,2,3,1,1,3,3,1,3,3,2,4,4,0,1,1
+LT02346,Clindamycin phosphate,False,dev,temporal_train,161,125,130,130,0,2,3,4,3,2,3,1,1,3,3,1,3,3,2,4,4,0,1,1
+LT00011,Clofibrate,False,dev,temporal_train,162,6,131,131,1,3,1,3,4,0,0,0,0,0,1,1,4,4,1,4,1,4,4,2
+LT00694,Clomacran,False,dev,temporal_train,163,126,132,132,4,3,2,3,4,0,1,0,2,3,0,2,1,3,4,1,4,3,0,0
+LT01228,Clometacin,False,dev,temporal_train,164,127,133,133,1,2,3,2,1,1,2,0,0,1,1,1,1,3,4,4,3,2,1,0
+LT00233,Clomiphene citrate,False,dev,temporal_train,165,128,134,134,0,4,0,3,0,1,3,1,0,2,3,0,0,4,3,3,4,3,4,2
+LT00185,Clomipramine hydrochloride,False,dev,temporal_train,166,129,122,122,3,0,2,2,4,1,1,2,2,4,1,1,1,1,1,2,2,2,2,2
+LT00532,Clonazepam,False,locked_test,temporal_train,167,130,135,135,,,,,,,,,,,,,,,,4,3,3,0,0
+LT01023,Clopidogrel bisulfate,False,dev,temporal_train,168,131,136,136,4,1,0,2,4,2,3,4,2,4,0,2,3,0,3,3,1,0,1,2
+LT00248,Clotrimazole,False,dev,temporal_train,169,132,137,137,4,1,1,2,0,2,3,1,1,1,1,1,3,1,1,1,3,1,3,4
+LT01235,Cloxacillin sodium,False,locked_test,temporal_train,170,133,46,46,,,,,,,,,,,,,,,,0,0,0,0,0
+LT00287,Clozapine,False,dev,temporal_train,171,134,138,138,1,0,0,3,0,1,4,0,0,2,3,3,4,1,4,0,3,0,4,3
+LT01269,Codeine sulfate,False,dev,temporal_train,172,135,139,139,0,1,3,1,3,4,4,2,4,2,3,0,1,4,2,1,2,1,3,1
+LT01210,Conivaptan hydrochloride,False,dev,temporal_train,173,136,140,140,2,0,2,3,4,1,2,4,2,4,1,3,2,4,2,1,3,4,2,2
+LT03651,Copanlisib dihydrochloride,True,dev,temporal_test,174,137,141,141,4,0,3,0,1,3,4,1,4,1,0,1,1,1,4,,,,,
+LT00734,Cortisone acetate,False,dev,temporal_train,175,138,142,142,0,2,4,1,1,4,4,1,3,1,4,4,3,3,3,2,4,1,3,4
+LT02436,Crizotinib,True,locked_test,temporal_test,176,139,143,143,,,,,,,,,,,,,,,,,,,,
+LT02004,Cromoglicate,False,dev,temporal_train,177,140,144,144,2,3,3,0,3,1,1,3,2,2,3,0,1,1,2,2,4,1,1,1
+LT01249,Cyclobenzaprine hydrochloride,False,dev,temporal_train,178,141,44,44,3,3,1,0,4,4,2,1,0,4,0,4,3,1,3,3,0,4,4,2
+LT01250,Cyclofenil,False,dev,temporal_train,179,142,145,145,0,0,0,0,1,0,0,3,0,4,1,1,2,3,0,4,3,2,1,2
+LT00013,Cyclophosphamide,False,locked_test,temporal_train,180,143,146,146,,,,,,,,,,,,,,,,3,3,2,4,4
+LT01255,Cyproheptadine hydrochloride,False,dev,temporal_train,181,144,147,147,1,0,4,1,2,4,2,3,2,1,3,3,2,2,2,0,1,4,4,0
+LT00209,Cytarabine,False,dev,temporal_train,182,91,15,15,1,1,0,1,4,4,4,2,3,4,0,3,3,0,0,2,0,0,4,0
+LT02345,Dabigatran etexilate mesylate,True,locked_test,temporal_test,183,145,148,148,,,,,,,,,,,,,,,,,,,,
+LT00288,Dacarbazine,False,locked_test,temporal_train,184,119,149,149,,,,,,,,,,,,,,,,3,4,4,4,4
+LT03652,Dacomitinib,True,dev,temporal_test,185,146,86,86,3,4,1,2,0,1,0,0,3,2,3,3,1,4,4,,,,,
+LT03653,Dalfampridine,True,locked_test,temporal_test,186,27,33,33,,,,,,,,,,,,,,,,,,,,
+LT00539,Danazol,False,dev,temporal_train,187,147,142,142,3,2,3,3,1,1,2,1,4,1,4,4,3,3,3,2,4,1,3,4
+LT00080,Dantrolene sodium,False,dev,temporal_train,188,148,150,150,1,1,0,0,4,0,4,3,2,3,2,2,1,3,0,4,2,2,0,3
+LT02891,Dapagliflozin,True,dev,temporal_test,189,149,100,100,1,4,3,3,4,0,4,1,3,1,1,3,4,2,1,,,,,
+LT00289,Dapsone,False,dev,temporal_train,190,150,151,151,2,4,4,2,3,2,0,0,3,0,2,2,4,4,1,4,2,2,1,1
+LT01188,Darifenacin hydrobromide,False,locked_test,temporal_train,191,151,152,152,,,,,,,,,,,,,,,,0,4,3,3,3
+LT01243,Darunavir,False,dev,temporal_train,192,152,153,153,0,2,3,1,0,3,2,4,4,2,2,1,2,3,4,0,4,3,4,2
+LT01248,Dasatinib,False,dev,temporal_train,193,153,154,154,0,4,2,3,1,3,2,0,1,3,0,3,3,2,3,1,2,3,3,4
+LT00540,Daunorubicin hydrochloride,False,dev,temporal_train,194,154,155,155,1,1,3,1,2,4,0,2,3,2,3,1,1,2,3,4,4,1,0,0
+LT00563,Deferasirox,False,dev,temporal_train,195,155,156,156,4,1,0,3,1,4,4,0,2,1,2,0,0,0,4,0,1,3,4,2
+LT00386,Deferoxamine mesylate,False,dev,temporal_train,196,156,157,157,1,1,2,0,3,4,3,4,0,4,0,4,2,4,2,2,1,0,4,2
+LT02726,Deflazacort,True,dev,temporal_test,197,157,93,93,1,0,1,0,2,2,3,0,4,1,2,4,0,1,3,,,,,
+LT03657,Deoxycholic acid,True,dev,temporal_test,198,76,87,87,2,4,4,3,0,2,4,0,2,0,4,1,0,3,2,,,,,
+LT01085,Desloratadine,False,dev,temporal_train,199,158,158,158,3,2,1,4,4,0,4,4,1,0,4,2,2,1,1,2,3,4,1,4
+LT00573,Desvenlafaxine succinate,False,dev,temporal_train,200,159,159,159,2,0,2,0,4,3,1,3,3,1,4,0,0,1,2,1,0,0,4,2
+LT03658,Deutetrabenazine,True,locked_test,temporal_test,201,160,160,160,,,,,,,,,,,,,,,,,,,,
+LT01972,Dexpanthenol,False,dev,temporal_train,202,161,161,161,0,2,3,1,0,1,0,4,1,3,4,3,2,3,3,1,0,2,4,3
+LT02056,Dextromethorphan polistirex,False,dev,temporal_train,203,162,162,162,3,4,0,4,1,1,2,1,3,3,4,0,1,1,3,4,1,0,2,1
+LT00327,Dextrose,False,dev,temporal_train,204,163,163,163,3,4,3,3,3,4,1,1,1,2,4,0,4,0,2,3,3,3,1,1
+LT00774,Diatrizoate sodium,False,dev,temporal_train,205,6,164,164,2,2,1,0,0,0,0,0,0,0,0,1,2,3,2,2,4,1,2,2
+LT00230,Diazepam,False,locked_test,temporal_train,206,130,30,30,,,,,,,,,,,,,,,,4,1,0,3,1
+LT00802,Dichlorphenamide,False,dev,temporal_train,207,6,165,165,4,4,0,4,0,0,0,0,0,0,4,1,0,4,1,3,3,3,3,0
+LT00084,Diclofenac sodium,False,dev,temporal_train,208,7,7,7,1,3,4,2,4,4,4,3,3,3,1,3,2,3,3,4,0,2,2,0
+LT02041,Dicloxacillin sodium,False,locked_test,temporal_train,209,133,46,46,,,,,,,,,,,,,,,,0,0,0,0,0
+LT00737,Dicyclomine hydrochloride,False,locked_test,temporal_train,210,164,166,166,,,,,,,,,,,,,,,,4,0,1,3,2
+LT01285,Didanosine,False,dev,temporal_train,211,165,167,167,3,3,0,1,3,3,0,2,2,2,1,1,4,1,2,0,3,3,1,3
+LT00806,Diethylpropion hydrochloride,False,dev,temporal_train,212,6,168,168,2,3,2,1,3,0,0,0,0,0,1,3,1,3,1,4,3,1,3,1
+LT03659,Difelikefalin acetate,True,dev,temporal_test,213,166,107,107,4,2,0,0,4,3,0,4,0,3,3,4,1,0,2,,,,,
+LT00085,Diflunisal,False,locked_test,temporal_train,214,167,41,41,,,,,,,,,,,,,,,,3,3,4,2,2
+LT00292,Digoxin,False,dev,temporal_train,215,168,169,169,0,3,3,1,3,2,3,3,4,2,2,0,2,4,4,2,4,0,0,3
+LT02218,Dihydroergotamine mesylate,False,locked_test,temporal_train,216,169,91,91,,,,,,,,,,,,,,,,0,2,3,0,3
+LT01292,Diltiazem hydrochloride,False,dev,temporal_train,217,170,170,170,3,1,1,1,4,3,2,3,3,1,2,3,2,0,0,2,0,4,2,1
+LT00545,Dimenhydrinate,False,dev,temporal_train,218,171,92,92,4,4,0,4,1,1,4,2,1,1,3,2,4,1,2,3,2,3,2,3
+LT00074,Dimercaprol,False,dev,temporal_train,219,172,171,171,2,1,1,2,4,1,3,2,2,3,2,2,0,1,0,0,2,0,2,4
+LT02877,Dimethyl fumarate,True,dev,temporal_test,220,173,172,172,1,0,0,2,1,4,2,0,1,4,4,0,2,3,1,,,,,
+LT01623,Diphenoxylate,False,locked_test,temporal_train,221,174,173,173,,,,,,,,,,,,,,,,2,0,1,1,2
+LT01302,Disopyramide phosphate,False,dev,temporal_train,222,82,174,174,3,1,1,0,3,1,2,3,4,1,1,2,2,1,2,3,3,2,3,1
+LT00295,Disulfiram,False,locked_test,temporal_train,223,175,175,175,,,,,,,,,,,,,,,,2,2,2,3,0
+LT01308,Dobutamine hydrochloride,False,dev,temporal_train,224,176,176,176,4,4,3,1,0,1,2,0,1,2,3,3,3,4,4,4,0,4,4,4
+LT01309,Docetaxel,False,dev,temporal_train,225,177,177,177,4,0,1,1,1,4,0,4,0,4,2,0,0,2,0,3,1,1,3,0
+LT01040,Dofetilide,False,locked_test,temporal_train,226,178,178,178,,,,,,,,,,,,,,,,2,2,4,2,2
+LT02905,Dolutegravir sodium,True,dev,temporal_test,227,179,179,179,2,2,3,1,0,0,4,2,0,1,2,4,2,2,0,,,,,
+LT00052,Donepezil hydrochloride,False,dev,temporal_train,228,180,180,180,2,2,2,4,2,3,3,3,4,4,2,2,1,1,3,2,4,4,0,4
+LT00015,Dopamine hydrochloride,False,dev,temporal_train,229,6,176,176,3,1,2,1,4,0,0,0,0,0,3,3,3,4,4,4,0,4,4,4
+LT00547,Doxapram hydrochloride,False,dev,temporal_train,230,181,181,181,4,0,1,2,2,1,1,2,4,1,0,2,2,2,0,0,0,4,2,2
+LT01313,Doxazosin mesylate,False,dev,temporal_train,231,182,23,23,0,1,4,0,1,3,0,3,2,0,4,3,3,0,3,2,4,3,1,2
+LT01314,Doxepin hydrochloride,False,dev,temporal_train,232,183,44,44,0,3,2,3,1,3,1,2,1,0,0,4,3,1,3,3,0,4,4,2
+LT00335,Doxorubicin hydrochloride,False,dev,temporal_train,233,154,155,155,4,0,1,2,3,4,0,2,3,2,3,1,1,2,3,4,4,1,0,0
+LT00393,Doxycycline,False,dev,temporal_train,234,184,182,182,0,0,2,0,1,4,2,3,4,2,2,1,1,1,0,0,1,3,3,3
+LT00727,Doxylamine succinate,False,locked_test,temporal_train,235,82,183,183,,,,,,,,,,,,,,,,0,3,2,4,4
+LT00671,Dronedarone hydrochloride,False,dev,temporal_train,236,34,42,42,2,2,2,4,1,2,1,1,2,1,1,1,2,2,2,1,1,3,4,3
+LT01317,Droperidol,False,dev,temporal_train,237,185,184,184,2,3,0,3,0,0,0,3,3,4,0,2,3,4,4,4,3,2,2,4
+LT01318,Droxicam,False,dev,temporal_train,238,186,185,185,3,2,3,2,4,2,4,4,1,1,0,4,0,1,0,1,1,4,2,1
+LT01788,Droxidopa,True,locked_test,temporal_test,239,6,186,186,,,,,,,,,,,,,,,,,,,,
+LT02035,Duloxetine hydrochloride,False,dev,temporal_train,240,187,59,59,2,4,2,0,0,3,3,1,1,2,3,4,4,3,3,2,2,3,0,3
+LT01112,Dutasteride,False,dev,temporal_train,241,188,187,187,2,4,1,3,0,3,0,2,3,3,2,0,1,1,3,4,3,0,1,4
+LT00740,Dyphylline,False,dev,temporal_train,242,33,40,40,0,0,1,4,4,3,3,4,3,4,2,1,1,0,1,2,2,4,0,1
+LT01849,Ebrotidine,False,dev,temporal_train,243,189,188,188,2,1,3,4,1,1,1,3,3,2,1,2,3,1,1,4,2,3,2,1
+LT03663,Edaravone,True,dev,temporal_test,244,190,189,189,1,1,4,4,4,2,3,1,4,3,1,4,1,0,0,,,,,
+LT02093,Edrophonium chloride,False,dev,temporal_train,245,6,190,190,0,2,1,4,1,0,0,0,0,0,3,2,1,2,2,2,4,2,0,0
+LT01323,Efavirenz,False,dev,temporal_train,246,191,191,191,0,1,3,2,1,4,0,1,0,1,2,1,1,3,0,2,2,0,0,0
+LT03666,Eliglustat tartrate,True,dev,temporal_test,247,192,192,192,3,2,0,4,4,2,4,1,4,1,0,2,3,3,4,,,,,
+LT00663,Eltrombopag olamine,False,dev,temporal_train,248,193,193,193,4,0,3,2,4,1,4,0,1,0,4,2,1,2,3,4,0,4,2,2
+LT03667,Empagliflozin,True,dev,temporal_test,249,194,100,100,1,2,3,3,3,2,2,4,0,3,1,3,4,2,1,,,,,
+LT00296,Enalapril maleate,False,dev,temporal_train,250,195,70,70,0,1,4,2,3,4,2,1,1,4,2,2,2,2,2,3,3,3,3,3
+LT01968,Entacapone,False,dev,temporal_train,251,6,194,194,0,2,1,4,3,0,0,0,0,0,4,4,3,4,0,0,1,4,3,2
+LT02444,Enzalutamide,True,locked_test,temporal_test,252,196,49,49,,,,,,,,,,,,,,,,,,,,
+LT01666,Ephedrine sulfate,False,dev,temporal_train,253,6,195,195,0,3,4,4,2,0,0,0,0,0,1,4,0,0,1,4,1,1,0,1
+LT00742,Epinephrine,False,locked_test,temporal_train,254,6,19,19,,,,,,,,,,,,,,,,1,4,2,0,4
+LT01149,Eplerenone,False,dev,temporal_train,255,197,196,196,3,3,3,1,2,2,1,1,2,0,4,4,2,3,3,2,1,0,4,4
+LT00194,Ergocalciferol,False,dev,temporal_train,256,87,98,98,0,3,3,0,2,3,1,1,2,3,2,1,4,3,4,0,1,3,0,3
+LT01214,Erlotinib hydrochloride,False,dev,temporal_train,257,198,86,86,2,2,3,0,2,2,0,3,2,2,3,3,1,4,4,2,3,3,1,3
+LT03673,Ertugliflozin,True,dev,temporal_test,258,199,100,100,0,4,0,3,3,1,3,2,2,1,1,3,4,2,1,,,,,
+LT00092,Erythromycin estolate,False,dev,temporal_train,259,123,67,67,2,3,1,2,1,1,2,3,1,1,2,0,0,0,0,4,2,2,1,0
+LT02929,Escitalopram oxalate,False,dev,temporal_train,260,200,197,197,2,2,3,3,4,4,4,3,0,3,3,1,3,0,3,1,4,1,4,2
+LT01333,Esmolol hydrochloride,False,dev,temporal_train,261,6,198,198,0,1,0,4,3,0,0,0,0,0,2,4,3,2,3,0,0,0,2,3
+LT01334,Estazolam,False,locked_test,temporal_train,262,24,199,199,,,,,,,,,,,,,,,,3,1,4,2,3
+LT00016,Estradiol valerate,False,dev,temporal_train,263,201,200,200,3,4,1,3,0,1,1,2,4,1,0,1,0,1,1,3,0,2,4,1
+LT01342,Estramustine phosphate sodium,False,dev,temporal_train,264,201,201,201,0,4,4,4,0,1,1,2,4,1,1,0,4,2,2,3,4,2,0,0
+LT01161,Eszopiclone,False,dev,temporal_train,265,202,202,202,0,3,4,0,1,2,1,4,1,3,1,3,4,1,3,4,3,4,0,0
+LT01345,Ethambutol hydrochloride,False,dev,temporal_train,266,203,203,203,1,0,2,3,1,2,1,1,3,4,2,4,3,0,2,0,1,2,3,3
+LT00926,Ethanolamine oleate,False,locked_test,temporal_train,267,204,38,38,,,,,,,,,,,,,,,,4,3,2,1,0
+LT01348,Ethionamide,False,dev,temporal_train,268,27,204,204,0,4,2,0,2,3,1,1,4,2,3,2,1,0,4,4,2,1,0,1
+LT01355,Etidronate disodium,False,locked_test,temporal_train,269,205,205,205,,,,,,,,,,,,,,,,4,0,4,0,2
+LT00240,Etodolac,False,locked_test,temporal_train,270,206,206,206,,,,,,,,,,,,,,,,1,2,2,0,0
+LT01357,Etomidate,False,locked_test,temporal_train,271,207,207,207,,,,,,,,,,,,,,,,1,3,4,4,0
+LT00094,Etoposide,False,dev,temporal_train,272,208,208,208,1,3,2,1,1,3,2,1,2,4,0,2,4,0,1,1,2,1,0,1
+LT00653,Etravirine,False,locked_test,temporal_train,273,209,209,209,,,,,,,,,,,,,,,,0,3,0,1,4
+LT01267,Everolimus,False,dev,temporal_train,274,210,210,210,4,4,1,1,3,3,4,2,3,3,4,0,4,0,3,0,4,1,4,0
+LT00394,Exemestane,False,dev,temporal_train,275,211,211,211,1,1,4,4,0,0,2,1,4,3,0,1,2,3,2,0,3,4,3,4
+LT01359,Exifone,False,dev,temporal_train,276,80,212,212,1,3,1,2,1,1,2,2,1,2,2,2,4,2,2,4,1,3,1,3
+LT01153,Ezetimibe,False,dev,temporal_train,277,212,213,213,3,3,3,2,4,1,0,1,4,4,3,0,4,4,3,1,2,0,1,2
+LT01870,Falnidamol,False,dev,temporal_train,278,213,86,86,0,1,0,3,4,0,4,2,4,1,3,3,1,4,4,2,3,3,1,3
+LT00095,Famotidine,False,dev,temporal_train,279,214,188,188,0,4,3,0,4,1,3,4,3,2,1,2,3,1,1,4,2,3,2,1
+LT00554,Febuxostat,False,locked_test,temporal_train,280,215,214,214,,,,,,,,,,,,,,,,0,1,3,0,3
+LT00097,Felbamate,False,locked_test,temporal_train,281,6,215,215,,,,,,,,,,,,,,,,2,1,4,3,4
+LT00397,Felodipine,False,locked_test,temporal_train,282,37,45,45,,,,,,,,,,,,,,,,3,4,0,2,0
+LT01846,Fenclozic acid,False,dev,temporal_train,283,215,216,216,2,0,4,0,4,1,2,0,2,2,2,3,4,2,3,0,2,2,4,3
+LT00098,Fenofibrate,False,dev,temporal_train,284,80,131,131,3,0,0,3,0,1,2,2,1,2,1,1,4,4,1,4,1,4,4,2
+LT00670,Fenofibric acid,False,dev,temporal_train,285,80,131,131,0,3,3,2,0,1,2,2,1,2,1,1,4,4,1,4,1,4,4,2
+LT00944,Fenoldopam mesylate,False,dev,temporal_train,286,216,217,217,2,0,2,1,3,0,2,0,0,1,4,4,0,0,0,0,1,2,1,2
+LT00099,Fenoprofen calcium,False,dev,temporal_train,287,217,218,218,1,3,2,3,3,2,1,3,4,3,3,3,4,3,4,4,4,4,4,4
+LT00590,Fesoterodine fumarate,False,locked_test,temporal_train,288,171,219,219,,,,,,,,,,,,,,,,2,0,4,3,3
+LT01370,Fexofenadine hydrochloride,False,dev,temporal_train,289,218,220,220,2,2,2,2,3,4,1,4,3,3,0,1,1,0,2,3,3,3,0,3
+LT01371,Fialuridine,False,dev,temporal_train,290,219,221,221,1,2,0,3,0,2,2,2,1,4,0,3,0,4,1,0,2,1,1,4
+LT00701,Fiduxosin,False,dev,temporal_train,291,220,222,222,0,4,0,4,1,2,0,2,3,0,1,2,3,3,3,2,2,1,3,2
+LT00167,Finasteride,False,dev,temporal_train,292,221,187,187,2,1,3,2,2,4,4,2,4,3,2,0,1,1,3,4,3,0,1,4
+LT03679,Finerenone,True,dev,temporal_test,293,222,223,223,3,4,3,2,4,2,1,1,0,3,4,3,3,3,0,,,,,
+LT02342,Fingolimod hydrochloride,True,dev,temporal_test,294,6,224,224,0,0,3,3,0,0,0,0,0,0,0,0,2,2,2,,,,,
+LT01372,Fipexide,False,dev,temporal_train,295,223,225,225,2,1,3,2,4,1,2,0,3,3,4,4,4,2,1,1,3,1,3,1
+LT00857,Flavoxate hydrochloride,False,dev,temporal_train,296,224,226,226,0,3,1,3,0,4,1,0,4,1,3,3,3,4,4,0,2,0,4,3
+LT01375,Flecainide acetate,False,dev,temporal_train,297,225,227,227,2,4,4,4,3,0,3,2,3,0,0,1,0,1,3,0,4,0,2,0
+LT03680,Flibanserin,True,dev,temporal_test,298,226,228,228,3,2,2,2,3,1,3,3,3,1,1,2,2,4,4,,,,,
+LT00179,Fluconazole,False,dev,temporal_train,299,227,229,229,2,1,0,4,4,2,3,0,4,3,4,3,0,0,0,2,1,4,2,1
+LT01382,Fludarabine phosphate,False,dev,temporal_train,300,13,15,15,2,0,1,1,2,2,2,3,1,0,0,3,3,0,0,2,0,0,4,0
+LT00399,Fludrocortisone acetate,False,locked_test,temporal_train,301,228,230,230,,,,,,,,,,,,,,,,2,2,2,2,4
+LT01384,Flumazenil,False,dev,temporal_train,302,229,231,231,1,4,4,3,1,4,3,2,0,2,0,1,1,2,3,2,4,2,0,4
+LT00894,Fluorescein sodium,False,dev,temporal_train,303,230,232,232,4,0,4,4,1,3,0,1,1,1,1,0,4,1,2,3,1,1,2,2
+LT01029,Fluorouracil,False,dev,temporal_train,304,231,233,233,1,0,2,3,1,2,3,4,4,3,3,1,3,3,2,1,0,2,4,1
+LT00018,Fluoxetine hydrochloride,False,dev,temporal_train,305,50,59,59,0,2,3,4,4,3,3,2,1,3,3,4,4,3,3,2,2,3,0,3
+LT01394,Flurazepam hydrochloride,False,locked_test,temporal_train,306,130,30,30,,,,,,,,,,,,,,,,4,1,0,3,1
+LT00298,Flurbiprofen sodium,False,dev,temporal_train,307,167,218,218,4,3,0,2,0,4,1,3,3,0,3,3,4,3,4,4,4,4,4,4
+LT00101,Flutamide,False,dev,temporal_train,308,6,234,234,3,3,1,3,3,0,0,0,0,0,0,0,2,4,2,0,1,3,2,4
+LT00172,Fluvastatin sodium,False,locked_test,temporal_train,309,232,60,60,,,,,,,,,,,,,,,,3,3,3,2,2
+LT01580,Folic acid,False,dev,temporal_train,310,233,235,235,2,3,2,2,0,1,3,2,1,2,1,4,0,1,0,3,3,3,4,1
+LT03681,Fosdenopterin hydrobromide,True,dev,temporal_test,311,234,236,236,3,1,0,2,4,2,3,0,3,0,4,3,3,0,2,,,,,
+LT01398,Fosfomycin tromethamine,False,dev,temporal_train,312,235,237,237,1,0,4,1,4,3,0,4,3,1,3,1,4,0,1,0,4,2,1,3
+LT01399,Fosinopril sodium,False,dev,temporal_train,313,236,70,70,0,2,4,4,2,1,2,0,2,1,2,2,2,2,2,3,3,3,3,3
+LT01400,Fosphenytoin sodium,False,dev,temporal_train,314,237,238,238,4,0,2,4,1,1,3,4,4,3,1,1,1,4,3,4,0,0,4,2
+LT00658,Fospropofol disodium,False,dev,temporal_train,315,6,239,239,0,4,3,3,4,0,0,0,0,0,1,4,4,0,4,2,3,0,0,0
+LT01054,Frovatriptan succinate,False,dev,temporal_train,316,238,240,240,2,2,3,1,4,4,1,1,2,2,1,2,3,3,3,2,1,3,2,2
+LT00300,Gabapentin,False,dev,temporal_train,317,239,241,241,2,0,2,0,3,3,1,3,4,4,2,4,0,2,2,4,3,3,0,2
+LT03684,Gabapentin enacarbil,True,dev,temporal_test,318,239,241,241,3,1,2,3,4,3,1,3,4,4,2,4,0,2,2,,,,,
+LT00402,Gefitinib,False,dev,temporal_train,319,240,86,86,0,0,0,2,4,0,3,1,3,1,3,3,1,4,4,2,3,3,1,3
+LT01407,Gemcitabine hydrochloride,False,dev,temporal_train,320,91,242,242,0,4,2,4,1,4,4,2,3,4,4,2,4,2,0,4,0,2,3,1
+LT00020,Gemfibrozil,False,dev,temporal_train,321,6,243,243,1,3,1,0,3,0,0,0,0,0,3,1,0,4,4,2,3,3,2,0
+LT01084,Gemifloxacin mesylate,False,dev,temporal_train,322,241,17,17,3,0,4,4,2,1,3,1,3,2,4,0,3,2,4,1,1,1,0,1
+LT02092,Glafenine,False,locked_test,temporal_train,323,242,244,244,,,,,,,,,,,,,,,,3,4,0,2,1
+LT00173,Glimepiride,False,dev,temporal_train,324,243,245,245,0,0,4,2,0,1,4,2,0,4,0,4,0,2,3,4,3,1,0,4
+LT00243,Glipizide,False,dev,temporal_train,325,244,245,245,2,1,4,3,1,1,3,3,1,0,0,4,0,2,3,4,3,1,0,4
+LT00302,Glyburide,False,dev,temporal_train,326,245,245,245,0,1,0,4,2,3,1,2,2,2,0,4,0,2,3,4,3,1,0,4
+LT00836,Glycopyrrolate,False,dev,temporal_train,327,246,246,246,1,2,0,1,3,0,1,3,3,3,3,3,0,4,3,1,4,4,0,3
+LT00558,Griseofulvin,False,dev,temporal_train,328,247,247,247,3,2,0,3,3,4,2,4,3,0,3,0,4,3,4,0,0,0,0,2
+LT01100,Guaifenesin,False,dev,temporal_train,329,6,248,248,3,1,2,3,3,0,0,0,0,0,2,2,1,0,1,0,3,0,4,0
+LT00829,Guanethidine monosulfate,False,dev,temporal_train,330,248,249,249,1,0,3,0,2,1,3,4,2,3,3,0,0,2,3,3,4,4,1,0
+LT02427,Haloperidol decanoate,False,locked_test,temporal_train,331,249,250,250,,,,,,,,,,,,,,,,3,2,2,4,3
+LT00405,Haloperidol lactate,False,locked_test,temporal_train,332,249,250,250,,,,,,,,,,,,,,,,3,2,2,4,3
+LT00706,Histamine phosphate,False,dev,temporal_train,333,119,251,251,4,3,3,0,2,2,2,3,2,3,3,4,1,4,2,3,1,3,0,0
+LT00559,Hydralazine hydrochloride,False,dev,temporal_train,334,250,252,252,3,1,4,0,0,2,0,4,3,0,3,2,0,4,2,4,0,1,0,4
+LT01433,Hydrochlorothiazide,False,dev,temporal_train,335,251,121,121,0,1,0,4,2,2,0,1,4,2,2,2,0,4,1,1,2,2,2,3
+LT00188,Hydrocortisone acetate,False,dev,temporal_train,336,228,142,142,0,1,4,2,1,4,4,0,2,1,4,4,3,3,3,2,4,1,3,4
+LT02026,Hydroxychloroquine sulfate,False,dev,temporal_train,337,115,120,120,1,3,4,1,4,2,4,3,1,2,0,0,2,2,4,3,4,1,1,1
+LT00106,Hydroxyurea,False,dev,temporal_train,338,252,253,253,0,2,4,1,4,3,0,4,0,3,1,3,2,0,3,1,4,0,3,0
+LT01437,Hydroxyzine hydrochloride,False,dev,temporal_train,339,112,116,116,2,2,1,2,0,3,1,4,2,0,1,3,3,0,0,1,1,0,0,0
+LT01156,Ibandronate sodium,False,dev,temporal_train,340,253,21,21,1,3,0,4,1,0,1,0,4,2,2,4,2,2,2,3,3,2,0,2
+LT02898,Ibrutinib,True,locked_test,temporal_test,341,254,254,254,,,,,,,,,,,,,,,,,,,,
+LT00560,Ibufenac,False,dev,temporal_train,342,6,255,255,0,4,3,3,0,0,0,0,0,0,3,4,0,0,3,3,4,2,0,4
+LT00199,Ibuprofen,False,dev,temporal_train,343,6,218,218,3,3,4,4,4,0,0,0,0,0,3,3,4,3,4,4,4,4,4,4
+LT00974,Ibutilide fumarate,False,dev,temporal_train,344,6,256,256,0,0,2,2,4,0,0,0,0,0,4,4,3,3,2,1,0,2,4,2
+LT03610,Idelalisib,True,dev,temporal_test,345,255,257,257,1,2,4,0,2,2,4,1,4,3,0,1,4,2,1,,,,,
+LT00562,Ifosfamide,False,dev,temporal_train,346,143,258,258,0,2,1,2,1,4,4,2,1,4,2,0,0,1,4,4,4,3,3,0
+LT00107,Imatinib mesylate,False,dev,temporal_train,347,256,259,259,4,4,2,3,2,3,1,0,3,3,4,3,4,1,3,0,0,0,1,4
+LT00108,Imipramine hydrochloride,False,dev,temporal_train,348,129,122,122,0,4,4,4,1,1,1,2,2,4,1,1,1,1,1,2,2,2,2,2
+LT00141,Indocyanine green,False,dev,temporal_train,349,257,260,260,3,2,2,3,0,1,2,0,4,3,1,3,1,2,3,4,0,2,0,1
+LT00022,Indomethacin,False,dev,temporal_train,350,258,133,133,2,4,4,3,0,0,2,3,2,3,1,1,1,3,4,4,3,2,1,0
+LT00257,Iothalamate meglumine,False,dev,temporal_train,351,6,164,164,1,0,3,3,3,0,0,0,0,0,0,1,2,3,2,2,4,1,2,2
+LT00419,Ioversol,False,locked_test,temporal_train,352,6,261,261,,,,,,,,,,,,,,,,3,4,3,1,3
+LT00109,Iproniazid,False,dev,temporal_train,353,27,262,262,4,1,3,3,0,3,1,1,4,2,3,2,0,4,1,0,2,1,4,4
+LT01005,Irbesartan,False,dev,temporal_train,354,259,263,263,1,1,2,4,2,0,0,1,1,2,3,2,2,4,2,2,3,4,0,4
+LT01466,Irinotecan hydrochloride,False,locked_test,temporal_train,355,260,264,264,,,,,,,,,,,,,,,,3,1,3,1,0
+LT00696,Isaxonine,False,dev,temporal_train,356,261,265,265,3,2,0,1,1,4,1,2,3,1,0,4,4,1,4,0,0,3,4,4
+LT00306,Isoniazid,False,dev,temporal_train,357,27,262,262,0,0,0,0,4,3,1,1,4,2,3,2,0,4,1,0,2,1,4,4
+LT00200,Isoproterenol hydrochloride,False,locked_test,temporal_train,358,6,19,19,,,,,,,,,,,,,,,,1,4,2,0,4
+LT00818,Isosorbide dinitrate,False,dev,temporal_train,359,262,266,266,0,2,0,4,1,3,1,4,4,2,3,1,3,4,2,3,2,0,0,3
+LT02089,Isoxsuprine hydrochloride,False,dev,temporal_train,360,178,267,267,3,3,1,2,2,4,4,4,3,4,0,3,0,4,0,0,0,1,3,2
+LT01475,Isradipine,False,locked_test,temporal_train,361,263,45,45,,,,,,,,,,,,,,,,3,4,0,2,0
+LT03695,Istradefylline,True,dev,temporal_test,362,264,268,268,0,2,3,0,2,0,4,3,4,3,3,2,3,4,1,,,,,
+LT00182,Itraconazole,False,dev,temporal_train,363,265,269,269,4,3,1,0,1,0,0,2,2,4,3,3,2,1,4,1,4,1,3,0
+LT02665,Ivabradine hydrochloride,True,dev,temporal_test,364,266,270,270,3,4,2,0,0,3,2,2,4,2,4,3,1,0,1,,,,,
+LT02431,Ivacaftor,True,dev,temporal_test,365,267,271,271,3,2,2,0,3,4,1,1,1,2,4,3,3,2,0,,,,,
+LT00568,Ivermectin,False,dev,temporal_train,366,268,272,272,1,3,0,3,3,3,0,4,1,4,4,4,2,1,3,0,4,0,1,1
+LT01477,Kanamycin,False,dev,temporal_train,367,29,35,35,2,2,3,0,2,4,3,1,2,1,1,3,2,2,4,4,3,4,4,2
+LT00859,Ketamine hydrochloride,False,dev,temporal_train,368,269,273,273,0,1,2,2,1,0,4,4,4,0,4,0,3,4,4,3,3,2,3,1
+LT00111,Ketoconazole,False,dev,temporal_train,369,270,269,269,2,2,1,1,0,0,4,1,4,3,3,3,2,1,4,1,4,1,3,0
+LT00023,Ketoprofen,False,dev,temporal_train,370,80,218,218,4,4,1,2,3,1,2,2,1,2,3,3,4,3,4,4,4,4,4,4
+LT00204,Ketorolac tromethamine,False,locked_test,temporal_train,371,271,274,274,,,,,,,,,,,,,,,,3,1,4,1,2
+LT00112,Labetalol hydrochloride,False,locked_test,temporal_train,372,176,19,19,,,,,,,,,,,,,,,,1,4,2,0,4
+LT02745,Lactitol,True,dev,temporal_test,373,163,163,163,4,2,0,4,2,4,1,1,1,2,4,0,4,0,2,,,,,
+LT00886,Lactulose,False,dev,temporal_train,374,272,35,35,0,1,0,3,2,3,3,2,3,4,1,3,2,2,4,4,3,4,4,2
+LT00569,Lamivudine,False,dev,temporal_train,375,273,242,242,3,4,1,3,0,4,1,3,4,1,4,2,4,2,0,4,0,2,3,1
+LT01481,Lamotrigine,False,dev,temporal_train,376,274,275,275,2,3,2,3,2,2,3,3,3,1,1,4,2,1,4,2,1,3,4,1
+LT00307,Lansoprazole,False,dev,temporal_train,377,275,276,276,3,3,1,2,2,3,3,4,4,4,4,3,4,1,4,1,4,0,2,1
+LT02204,Lapatinib ditosylate,False,dev,temporal_train,378,276,277,277,2,3,4,1,3,4,2,3,4,0,2,4,3,1,0,3,4,4,4,3
+LT03699,Lasmiditan succinate,True,locked_test,temporal_test,379,277,278,278,,,,,,,,,,,,,,,,,,,,
+LT00113,Leflunomide,False,locked_test,temporal_train,380,278,279,279,,,,,,,,,,,,,,,,3,1,1,1,1
+LT03700,Lemborexant,True,dev,temporal_test,381,279,280,280,2,0,3,0,4,4,1,1,0,3,4,3,2,0,3,,,,,
+LT01238,Lenalidomide,False,locked_test,temporal_train,382,280,281,281,,,,,,,,,,,,,,,,0,3,1,2,2
+LT03701,Letermovir,True,locked_test,temporal_test,383,281,282,282,,,,,,,,,,,,,,,,,,,,
+LT00572,Letrozole,False,dev,temporal_train,384,282,283,283,1,1,1,1,1,3,4,3,3,3,1,3,3,2,0,3,2,0,2,1
+LT01059,Levetiracetam,False,dev,temporal_train,385,79,89,89,2,4,2,1,4,1,3,1,0,3,3,0,4,0,4,1,3,4,0,2
+LT01486,Levocarnitine,False,dev,temporal_train,386,283,77,77,4,0,2,3,0,0,4,0,4,0,0,0,3,0,0,1,1,2,1,1
+LT02437,Levoleucovorin,False,dev,temporal_train,387,284,235,235,4,1,4,0,2,2,1,2,4,3,1,4,0,1,0,3,3,3,4,1
+LT02442,Levomefolate calcium,False,dev,temporal_train,388,284,235,235,1,4,0,4,2,2,1,2,4,3,1,4,0,1,0,3,3,3,4,1
+LT01489,Levonorgestrel,False,dev,temporal_train,389,228,200,200,1,0,4,4,0,4,4,0,2,1,0,1,0,1,1,3,0,2,4,1
+LT00752,Levorphanol tartrate,False,dev,temporal_train,390,162,162,162,2,3,1,0,0,1,2,1,3,3,4,0,1,1,3,4,1,0,2,1
+LT01072,Levothyroxine sodium,False,locked_test,temporal_train,391,217,284,284,,,,,,,,,,,,,,,,1,1,1,1,1
+LT01905,Lidocaine,False,dev,temporal_train,392,6,285,285,4,3,3,3,2,0,0,0,0,0,2,3,4,0,3,4,4,0,0,3
+LT02445,Linagliptin,True,dev,temporal_test,393,285,286,286,3,0,2,1,2,3,3,4,1,1,2,3,2,1,0,,,,,
+LT01077,Linezolid,False,locked_test,temporal_train,394,286,287,287,,,,,,,,,,,,,,,,2,3,4,2,2
+LT00783,Liothyronine sodium,False,locked_test,temporal_train,395,217,284,284,,,,,,,,,,,,,,,,1,1,1,1,1
+LT01492,Lisinopril,False,dev,temporal_train,396,195,70,70,2,1,0,3,3,4,2,1,1,4,2,2,2,2,2,3,3,3,3,3
+LT01776,Lofexidine hydrochloride,True,dev,temporal_test,397,287,288,288,3,0,0,1,0,0,0,4,0,2,4,2,0,2,1,,,,,
+LT02398,Lomitapide mesylate,True,dev,temporal_test,398,288,289,289,4,1,3,3,3,4,2,4,4,3,4,3,2,3,4,,,,,
+LT00575,Lomustine,False,dev,temporal_train,399,239,290,290,3,4,1,2,3,3,1,3,4,4,4,3,4,1,4,4,1,1,1,1
+LT02087,Loperamide hydrochloride,False,locked_test,temporal_train,400,174,250,250,,,,,,,,,,,,,,,,3,2,2,4,3
+LT01497,Loracarbef,False,locked_test,temporal_train,401,289,46,46,,,,,,,,,,,,,,,,0,0,0,0,0
+LT01498,Loratadine,False,dev,temporal_train,402,158,158,158,4,2,4,2,2,0,4,4,1,0,4,2,2,1,1,2,3,4,1,4
+LT00181,Lorazepam,False,locked_test,temporal_train,403,130,135,135,,,,,,,,,,,,,,,,4,3,3,0,0
+LT01499,Losartan potassium,False,dev,temporal_train,404,290,291,291,4,2,3,2,0,3,3,3,1,4,4,3,4,2,3,4,0,1,3,2
+LT00576,Lovastatin,False,dev,temporal_train,405,291,292,292,4,0,1,4,4,4,3,2,3,2,0,0,0,4,2,1,0,0,4,4
+LT01240,Lubiprostone,False,dev,temporal_train,406,292,293,293,4,4,2,2,3,3,4,4,1,0,0,2,2,3,3,3,4,0,3,3
+LT00686,Lumiracoxib,False,dev,temporal_train,407,7,7,7,4,0,0,2,3,4,4,3,3,3,1,3,2,3,3,4,0,2,2,0
+LT02411,Lurasidone hydrochloride,True,dev,temporal_test,408,293,294,294,2,3,0,2,3,1,0,2,0,0,2,1,3,0,0,,,,,
+LT03708,Lusutrombopag,True,dev,temporal_test,409,294,295,295,2,4,3,3,2,4,3,1,1,4,0,4,4,3,1,,,,,
+LT03709,Macimorelin acetate,True,locked_test,temporal_test,410,295,296,296,,,,,,,,,,,,,,,,,,,,
+LT02451,Macitentan,True,dev,temporal_test,411,296,297,297,4,0,4,1,2,0,2,2,0,3,2,3,2,2,1,,,,,
+LT00024,Mannitol,False,dev,temporal_train,412,297,298,298,3,2,2,4,2,3,1,1,0,4,2,4,3,2,4,4,2,1,3,2
+LT00640,Maraviroc,False,dev,temporal_train,413,298,299,299,0,4,1,3,1,4,2,2,1,4,3,2,4,2,0,2,1,0,2,1
+LT03558,Maribavir,True,dev,temporal_test,414,299,300,300,4,3,3,4,4,4,2,3,4,4,2,4,0,0,0,,,,,
+LT01508,Mebanazine,False,dev,temporal_train,415,6,267,267,4,0,0,1,4,0,0,0,0,0,0,3,0,4,0,0,0,1,3,2
+LT00308,Mebendazole,False,dev,temporal_train,416,300,18,18,4,2,4,1,2,2,2,2,2,4,0,2,2,1,4,2,0,4,3,0
+LT00781,Mecamylamine hydrochloride,False,dev,temporal_train,417,301,301,301,1,2,2,3,1,0,2,0,0,4,3,1,3,0,1,0,2,4,0,4
+LT00792,Meclizine hydrochloride,False,dev,temporal_train,418,302,116,116,3,0,4,0,2,2,0,1,4,2,1,3,3,0,0,1,1,0,0,0
+LT00116,Mefenamic acid,False,dev,temporal_train,419,7,302,302,4,1,4,3,1,4,4,3,3,3,4,3,1,1,2,3,0,3,1,4
+LT01514,Mefloquine hydrochloride,False,dev,temporal_train,420,303,303,303,4,1,4,1,1,2,0,3,1,0,4,0,2,0,1,1,0,1,0,0
+LT00117,Meloxicam,False,dev,temporal_train,421,304,304,304,3,4,4,0,2,0,1,1,1,1,2,1,2,0,0,3,2,3,2,3
+LT01517,Melphalan,False,dev,temporal_train,422,6,71,71,1,3,2,1,2,0,0,0,0,0,4,4,1,3,4,2,2,0,0,2
+LT01908,Memantine hydrochloride,False,locked_test,temporal_train,423,305,305,305,,,,,,,,,,,,,,,,0,1,0,1,4
+LT02110,Mepazine,False,dev,temporal_train,424,306,306,306,3,1,1,1,0,4,2,4,0,3,3,4,0,2,2,1,0,3,4,3
+LT00790,Mepenzolate bromide,False,dev,temporal_train,425,307,246,246,4,1,2,2,2,4,4,3,0,2,3,3,0,4,3,1,4,4,0,3
+LT00713,Meperidine hydrochloride,False,locked_test,temporal_train,426,308,173,173,,,,,,,,,,,,,,,,2,0,1,1,2
+LT00822,Mepivacaine hydrochloride,False,dev,temporal_train,427,309,307,307,1,3,3,0,3,4,0,3,3,3,4,0,3,2,4,1,4,0,1,2
+LT01521,Meprobamate,False,locked_test,temporal_train,428,310,109,109,,,,,,,,,,,,,,,,4,1,2,3,2
+LT00003,Mercaptopurine,False,locked_test,temporal_train,429,311,308,308,,,,,,,,,,,,,,,,0,1,3,2,4
+LT01525,Meropenem,False,dev,temporal_train,430,312,309,309,4,3,4,0,1,1,2,0,3,0,3,0,2,4,4,0,1,2,0,4
+LT00414,Mesalamine,False,locked_test,temporal_train,431,6,41,41,,,,,,,,,,,,,,,,3,3,4,2,2
+LT02086,Metaproterenol sulfate,False,locked_test,temporal_train,432,6,19,19,,,,,,,,,,,,,,,,1,4,2,0,4
+LT00841,Metaxalone,False,dev,temporal_train,433,313,310,310,4,4,0,2,4,1,1,4,1,0,1,2,4,0,1,2,4,4,4,3
+LT00119,Metformin hydrochloride,False,dev,temporal_train,434,314,311,311,4,3,1,2,3,0,0,2,2,0,4,3,1,4,1,0,2,4,3,3
+LT00716,Methamphetamine hydrochloride,False,dev,temporal_train,435,6,76,76,3,1,1,2,3,0,0,0,0,0,2,1,1,1,2,0,3,1,3,2
+LT01532,Methazolamide,False,dev,temporal_train,436,315,312,312,4,2,4,3,1,0,3,2,0,4,4,4,4,2,3,3,1,4,1,3
+LT00580,Methimazole,False,locked_test,temporal_train,437,316,313,313,,,,,,,,,,,,,,,,4,2,4,3,4
+LT01468,Methionine,False,dev,temporal_train,438,317,55,55,0,1,4,0,1,0,4,1,1,0,0,0,0,2,2,4,2,0,1,0
+LT00026,Methotrexate sodium,False,dev,temporal_train,439,318,235,235,0,2,0,0,2,2,4,3,1,1,1,4,0,1,0,3,3,3,4,1
+LT01537,Methoxsalen,False,dev,temporal_train,440,319,314,314,1,1,2,0,3,0,3,4,2,2,1,3,2,0,3,4,0,1,4,0
+LT01547,Methscopolamine bromide,False,dev,temporal_train,441,320,62,62,0,4,0,4,3,3,4,1,1,1,0,0,0,0,0,2,0,1,3,0
+LT00787,Methsuximide,False,dev,temporal_train,442,321,315,315,3,3,3,3,2,0,2,2,3,2,2,1,0,2,4,0,4,1,2,3
+LT00121,Methyldopa,False,dev,temporal_train,443,6,176,176,4,3,2,4,3,0,0,0,0,0,3,3,3,4,4,4,0,4,4,4
+LT02074,Methylergonovine maleate,False,dev,temporal_train,444,322,316,316,3,4,2,3,2,4,3,4,1,4,0,4,4,2,1,2,2,3,1,3
+LT00570,Methylnaltrexone bromide,False,dev,temporal_train,445,323,317,317,0,2,2,3,1,2,2,4,4,2,4,4,3,4,3,0,1,0,1,1
+LT01545,Methylphenidate hydrochloride,False,dev,temporal_train,446,324,318,318,3,3,0,1,2,4,4,3,0,3,4,2,2,3,1,4,3,2,3,3
+LT00478,Methylprednisolone,False,dev,temporal_train,447,325,93,93,1,1,3,0,0,4,1,2,3,2,2,4,0,1,3,1,0,2,0,4
+LT00222,Methyltestosterone,False,dev,temporal_train,448,228,142,142,1,3,1,0,0,4,4,0,2,1,4,4,3,3,3,2,4,1,3,4
+LT02072,Methysergide maleate,False,dev,temporal_train,449,322,316,316,3,4,1,3,2,4,3,4,1,4,0,4,4,2,1,2,2,3,1,3
+LT01549,Metoclopramide hydrochloride,False,dev,temporal_train,450,6,39,39,3,0,4,3,0,0,0,0,0,0,1,4,0,3,3,3,3,0,1,2
+LT00309,Metoprolol tartrate,False,dev,temporal_train,451,6,6,6,1,2,0,3,3,0,0,0,0,0,1,1,1,3,1,0,0,4,3,1
+LT00584,Metronidazole,False,dev,temporal_train,452,119,319,319,2,2,1,0,3,2,2,3,2,3,1,4,3,0,3,3,4,0,4,2
+LT00838,Metyrapone,False,dev,temporal_train,453,326,320,320,1,0,1,4,4,0,4,1,0,0,1,2,4,2,2,2,4,2,2,2
+LT00895,Metyrosine,False,dev,temporal_train,454,6,321,321,3,3,0,2,4,0,0,0,0,0,3,4,3,3,4,1,2,4,4,3
+LT01553,Mexiletine hydrochloride,False,dev,temporal_train,455,6,322,322,2,4,3,4,0,0,0,0,0,0,1,1,1,2,3,2,1,2,0,3
+LT01557,Midazolam hydrochloride,False,locked_test,temporal_train,456,327,30,30,,,,,,,,,,,,,,,,4,1,0,3,1
+LT01558,Midodrine hydrochloride,False,dev,temporal_train,457,6,323,323,0,1,1,3,3,0,0,0,0,0,2,0,2,4,3,3,3,1,2,1
+LT00184,Mifepristone,False,dev,temporal_train,458,328,324,324,0,4,2,3,3,3,1,2,1,4,0,3,2,4,1,0,3,3,4,0
+LT03712,Migalastat hydrochloride,True,locked_test,temporal_test,459,329,325,325,,,,,,,,,,,,,,,,,,,,
+LT00992,Miglitol,False,dev,temporal_train,460,329,326,326,1,1,4,4,0,1,4,3,2,4,2,1,2,3,4,3,2,1,3,2
+LT01126,Miglustat,False,dev,temporal_train,461,329,326,326,2,1,0,3,3,1,4,3,2,4,2,1,2,3,4,3,2,1,3,2
+LT01263,Milnacipran hydrochloride,False,dev,temporal_train,462,330,327,327,1,3,4,3,2,2,4,0,1,2,2,0,3,3,3,0,1,2,0,0
+LT00416,Minocycline hydrochloride,False,dev,temporal_train,463,184,182,182,1,3,0,4,1,4,2,3,4,2,2,1,1,1,0,0,1,3,3,3
+LT00587,Minoxidil,False,dev,temporal_train,464,331,328,328,1,2,2,0,4,0,1,1,3,1,0,4,0,0,3,1,1,2,1,3
+LT01560,Mirtazapine,False,dev,temporal_train,465,332,329,329,2,3,1,0,1,2,2,4,2,4,1,0,4,3,2,2,4,3,2,1
+LT00588,Mitomycin,False,dev,temporal_train,466,333,330,330,4,2,0,1,1,2,3,3,4,2,4,1,1,1,3,1,2,0,1,4
+LT01564,Mitotane,False,dev,temporal_train,467,171,331,331,1,4,1,4,2,1,4,2,1,1,3,2,2,1,3,0,2,0,1,4
+LT01565,Mitoxantrone hydrochloride,False,dev,temporal_train,468,334,332,332,1,4,4,0,2,2,2,2,0,3,0,0,4,3,3,3,4,2,4,3
+LT00589,Modafinil,False,locked_test,temporal_train,469,171,215,215,,,,,,,,,,,,,,,,2,1,4,3,4
+LT02007,Montelukast sodium,False,dev,temporal_train,470,335,333,333,4,2,4,1,1,2,1,3,4,3,3,3,1,4,1,3,1,2,3,0
+LT00905,Morphine sulfate,False,dev,temporal_train,471,135,317,317,4,4,3,2,0,4,4,2,4,2,4,4,3,4,3,0,1,0,1,1
+LT02008,Moxifloxacin hydrochloride,False,dev,temporal_train,472,336,128,128,2,2,0,3,2,2,4,3,3,1,4,4,3,0,0,3,4,2,3,3
+LT01574,Moxisylyte,False,locked_test,temporal_train,473,6,334,334,,,,,,,,,,,,,,,,3,3,2,1,0
+LT01288,Mycophenolate mofetil,False,dev,temporal_train,474,337,335,335,1,3,3,4,1,1,3,4,3,4,2,1,2,0,3,0,2,1,2,3
+LT00910,Nabilone,False,dev,temporal_train,475,338,336,336,3,2,0,2,0,3,4,1,3,2,4,2,2,0,4,1,1,4,4,4
+LT01583,Nafcillin sodium,False,locked_test,temporal_train,476,339,46,46,,,,,,,,,,,,,,,,0,0,0,0,0
+LT01586,Nalbuphine hydrochloride,False,dev,temporal_train,477,340,317,317,4,3,1,0,0,1,0,2,1,2,4,4,3,4,3,0,1,0,1,1
+LT03716,Naldemedine tosylate,True,dev,temporal_test,478,341,317,317,1,1,4,0,2,4,0,3,0,4,4,4,3,4,3,,,,,
+LT03717,Naloxegol oxalate,True,dev,temporal_test,479,342,317,317,4,1,2,1,1,2,4,3,2,4,4,4,3,4,3,,,,,
+LT00592,Naloxone hydrochloride,False,dev,temporal_train,480,343,317,317,0,1,4,3,1,3,3,2,2,4,4,4,3,4,3,0,1,0,1,1
+LT02121,Nandrolone phenpropionate,False,dev,temporal_train,481,344,200,200,2,0,0,1,3,2,4,3,2,1,0,1,0,1,1,3,0,2,4,1
+LT00593,Naproxen,False,dev,temporal_train,482,345,218,218,1,4,1,2,2,1,4,4,1,1,3,3,4,3,4,4,4,4,4,4
+LT00124,Nefazodone hydrochloride,False,dev,temporal_train,483,346,337,337,0,3,2,0,0,1,1,1,3,3,0,4,1,3,0,4,0,1,3,3
+LT01233,Nelarabine,False,dev,temporal_train,484,13,15,15,2,2,3,4,4,2,2,3,1,0,0,3,3,0,0,2,0,0,4,0
+LT01012,Nelfinavir mesylate,False,locked_test,temporal_train,485,347,338,338,,,,,,,,,,,,,,,,2,3,1,4,3
+LT00595,Neomycin sulfate,False,dev,temporal_train,486,348,35,35,0,4,4,0,3,2,1,4,3,2,1,3,2,2,4,4,3,4,4,2
+LT00260,Nevirapine,False,dev,temporal_train,487,349,339,339,2,4,0,3,3,2,1,1,2,4,0,2,2,0,4,1,1,1,2,1
+LT00312,Niacin,False,dev,temporal_train,488,27,320,320,2,2,1,1,0,3,1,1,4,2,1,2,4,2,2,2,4,2,2,2
+LT01594,Nialamide,False,dev,temporal_train,489,350,262,262,0,1,3,1,2,1,1,1,0,4,3,2,0,4,1,0,2,1,4,4
+LT00313,Nifedipine,False,locked_test,temporal_train,490,37,45,45,,,,,,,,,,,,,,,,3,4,0,2,0
+LT02164,Nifurtimox,True,dev,temporal_test,491,351,150,150,4,2,0,4,1,2,0,1,1,2,2,2,1,3,0,,,,,
+LT00607,Nilotinib hydrochloride,False,dev,temporal_train,492,352,259,259,2,0,3,3,1,2,2,0,3,0,4,3,4,1,3,0,0,0,1,4
+LT01600,Nilutamide,False,dev,temporal_train,493,353,234,234,3,0,3,4,0,3,3,0,2,2,0,0,2,4,2,0,1,3,2,4
+LT00314,Nimesulide,False,dev,temporal_train,494,217,340,340,1,3,2,1,3,2,1,3,4,3,3,4,3,0,4,2,2,2,3,3
+LT03718,Nintedanib esylate,True,dev,temporal_test,495,354,341,341,3,2,2,1,4,1,3,2,1,4,2,3,3,2,2,,,,,
+LT01602,Niperotidine,False,dev,temporal_train,496,355,342,342,4,2,1,2,2,3,4,1,1,0,2,0,1,2,0,2,2,2,1,0
+LT01184,Nitazoxanide,False,dev,temporal_train,497,356,57,57,1,1,4,4,2,4,1,4,2,0,3,0,1,0,2,0,0,2,2,2
+LT01854,Nitrefazole,False,dev,temporal_train,498,357,343,343,1,4,0,0,0,1,2,1,4,2,3,3,2,3,0,2,1,0,1,4
+LT00125,Nitrofurantoin,False,dev,temporal_train,499,358,150,150,2,0,1,2,3,4,3,3,4,2,2,2,1,3,0,4,2,2,0,3
+LT01608,Nitroglycerin,False,dev,temporal_train,500,359,344,344,1,3,2,2,3,4,3,2,4,1,4,0,1,0,0,3,4,3,1,1
+LT00315,Nizatidine,False,dev,temporal_train,501,214,342,342,4,0,1,4,0,1,3,4,3,2,2,0,1,2,0,2,2,2,1,0
+LT01611,Nomifensine,False,locked_test,temporal_train,502,360,345,345,,,,,,,,,,,,,,,,0,0,4,2,1
+LT00738,Norepinephrine bitartrate,False,locked_test,temporal_train,503,6,19,19,,,,,,,,,,,,,,,,1,4,2,0,4
+LT02269,Norethindrone acetate,False,dev,temporal_train,504,228,200,200,4,3,0,1,3,4,4,0,2,1,0,1,0,1,1,3,0,2,4,1
+LT01614,Norfloxacin,False,dev,temporal_train,505,361,128,128,4,3,2,0,2,4,4,4,4,4,4,4,3,0,0,3,4,2,3,3
+LT01615,Nortriptyline hydrochloride,False,dev,temporal_train,506,36,44,44,4,4,1,2,4,3,2,2,3,1,0,4,3,1,3,3,0,4,4,2
+LT00602,Nystatin,False,dev,temporal_train,507,362,47,47,1,3,4,4,4,1,2,1,3,3,4,1,3,2,4,4,3,4,2,4
+LT03603,Obeticholic acid,True,dev,temporal_test,508,76,87,87,4,3,1,1,1,2,4,0,2,0,4,1,0,3,2,,,,,
+LT01620,Ofloxacin,False,dev,temporal_train,509,363,346,346,2,1,0,3,4,0,3,4,0,2,2,3,4,0,1,4,0,4,1,1
+LT00259,Olanzapine,False,dev,temporal_train,510,364,138,138,2,2,0,1,3,3,4,2,1,0,3,3,4,1,4,0,3,0,4,3
+LT03722,Olaparib,True,dev,temporal_test,511,365,347,347,4,4,3,4,2,1,4,4,0,0,1,0,4,2,4,,,,,
+LT01102,Olmesartan medoxomil,False,dev,temporal_train,512,366,263,263,4,0,4,4,0,2,2,4,2,1,3,2,2,4,2,2,3,4,0,4
+LT00126,Olsalazine sodium,False,locked_test,temporal_train,513,367,41,41,,,,,,,,,,,,,,,,3,3,4,2,2
+LT00206,Omeprazole,False,dev,temporal_train,514,275,276,276,0,0,3,2,4,3,3,4,4,4,4,3,4,1,4,1,4,0,2,1
+LT01619,Ondansetron hydrochloride,False,dev,temporal_train,515,368,27,27,1,2,1,2,2,3,4,3,4,3,3,2,0,3,1,2,2,4,2,2
+LT03725,Opicapone,True,dev,temporal_test,516,369,348,348,2,1,4,3,1,3,0,2,1,4,2,0,1,2,3,,,,,
+LT02216,Orlistat,False,dev,temporal_train,517,370,349,349,0,3,3,0,3,2,4,0,3,3,1,2,0,0,4,3,0,1,2,3
+LT02085,Orphenadrine hydrochloride,False,dev,temporal_train,518,171,92,92,2,1,0,0,0,1,4,2,1,1,3,2,4,1,2,3,2,3,2,3
+LT02210,Oseltamivir phosphate,False,dev,temporal_train,519,371,350,350,3,4,0,0,3,1,3,4,2,4,1,1,1,3,1,1,2,4,4,0
+LT03727,Osimertinib mesylate,True,dev,temporal_test,520,372,351,351,0,1,3,2,4,0,4,2,4,2,2,4,1,1,2,,,,,
+LT02880,Ospemifene,True,dev,temporal_test,521,128,134,134,2,3,2,2,4,1,3,1,0,2,3,0,0,4,3,,,,,
+LT01624,Oxacillin sodium,False,locked_test,temporal_train,522,133,46,46,,,,,,,,,,,,,,,,0,0,0,0,0
+LT00845,Oxandrolone,False,dev,temporal_train,523,373,142,142,4,0,3,2,3,4,4,0,3,2,4,4,3,3,3,2,4,1,3,4
+LT00429,Oxaprozin,False,dev,temporal_train,524,374,352,352,4,2,0,4,3,3,2,2,4,3,4,0,1,3,2,3,2,1,2,0
+LT01056,Oxcarbazepine,False,dev,temporal_train,525,375,105,105,0,2,4,2,4,0,2,0,1,2,2,2,1,4,2,2,0,0,3,4
+LT02084,Oxybutynin chloride,False,dev,temporal_train,526,159,246,246,0,4,2,2,0,3,1,3,3,1,3,3,0,4,3,1,4,4,0,3
+LT00979,Oxycodone hydrochloride,False,dev,temporal_train,527,343,317,317,4,3,3,0,4,3,3,2,2,4,4,4,3,4,3,0,1,0,1,1
+LT00235,Oxymetholone,False,dev,temporal_train,528,376,142,142,4,4,1,3,2,1,1,2,0,0,4,4,3,3,3,2,4,1,3,4
+LT00808,Oxymorphone hydrochloride,False,dev,temporal_train,529,343,317,317,3,3,2,2,2,3,3,2,2,4,4,4,3,4,3,0,1,0,1,1
+LT00690,Oxyphenisatin,False,dev,temporal_train,530,377,353,353,0,0,3,2,2,3,3,4,4,3,4,3,0,0,3,4,4,1,1,2
+LT00430,Paclitaxel,False,dev,temporal_train,531,378,177,177,4,0,0,1,4,0,2,1,2,3,2,0,0,2,0,3,1,1,3,0
+LT00702,Pafuraidine,False,dev,temporal_train,532,379,354,354,3,3,4,2,2,1,3,4,3,0,0,1,1,1,1,2,2,4,4,2
+LT03594,Palbociclib,True,dev,temporal_test,533,380,355,355,3,4,4,0,0,0,4,4,2,3,2,1,1,0,4,,,,,
+LT01252,Paliperidone,False,dev,temporal_train,534,381,356,356,0,3,3,2,1,2,3,4,2,4,1,0,2,0,2,1,1,0,1,2
+LT02055,Pamabrom,False,dev,temporal_train,535,33,357,357,3,0,1,1,2,3,3,4,3,4,1,4,2,4,2,2,3,0,0,0
+LT00867,Pancuronium bromide,False,dev,temporal_train,536,382,358,358,4,1,2,1,4,3,1,3,2,3,3,0,0,2,1,1,0,0,2,3
+LT00606,Pantoprazole sodium,False,dev,temporal_train,537,275,276,276,0,3,2,0,1,3,3,4,4,4,4,3,4,1,4,1,4,0,2,1
+LT01637,Papaverine hydrochloride,False,locked_test,temporal_train,538,383,359,359,,,,,,,,,,,,,,,,1,4,1,3,4
+LT02061,Paromomycin sulfate,False,dev,temporal_train,539,348,35,35,0,4,0,2,0,2,1,4,3,2,1,3,2,2,4,4,3,4,4,2
+LT00128,Paroxetine hydrochloride,False,dev,temporal_train,540,384,360,360,0,0,4,0,2,1,4,1,2,2,0,2,3,1,4,1,2,1,2,3
+LT00672,Pazopanib hydrochloride,False,dev,temporal_train,541,385,361,361,0,2,2,2,2,4,0,3,4,4,2,1,4,0,3,4,2,0,1,2
+LT00246,Pemoline,False,dev,temporal_train,542,386,362,362,3,2,2,1,2,2,2,1,0,2,3,1,0,2,4,4,0,4,4,2
+LT01644,Penbutolol sulfate,False,dev,temporal_train,543,387,363,363,3,4,4,1,1,1,2,4,3,4,2,2,4,0,1,3,1,4,1,4
+LT00488,Penicillamine,False,dev,temporal_train,544,388,364,364,0,0,1,2,2,0,0,3,1,2,0,2,2,4,2,4,2,4,0,4
+LT01646,Penicillin g benzathine,False,locked_test,temporal_train,545,38,46,46,,,,,,,,,,,,,,,,0,0,0,0,0
+LT01648,Penicillin v potassium,False,locked_test,temporal_train,546,389,46,46,,,,,,,,,,,,,,,,0,0,0,0,0
+LT00129,Pentamidine isethionate,False,dev,temporal_train,547,390,365,365,1,1,1,0,0,2,2,4,3,3,0,4,2,0,3,0,0,3,4,0
+LT01650,Pentazocine lactate,False,dev,temporal_train,548,391,366,366,4,1,4,0,0,2,4,3,0,1,3,4,4,2,4,1,3,3,1,0
+LT01651,Pentostatin,False,dev,temporal_train,549,392,367,367,2,1,2,3,1,1,3,1,2,0,2,2,1,1,1,1,0,2,1,3
+LT02446,Perampanel,True,dev,temporal_test,550,393,368,368,0,0,3,2,4,0,4,1,3,4,3,1,4,3,1,,,,,
+LT00131,Perhexiline,False,dev,temporal_train,551,394,369,369,1,2,2,3,1,2,2,2,2,3,4,3,2,4,2,3,1,3,4,0
+LT01655,Perphenazine,False,dev,temporal_train,552,395,122,122,3,1,2,2,4,2,4,2,3,4,1,1,1,1,1,2,2,2,2,2
+LT03735,Pexidartinib hydrochloride,True,locked_test,temporal_test,553,396,370,370,,,,,,,,,,,,,,,,,,,,
+LT00826,Phendimetrazine tartrate,False,dev,temporal_train,554,397,371,371,2,4,4,2,1,1,2,2,1,4,2,3,2,3,4,2,4,2,1,4
+LT01657,Phenelzine sulfate,False,dev,temporal_train,555,6,372,372,3,1,2,4,0,0,0,0,0,0,0,2,1,2,0,4,4,4,0,1
+LT00030,Phenobarbital sodium,False,dev,temporal_train,556,398,373,373,2,3,2,0,0,4,2,0,2,1,2,4,4,4,1,3,4,3,3,2
+LT02082,Phenoxybenzamine hydrochloride,False,dev,temporal_train,557,399,267,267,1,0,3,4,0,0,3,1,3,4,0,3,0,4,0,0,0,1,3,2
+LT00703,Phenoxypropazine,False,dev,temporal_train,558,6,267,267,2,3,0,4,4,0,0,0,0,0,0,3,0,4,0,0,0,1,3,2
+LT00805,Phentermine resin complex,False,dev,temporal_train,559,6,321,321,0,4,0,3,4,0,0,0,0,0,3,4,3,3,4,1,2,4,4,3
+LT00433,Phentolamine mesylate,False,dev,temporal_train,560,400,374,374,2,4,0,0,3,2,1,4,4,4,0,1,3,2,0,1,0,3,1,0
+LT00032,Phenytoin,False,dev,temporal_train,561,237,375,375,2,2,4,3,0,1,3,4,4,3,0,3,1,4,1,0,3,4,4,3
+LT00133,Physostigmine salicylate,False,dev,temporal_train,562,401,376,376,1,3,2,1,1,3,3,3,1,1,4,0,1,2,4,2,3,3,3,3
+LT00780,Phytonadione,False,dev,temporal_train,563,402,377,377,3,2,1,1,2,4,1,3,1,4,1,4,0,4,0,2,1,0,3,4
+LT03736,Pimavanserin tartrate,True,dev,temporal_test,564,403,378,378,4,3,4,3,2,1,1,3,0,1,1,1,4,1,3,,,,,
+LT01672,Pimozide,False,dev,temporal_train,565,404,379,379,3,1,2,2,3,2,1,3,4,4,1,1,1,2,2,1,1,1,4,2
+LT01673,Pindolol,False,dev,temporal_train,566,405,6,6,2,2,1,0,1,2,2,2,2,1,1,1,1,3,1,0,0,4,3,1
+LT00134,Pioglitazone hydrochloride,False,dev,temporal_train,567,406,380,380,3,1,4,0,0,3,0,2,1,1,4,4,3,0,2,0,2,4,4,3
+LT00697,Pipamazine,False,dev,temporal_train,568,407,122,122,3,2,0,3,1,3,1,4,1,2,1,1,1,1,1,2,2,2,2,2
+LT03550,Pirfenidone,True,dev,temporal_test,569,408,381,381,2,3,2,4,3,0,2,3,4,0,0,2,4,4,1,,,,,
+LT01679,Piroxicam,False,dev,temporal_train,570,409,304,304,1,0,2,1,4,1,3,0,2,0,2,1,2,0,0,3,2,3,2,3
+LT01680,Pirprofen,False,dev,temporal_train,571,410,218,218,4,0,4,2,1,2,2,2,1,3,3,3,4,3,4,4,4,4,4,4
+LT03737,Pitolisant hydrochloride,True,dev,temporal_test,572,411,382,382,1,2,1,0,4,2,0,4,3,4,4,4,1,3,1,,,,,
+LT02340,Plerixafor,False,dev,temporal_train,573,412,383,383,2,2,3,0,4,4,2,4,2,1,2,1,4,0,4,0,2,1,2,1
+LT02883,Pomalidomide,True,locked_test,temporal_test,574,413,281,281,,,,,,,,,,,,,,,,,,,,
+LT01254,Posaconazole,False,dev,temporal_train,575,414,269,269,4,1,3,2,3,1,1,0,1,4,3,3,2,1,4,1,4,1,3,0
+LT00698,Pralnacasan,False,locked_test,temporal_train,576,415,384,384,,,,,,,,,,,,,,,,2,2,4,0,2
+LT00665,Prasugrel hydrochloride,False,dev,temporal_train,577,416,136,136,0,4,1,2,1,1,4,1,3,4,0,2,3,0,3,3,1,0,1,2
+LT00186,Pravastatin sodium,False,dev,temporal_train,578,417,292,292,3,0,4,3,4,4,2,1,3,3,0,0,0,4,2,1,0,0,4,4
+LT00612,Prednisolone,False,dev,temporal_train,579,325,93,93,3,2,0,0,0,4,1,2,3,2,2,4,0,1,3,1,0,2,0,4
+LT00180,Prednisone,False,dev,temporal_train,580,418,93,93,1,0,3,3,2,0,3,2,1,4,2,4,0,1,3,1,0,2,0,4
+LT01154,Pregabalin,False,dev,temporal_train,581,419,385,385,2,1,3,0,1,2,1,4,2,4,2,2,1,2,1,2,4,2,3,1
+LT00613,Primaquine phosphate,False,dev,temporal_train,582,115,386,386,4,2,1,4,0,2,4,3,1,2,3,0,4,4,1,1,1,2,0,1
+LT00261,Primidone,False,dev,temporal_train,583,420,373,373,0,3,0,4,3,4,1,3,4,3,2,4,4,4,1,3,4,3,3,2
+LT01699,Procainamide hydrochloride,False,dev,temporal_train,584,6,39,39,4,0,1,0,3,0,0,0,0,0,1,4,0,3,3,3,3,0,1,2
+LT00614,Procarbazine hydrochloride,False,dev,temporal_train,585,6,387,387,1,4,3,0,3,0,0,0,0,0,3,2,1,4,0,0,3,0,1,1
+LT00437,Prochlorperazine maleate,False,dev,temporal_train,586,395,122,122,4,3,1,1,0,2,4,2,3,4,1,1,1,1,1,2,2,2,2,2
+LT02219,Procyclidine hydrochloride,False,dev,temporal_train,587,421,82,82,0,0,0,0,0,1,1,0,2,3,0,2,2,3,0,3,1,3,4,4
+LT00192,Progesterone,False,dev,temporal_train,588,228,142,142,2,3,0,0,3,4,4,0,2,1,4,4,3,3,3,2,4,1,3,4
+LT00205,Promethazine hydrochloride,False,dev,temporal_train,589,117,122,122,0,1,3,3,3,4,4,1,4,1,1,1,1,1,1,2,2,2,2,2
+LT01705,Propafenone hydrochloride,False,dev,temporal_train,590,422,388,388,2,4,4,4,2,4,4,1,3,3,3,2,4,3,1,1,0,3,2,4
+LT00753,Propantheline bromide,False,dev,temporal_train,591,423,389,389,3,0,1,2,0,3,1,2,2,1,4,3,2,4,0,1,3,1,0,1
+LT01708,Propofol,False,dev,temporal_train,592,6,390,390,1,2,2,1,2,0,0,0,0,0,3,1,3,1,4,2,0,3,3,2
+LT00083,Propoxyphene hydrochloride,False,dev,temporal_train,593,424,391,391,4,4,3,2,0,4,1,1,4,2,0,4,4,1,2,2,3,1,1,0
+LT00136,Propylthiouracil,False,dev,temporal_train,594,425,392,392,0,0,2,1,1,0,3,2,3,2,2,0,4,2,0,1,3,2,1,4
+LT00349,Protirelin,False,dev,temporal_train,595,426,393,393,3,4,3,3,1,0,1,4,3,4,4,2,3,1,2,2,2,3,3,0
+LT00848,Protriptyline hydrochloride,False,dev,temporal_train,596,427,394,394,2,2,1,0,0,4,4,4,2,2,3,0,4,4,0,1,4,1,2,0
+LT03197,Prucalopride succinate,True,dev,temporal_test,597,428,395,395,4,0,4,2,3,1,2,4,4,0,0,0,2,1,4,,,,,
+LT01713,Pyrantel pamoate,False,dev,temporal_train,598,429,396,396,1,1,2,0,2,1,3,4,0,4,4,0,0,3,0,0,0,4,2,4
+LT00166,Pyrazinamide,False,dev,temporal_train,599,30,397,397,1,1,3,2,1,3,2,3,2,3,3,3,3,2,0,1,3,4,2,2
+LT02081,Pyridostigmine bromide,False,dev,temporal_train,600,430,398,398,3,2,2,1,0,4,0,1,0,0,3,4,3,3,2,3,3,0,4,0
+LT01980,Pyridoxine hydrochloride,False,dev,temporal_train,601,27,399,399,2,4,1,3,3,3,1,1,4,2,3,0,4,2,1,0,2,3,2,1
+LT01716,Pyrimethamine,False,dev,temporal_train,602,431,400,400,3,4,2,3,2,4,3,4,2,2,3,1,0,1,1,3,3,1,3,4
+LT01721,Quazepam,False,locked_test,temporal_train,603,432,30,30,,,,,,,,,,,,,,,,4,1,0,3,1
+LT00267,Quetiapine fumarate,False,locked_test,temporal_train,604,433,401,401,,,,,,,,,,,,,,,,4,0,3,4,2
+LT01723,Quinapril hydrochloride,False,dev,temporal_train,605,434,70,70,4,4,3,4,3,4,1,1,4,0,2,2,2,2,2,3,3,3,3,3
+LT01923,Quinine sulfate,False,locked_test,temporal_train,606,435,402,402,,,,,,,,,,,,,,,,1,4,0,3,2
+LT00264,Rabeprazole sodium,False,dev,temporal_train,607,275,276,276,4,0,2,2,0,3,3,4,4,4,4,3,4,1,4,1,4,0,2,1
+LT00183,Raloxifene hydrochloride,False,locked_test,temporal_train,608,436,403,403,,,,,,,,,,,,,,,,4,3,3,2,1
+LT00642,Raltegravir potassium,False,dev,temporal_train,609,437,404,404,4,4,4,4,2,0,0,0,0,4,3,3,4,1,4,2,3,4,0,4
+LT01217,Ramelteon,False,dev,temporal_train,610,438,405,405,0,0,4,3,2,4,3,3,4,1,0,0,3,1,2,4,1,1,1,4
+LT01726,Ramipril,False,dev,temporal_train,611,439,70,70,3,2,1,3,2,1,1,3,0,2,2,2,2,2,2,3,3,3,3,3
+LT00138,Ranitidine hydrochloride,False,dev,temporal_train,612,440,342,342,4,2,4,4,0,1,1,2,3,4,2,0,1,2,0,2,2,2,1,0
+LT01192,Ranolazine,False,dev,temporal_train,613,441,248,248,0,2,4,2,1,3,3,2,3,3,2,2,1,0,1,0,3,0,4,0
+LT00646,Regadenoson,False,dev,temporal_train,614,442,15,15,0,4,2,1,4,0,4,3,1,2,0,3,3,0,0,2,0,0,4,0
+LT02433,Regorafenib,True,dev,temporal_test,615,443,406,406,2,4,1,4,3,4,1,1,1,3,4,1,3,3,3,,,,,
+LT03819,Remdesivir,True,dev,temporal_test,616,444,407,407,2,1,2,4,3,1,4,2,4,3,0,0,3,1,3,,,,,
+LT00987,Remifentanil hydrochloride,False,dev,temporal_train,617,445,22,22,1,1,3,1,1,0,2,2,4,4,1,1,0,4,1,1,4,1,1,4
+LT03744,Remimazolam besylate,True,dev,temporal_test,618,446,408,408,1,3,3,2,4,1,2,2,4,2,3,4,4,0,0,,,,,
+LT01002,Repaglinide,False,locked_test,temporal_train,619,447,409,409,,,,,,,,,,,,,,,,4,3,3,1,4
+LT01729,Reserpine,False,locked_test,temporal_train,620,448,410,410,,,,,,,,,,,,,,,,2,2,3,2,2
+LT01730,Ribavirin,False,dev,temporal_train,621,449,15,15,0,3,0,3,1,2,2,4,1,2,0,3,3,0,0,2,0,0,4,0
+LT03606,Ribociclib succinate,True,dev,temporal_test,622,450,355,355,2,1,2,2,1,3,4,3,1,0,2,1,1,0,4,,,,,
+LT01479,Riboflavin 5'-phosphate,False,dev,temporal_train,623,451,411,411,1,0,2,1,3,1,3,3,3,2,1,1,2,3,2,4,3,4,1,1
+LT00139,Rifabutin,False,locked_test,temporal_train,624,452,412,412,,,,,,,,,,,,,,,,1,3,1,1,0
+LT00034,Rifampin,False,locked_test,temporal_train,625,453,412,412,,,,,,,,,,,,,,,,1,3,1,1,0
+LT03745,Rifamycin sodium,True,locked_test,temporal_test,626,454,412,412,,,,,,,,,,,,,,,,,,,,
+LT02352,Rilpivirine hydrochloride,True,dev,temporal_test,627,455,413,413,4,4,1,3,2,3,2,2,2,1,4,0,4,1,0,,,,,
+LT01731,Riluzole,False,locked_test,temporal_train,628,456,414,414,,,,,,,,,,,,,,,,3,2,4,3,3
+LT00937,Rimantadine hydrochloride,False,dev,temporal_train,629,305,415,415,1,0,0,0,2,2,3,3,0,1,2,3,3,3,0,0,2,1,2,4
+LT03746,Rimegepant sulfate,True,dev,temporal_test,630,457,416,416,4,2,4,0,1,4,2,0,0,3,1,2,4,4,4,,,,,
+LT02894,Riociguat,True,dev,temporal_test,631,458,417,417,4,3,4,4,3,2,2,2,2,3,2,2,1,1,0,,,,,
+LT03748,Risdiplam,True,locked_test,temporal_test,632,459,418,418,,,,,,,,,,,,,,,,,,,,
+LT01735,Risperidone,False,dev,temporal_train,633,381,356,356,1,2,3,4,3,2,3,4,2,4,1,0,2,0,2,1,1,0,1,2
+LT01737,Ritonavir,False,dev,temporal_train,634,460,419,419,1,3,0,1,0,4,2,3,0,1,0,4,0,1,3,2,4,3,4,3
+LT02390,Rivaroxaban,True,locked_test,temporal_test,635,461,287,287,,,,,,,,,,,,,,,,,,,,
+LT01016,Rivastigmine tartrate,False,dev,temporal_train,636,6,420,420,1,3,0,3,0,0,0,0,0,0,0,2,1,1,4,3,3,1,4,2
+LT01026,Rizatriptan benzoate,False,dev,temporal_train,637,462,26,26,4,1,1,2,1,2,3,2,3,3,1,0,2,3,2,0,2,3,2,1
+LT00957,Rocuronium bromide,False,dev,temporal_train,638,463,358,358,0,0,0,1,1,2,1,4,3,2,3,0,0,2,1,1,0,0,2,3
+LT00619,Roflumilast,True,dev,temporal_test,639,464,421,421,4,1,1,3,4,4,3,4,0,0,2,0,1,2,0,,,,,
+LT03749,Rolapitant hydrochloride,True,dev,temporal_test,640,465,422,422,1,4,2,0,3,4,4,2,2,3,3,3,4,2,4,,,,,
+LT00669,Romidepsin,False,dev,temporal_train,641,466,423,423,2,2,1,3,3,4,3,4,3,0,1,0,4,3,0,4,1,4,3,2
+LT00990,Ropinirole hydrochloride,False,locked_test,temporal_train,642,467,424,424,,,,,,,,,,,,,,,,4,3,3,4,4
+LT00140,Rosiglitazone maleate,False,dev,temporal_train,643,468,380,380,0,4,2,4,2,1,2,3,4,3,4,4,3,0,2,0,2,4,4,3
+LT01928,Rosuvastatin calcium,False,locked_test,temporal_train,644,469,60,60,,,,,,,,,,,,,,,,3,3,3,2,2
+LT03752,Safinamide mesylate,True,dev,temporal_test,645,50,425,425,0,0,4,1,3,3,3,2,1,3,1,0,4,4,1,,,,,
+LT01684,Salsalate,False,dev,temporal_train,646,470,57,57,0,1,3,3,1,3,1,3,4,1,3,0,1,0,2,0,0,2,2,2
+LT01262,Sapropterin dihydrochloride,False,dev,temporal_train,647,471,426,426,3,4,2,2,1,4,3,2,2,1,1,0,2,4,4,4,2,3,4,1
+LT01746,Saquinavir mesylate,False,locked_test,temporal_train,648,472,338,338,,,,,,,,,,,,,,,,2,3,1,4,3
+LT03753,Sarecycline hydrochloride,True,dev,temporal_test,649,184,182,182,3,0,3,1,4,4,2,3,4,2,2,1,1,1,0,,,,,
+LT00667,Saxagliptin hydrochloride,False,dev,temporal_train,650,473,427,427,3,2,3,4,2,1,0,4,1,1,1,4,0,4,0,1,3,0,3,4
+LT01974,Scopolamine,False,dev,temporal_train,651,474,62,62,4,4,1,3,0,3,4,1,1,0,0,0,0,0,0,2,0,1,3,0
+LT01749,Selegiline hydrochloride,False,dev,temporal_train,652,6,76,76,3,3,1,1,1,0,0,0,0,0,2,1,1,1,2,0,3,1,3,2
+LT03755,Selexipag,True,dev,temporal_test,653,475,428,428,0,0,0,2,2,3,4,1,4,1,0,4,1,2,3,,,,,
+LT00625,Sertraline hydrochloride,False,dev,temporal_train,654,476,429,429,3,0,3,1,4,1,3,0,3,4,4,3,1,0,0,1,3,3,3,0
+LT00988,Sibutramine hydrochloride,False,dev,temporal_train,655,477,430,430,0,2,3,2,2,3,1,3,2,0,1,3,4,4,1,3,0,1,3,0
+LT01033,Sildenafil citrate,False,dev,temporal_train,656,478,431,431,0,3,1,4,0,1,0,2,1,1,1,2,4,2,1,4,1,4,2,1
+LT00142,Simvastatin,False,dev,temporal_train,657,291,292,292,0,0,2,1,1,4,3,2,3,2,0,0,0,4,2,1,0,0,4,4
+LT00443,Sirolimus,False,dev,temporal_train,658,210,210,210,0,0,4,2,3,3,4,2,3,3,4,0,4,0,3,0,4,1,4,0
+LT01251,Sitagliptin phosphate,False,dev,temporal_train,659,479,432,432,0,0,3,3,1,4,1,3,3,2,3,0,2,4,0,3,2,2,0,3
+LT02449,Sitaxsentan,False,dev,temporal_train,660,480,433,433,3,4,2,3,2,0,1,2,0,1,0,4,1,3,1,4,4,3,0,4
+LT00330,Sodium lactate,False,dev,temporal_train,661,481,434,434,3,0,3,1,1,0,3,4,2,3,2,2,2,0,4,1,2,2,4,1
+LT00480,Sodium oxybate,False,locked_test,temporal_train,662,482,38,38,,,,,,,,,,,,,,,,4,3,2,1,0
+LT02901,Sofosbuvir,True,dev,temporal_test,663,483,435,435,2,2,0,0,4,3,0,2,1,0,4,4,1,3,2,,,,,
+LT01191,Solifenacin succinate,False,dev,temporal_train,664,484,436,436,3,3,2,2,0,1,4,3,3,3,1,4,3,3,4,0,2,1,0,1
+LT03763,Solriamfetol hydrochloride,True,locked_test,temporal_test,665,6,215,215,,,,,,,,,,,,,,,,,,,,
+LT01241,Sorafenib tosylate,False,dev,temporal_train,666,443,406,406,2,2,1,4,4,4,1,1,1,3,4,1,3,3,3,1,0,1,2,0
+LT00143,Spironolactone,False,dev,temporal_train,667,485,142,142,0,0,4,4,1,3,4,0,3,3,4,4,3,3,3,2,4,1,3,4
+LT00144,Stavudine,False,locked_test,temporal_train,668,486,437,437,,,,,,,,,,,,,,,,2,1,0,3,1
+LT02728,Stiripentol,True,dev,temporal_test,669,487,438,438,2,4,4,0,0,0,2,4,2,2,4,0,2,1,3,,,,,
+LT00145,Streptomycin sulfate,False,dev,temporal_train,670,488,439,439,0,0,0,1,3,2,2,2,1,3,4,2,4,2,2,1,2,1,3,0
+LT01766,Succimer,False,locked_test,temporal_train,671,489,440,440,,,,,,,,,,,,,,,,0,0,3,2,3
+LT00749,Succinylcholine chloride,False,dev,temporal_train,672,490,10,10,2,2,4,4,3,3,1,1,3,4,1,2,2,3,4,3,4,2,2,0
+LT00920,Sufentanil citrate,False,dev,temporal_train,673,491,22,22,1,1,1,3,3,3,0,2,2,2,1,1,0,4,1,1,4,1,1,4
+LT01816,suloctidil,False,dev,temporal_train,674,6,441,441,1,0,2,1,4,0,0,0,0,0,3,0,0,1,2,0,1,1,1,2
+LT00699,Sulfacarbamide,False,dev,temporal_train,675,6,151,151,0,4,1,0,4,0,0,0,0,0,2,2,4,4,1,4,2,2,1,1
+LT00146,Sulfadiazine,False,dev,temporal_train,676,492,151,151,2,4,1,1,4,2,4,0,2,1,2,2,4,4,1,4,2,2,1,1
+LT01933,Sulfamethizole,False,dev,temporal_train,677,493,151,151,3,0,3,0,4,4,4,4,0,3,2,2,4,4,1,4,2,2,1,1
+LT00147,Sulfasalazine,False,locked_test,temporal_train,678,494,41,41,,,,,,,,,,,,,,,,3,3,4,2,2
+LT00632,Sulfathiazole,False,dev,temporal_train,679,495,151,151,1,2,0,3,0,4,4,4,0,1,2,2,4,4,1,4,2,2,1,1
+LT00148,Sulindac,False,locked_test,temporal_train,680,496,442,442,,,,,,,,,,,,,,,,4,0,0,1,4
+LT00565,Sunitinib malate,False,dev,temporal_train,681,497,443,443,3,2,3,1,4,4,1,3,1,1,0,2,1,1,0,1,0,0,3,4
+LT03766,Suvorexant,True,locked_test,temporal_test,682,498,444,444,,,,,,,,,,,,,,,,,,,,
+LT00448,Tacrolimus,False,dev,temporal_train,683,499,445,445,2,4,3,1,1,2,4,2,4,2,4,0,3,0,1,3,1,4,1,1
+LT01129,Tadalafil,False,dev,temporal_train,684,500,446,446,3,0,0,3,1,0,2,4,4,3,1,2,2,4,2,1,0,1,2,3
+LT03576,Tafamidis meglumine,True,dev,temporal_test,685,63,74,74,3,4,4,1,4,0,3,1,3,3,0,2,1,4,3,,,,,
+LT00152,Tamoxifen citrate,False,dev,temporal_train,686,128,134,134,4,1,4,4,3,1,3,1,0,2,3,0,0,4,3,3,4,3,4,2
+LT00982,Tamsulosin hydrochloride,False,locked_test,temporal_train,687,178,447,447,,,,,,,,,,,,,,,,3,0,4,2,4
+LT00664,Tapentadol hydrochloride,False,dev,temporal_train,688,6,448,448,0,3,3,0,1,0,0,0,0,0,3,2,0,1,4,4,0,2,2,0
+LT00687,Tasosartan,False,dev,temporal_train,689,501,263,263,0,3,1,0,0,4,3,2,4,1,3,2,2,4,2,2,3,4,0,4
+LT03770,Tecovirimat,True,dev,temporal_test,690,502,449,449,0,1,2,0,4,4,4,1,4,2,3,4,0,3,4,,,,,
+LT01944,Telithromycin,False,dev,temporal_train,691,503,67,67,2,2,0,2,4,0,1,4,0,4,2,0,0,0,0,4,2,2,1,0
+LT02063,Telmisartan,False,dev,temporal_train,692,504,450,450,3,4,0,0,3,1,3,1,4,1,3,0,3,2,4,0,3,1,0,1
+LT00153,Temozolomide,False,dev,temporal_train,693,505,451,451,0,1,4,3,2,4,3,0,2,0,0,0,2,2,4,4,4,0,2,2
+LT01786,Teniposide,False,dev,temporal_train,694,506,208,208,3,1,4,3,2,2,3,0,4,4,0,2,4,0,1,1,2,1,0,1
+LT02224,Tenofovir disoproxil fumarate,False,dev,temporal_train,695,12,14,14,3,3,0,1,1,2,2,1,2,1,1,1,1,3,3,2,4,4,1,4
+LT01787,Terazosin hydrochloride,False,dev,temporal_train,696,507,23,23,4,0,1,4,0,2,1,3,2,4,4,3,3,0,3,2,4,3,1,2
+LT00634,Terbinafine hydrochloride,False,dev,temporal_train,697,345,452,452,0,3,3,2,1,1,4,4,1,1,2,1,4,0,2,3,0,1,0,3
+LT00877,Terbutaline sulfate,False,dev,temporal_train,698,6,453,453,4,2,3,1,0,0,0,0,0,0,0,2,4,4,4,4,1,2,1,4
+LT02397,Teriflunomide,True,locked_test,temporal_test,699,6,279,279,,,,,,,,,,,,,,,,,,,,
+LT00223,Testosterone enanthate,False,dev,temporal_train,700,228,142,142,4,4,2,0,3,4,4,0,2,1,4,4,3,3,3,2,4,1,3,4
+LT00036,Tetracycline phosphate complex,False,dev,temporal_train,701,184,182,182,1,0,4,4,1,4,2,3,4,2,2,1,1,1,0,0,1,3,3,3
+LT00450,Thalidomide,False,locked_test,temporal_train,702,413,281,281,,,,,,,,,,,,,,,,0,3,1,2,2
+LT00635,Thiabendazole,False,dev,temporal_train,703,508,454,454,2,2,1,4,3,2,3,2,0,2,1,1,4,1,2,0,1,1,2,2
+LT01981,Thiamine hydrochloride,False,dev,temporal_train,704,509,455,455,2,2,3,4,1,2,3,2,3,3,2,2,0,0,3,3,0,2,3,3
+LT00452,Thioguanine,False,locked_test,temporal_train,705,311,308,308,,,,,,,,,,,,,,,,0,1,3,2,4
+LT00451,Thioridazine hydrochloride,False,dev,temporal_train,706,510,306,306,1,4,4,2,3,3,4,3,2,2,3,4,0,2,2,1,0,3,4,3
+LT01804,Thiotepa,False,dev,temporal_train,707,511,456,456,2,2,1,1,4,0,2,1,2,3,4,4,4,2,4,0,1,1,4,3
+LT02413,Ticagrelor,True,dev,temporal_test,708,512,457,457,4,0,0,1,2,3,1,1,1,4,0,4,1,0,4,,,,,
+LT00227,Ticlopidine hydrochloride,False,dev,temporal_train,709,131,136,136,1,1,1,4,2,2,3,4,2,4,0,2,3,0,3,3,1,0,1,2
+LT00636,Ticrynafen,False,dev,temporal_train,710,513,458,458,1,0,0,1,4,4,0,0,0,4,2,2,3,3,3,2,3,4,2,4
+LT01222,Tigecycline,False,dev,temporal_train,711,184,182,182,2,1,1,4,3,4,2,3,4,2,2,1,1,1,0,0,1,3,3,3
+LT00691,Tilbroquinol,False,dev,temporal_train,712,115,459,459,0,1,0,4,0,2,4,3,1,2,2,4,3,1,0,2,3,3,1,4
+LT00998,Tiludronate disodium,False,locked_test,temporal_train,713,6,460,460,,,,,,,,,,,,,,,,0,4,4,2,2
+LT00637,Tinidazole,False,dev,temporal_train,714,119,319,319,2,0,1,1,3,2,2,3,2,3,1,4,3,0,3,3,4,0,4,2
+LT01220,Tipranavir,False,dev,temporal_train,715,514,461,461,1,4,4,2,4,2,2,1,4,1,4,2,0,0,2,2,2,3,3,1
+LT01037,Tirofiban hydrochloride,False,dev,temporal_train,716,515,462,462,1,3,0,3,0,4,2,3,2,4,4,2,3,3,2,3,2,3,0,3
+LT00155,Tizanidine hydrochloride,False,dev,temporal_train,717,516,463,463,4,3,2,1,3,1,1,4,2,1,4,4,0,4,2,3,4,2,0,1
+LT00266,Tolazamide,False,dev,temporal_train,718,517,464,464,3,3,1,4,0,2,2,4,3,4,1,0,4,2,1,1,0,1,1,3
+LT00156,Tolcapone,False,dev,temporal_train,719,80,465,465,4,1,4,4,3,1,2,2,1,2,2,1,4,3,0,3,1,4,2,0
+LT01820,Tolmetin sodium,False,locked_test,temporal_train,720,518,466,466,,,,,,,,,,,,,,,,3,0,2,1,4
+LT01822,Tolrestat,False,dev,temporal_train,721,345,467,467,1,1,2,3,0,1,4,4,1,1,0,1,3,0,3,0,1,3,3,0
+LT01011,Tolterodine tartrate,False,locked_test,temporal_train,722,171,219,219,,,,,,,,,,,,,,,,2,0,4,3,3
+LT00661,Tolvaptan,False,dev,temporal_train,723,519,468,468,2,2,2,4,2,2,1,4,1,4,2,3,0,2,0,0,1,3,2,2
+LT00455,Topiramate,False,locked_test,temporal_train,724,520,469,469,,,,,,,,,,,,,,,,4,0,2,3,3
+LT01824,Topotecan hydrochloride,False,locked_test,temporal_train,725,521,264,264,,,,,,,,,,,,,,,,3,1,3,1,0
+LT01827,Tramadol hydrochloride,False,locked_test,temporal_train,726,522,470,470,,,,,,,,,,,,,,,,1,4,3,0,1
+LT02903,Trametinib dimethyl sulfoxide,True,dev,temporal_test,727,523,471,471,1,2,0,4,4,3,1,1,4,3,4,4,1,0,3,,,,,
+LT01828,Trandolapril,False,dev,temporal_train,728,524,70,70,4,1,2,4,0,4,4,2,1,2,2,2,2,2,2,3,3,3,3,3
+LT00923,Tranexamic acid,False,dev,temporal_train,729,239,472,472,1,0,4,4,4,3,1,3,4,4,0,3,1,2,3,2,1,4,1,0
+LT01829,Tranylcypromine sulfate,False,locked_test,temporal_train,730,330,473,473,,,,,,,,,,,,,,,,1,4,3,4,0
+LT01830,Trazodone hydrochloride,False,dev,temporal_train,731,525,337,337,3,3,0,0,1,1,3,4,2,1,0,4,1,3,0,4,0,1,3,3
+LT00338,Tretinoin,False,dev,temporal_train,732,371,12,12,3,0,1,4,2,1,3,4,2,4,4,3,4,2,4,4,3,3,0,2
+LT00700,Triacetyldiphenolisatin,False,dev,temporal_train,733,377,474,474,4,1,0,1,0,3,3,4,4,3,1,4,1,4,0,2,4,2,2,4
+LT01833,Triamterene,False,dev,temporal_train,734,526,475,475,4,2,4,1,4,3,4,1,1,1,1,0,1,4,1,2,2,3,0,3
+LT00375,Trientine hydrochloride,False,locked_test,temporal_train,735,527,476,476,,,,,,,,,,,,,,,,0,0,0,3,4
+LT00457,Trifluoperazine hydrochloride,False,dev,temporal_train,736,395,122,122,0,1,0,0,2,2,4,2,3,4,1,1,1,1,1,2,2,2,2,2
+LT03777,Triheptanoin,True,locked_test,temporal_test,737,528,477,477,,,,,,,,,,,,,,,,,,,,
+LT01839,Trihexyphenidyl hydrochloride,False,dev,temporal_train,587,529,82,82,0,0,0,0,0,2,4,4,2,2,0,2,2,3,0,3,1,3,4,4
+LT01842,Trimethoprim,False,dev,temporal_train,738,530,478,478,2,3,4,1,2,2,1,1,0,3,0,1,4,2,0,0,3,4,3,1
+LT00798,Triprolidine hydrochloride,False,dev,temporal_train,739,531,479,479,2,3,3,4,2,2,2,4,0,3,4,1,4,1,2,0,4,1,3,0
+LT00168,Troglitazone,False,dev,temporal_train,740,532,380,380,4,0,3,4,3,3,0,4,0,1,4,4,3,0,2,0,2,4,4,3
+LT00516,Trospium chloride,False,dev,temporal_train,741,533,246,246,3,4,4,3,2,3,4,2,1,4,3,3,0,4,3,1,4,4,0,3
+LT00645,Trovafloxacin mesylate,False,dev,temporal_train,742,14,17,17,2,3,4,1,0,3,4,4,2,1,4,0,3,2,4,1,1,1,0,1
+LT02356,Tyramine,False,dev,temporal_train,743,6,176,176,1,4,0,0,3,0,0,0,0,0,3,3,3,4,4,4,0,4,4,4
+LT03780,Ubrogepant,True,dev,temporal_test,744,534,480,480,2,3,2,4,4,2,0,3,4,1,3,3,3,1,1,,,,,
+LT02443,Ulipristal acetate,True,dev,temporal_test,745,328,324,324,0,4,3,2,0,3,1,2,1,4,0,3,2,4,1,,,,,
+LT03782,Umeclidinium bromide,True,dev,temporal_test,746,535,481,481,4,2,2,2,1,2,4,2,2,4,3,2,1,1,4,,,,,
+LT03784,Uridine triacetate,True,locked_test,temporal_test,747,219,482,482,,,,,,,,,,,,,,,,,,,,
+LT01856,Valaciclovir,False,dev,temporal_train,748,11,13,13,4,1,0,4,2,1,4,1,3,4,3,4,3,4,1,0,2,4,3,1
+LT01971,Valdecoxib,False,dev,temporal_train,749,536,483,483,2,1,3,4,0,0,4,2,3,3,3,3,0,2,0,1,3,3,2,0
+LT00160,Valproic acid,False,dev,temporal_train,750,537,484,484,4,4,0,0,3,1,1,0,1,3,1,1,0,0,1,0,1,4,2,0
+LT01857,Valsartan,False,dev,temporal_train,751,538,263,263,3,4,2,2,2,1,2,0,3,1,3,2,2,4,2,2,3,4,0,4
+LT01242,Varenicline tartrate,False,dev,temporal_train,752,539,485,485,1,4,2,2,3,2,3,1,0,3,3,2,1,0,0,4,2,2,4,2
+LT00916,Vecuronium bromide,False,dev,temporal_train,753,540,358,358,1,1,3,1,1,1,3,0,4,0,3,0,0,2,1,1,0,0,2,3
+LT02435,Vemurafenib,True,dev,temporal_test,754,541,486,486,3,1,4,4,2,3,2,3,1,3,1,2,2,4,4,,,,,
+LT03786,Venetoclax,True,dev,temporal_test,755,542,487,487,3,2,0,4,3,3,3,2,2,2,3,3,3,1,3,,,,,
+LT00174,Venlafaxine hydrochloride,False,dev,temporal_train,756,159,159,159,2,4,4,0,3,3,1,3,3,1,4,0,0,1,2,1,0,0,4,2
+LT00332,Verapamil hydrochloride,False,dev,temporal_train,757,543,488,488,1,0,3,4,2,1,1,2,3,4,3,4,0,4,4,2,0,1,2,4
+LT03787,Vericiguat,True,dev,temporal_test,758,458,417,417,2,3,4,3,1,2,2,2,2,3,2,2,1,1,0,,,,,
+LT03788,Vibegron,True,dev,temporal_test,759,544,489,489,0,1,2,3,3,2,1,0,3,3,2,3,4,2,1,,,,,
+LT02391,Vilazodone hydrochloride,True,dev,temporal_test,760,545,490,490,0,3,0,4,0,3,1,4,1,1,3,1,4,4,0,,,,,
+LT01861,Viloxazine hydrochloride,True,dev,temporal_test,761,546,491,491,2,1,0,2,4,2,0,0,3,4,0,1,0,3,0,,,,,
+LT00177,Vinblastine sulfate,False,locked_test,temporal_train,762,547,492,492,,,,,,,,,,,,,,,,0,4,2,0,0
+LT01862,Vincristine sulfate,False,locked_test,temporal_train,763,547,492,492,,,,,,,,,,,,,,,,0,4,2,0,0
+LT00162,Vitamin A palmitate,False,dev,temporal_train,764,371,12,12,1,0,4,4,4,1,3,4,2,4,4,3,4,2,4,4,3,3,0,2
+LT02009,Vitamin C,False,locked_test,temporal_train,765,548,493,493,,,,,,,,,,,,,,,,0,0,4,0,4
+LT01516,Vitamin E,False,dev,temporal_train,766,549,494,494,1,3,3,3,3,1,1,0,3,2,1,3,3,2,2,0,1,4,1,0
+LT03790,Vorapaxar sulfate,True,locked_test,temporal_test,767,550,495,495,,,,,,,,,,,,,,,,,,,,
+LT01097,Voriconazole,False,dev,temporal_train,768,551,229,229,1,0,4,1,2,1,1,4,4,3,4,3,0,0,0,2,1,4,2,1
+LT00462,Vorinostat,False,dev,temporal_train,769,6,496,496,1,1,1,0,4,0,0,0,0,0,0,3,3,1,3,2,0,0,0,4
+LT02902,Vortioxetine hydrobromide,True,dev,temporal_test,770,552,497,497,0,1,0,1,3,1,2,2,3,1,2,0,0,4,0,,,,,
+LT03792,Voxelotor,True,dev,temporal_test,771,553,498,498,2,0,2,1,0,2,2,0,4,4,3,1,2,0,2,,,,,
+LT00647,Warfarin sodium,False,dev,temporal_train,772,554,499,499,1,0,1,3,1,4,1,3,2,2,0,1,3,0,0,4,1,3,1,0
+LT01867,Xenazoic acid,False,dev,temporal_train,773,555,500,500,4,1,1,1,0,4,3,2,2,1,1,0,0,1,4,1,0,2,0,1
+LT02033,Ximelagatran,False,dev,temporal_train,774,556,501,501,3,0,2,0,0,4,4,2,1,2,0,2,0,2,4,3,0,4,2,2
+LT01869,Zafirlukast,False,locked_test,temporal_train,775,557,502,502,,,,,,,,,,,,,,,,4,4,4,3,1
+LT00648,Zaleplon,False,dev,temporal_train,776,558,503,503,2,2,4,1,2,3,4,3,0,0,1,2,2,3,1,2,0,4,0,3
+LT03600,Zanubrutinib,True,locked_test,temporal_test,777,559,254,254,,,,,,,,,,,,,,,,,,,,
+LT00163,Zidovudine,False,locked_test,temporal_train,778,219,437,437,,,,,,,,,,,,,,,,2,1,0,3,1
+LT00649,Zileuton,False,locked_test,temporal_train,779,560,504,504,,,,,,,,,,,,,,,,1,1,0,4,1
+LT01874,Zimelidine,False,dev,temporal_train,780,561,505,505,1,2,0,4,2,0,1,2,1,4,2,1,2,1,1,0,2,1,3,1
+LT01017,Ziprasidone hydrochloride,False,dev,temporal_train,781,562,506,506,3,4,1,0,2,2,1,3,2,3,2,2,0,2,1,1,4,0,4,4
+LT01088,Zoledronic acid,False,dev,temporal_train,782,119,507,507,2,0,3,1,0,2,2,3,2,3,3,4,2,1,1,3,4,2,2,1
+LT00165,Zonisamide,False,dev,temporal_train,783,563,508,508,3,3,2,4,4,3,0,1,4,2,0,1,0,4,2,0,1,4,4,3
+LT03614,Acalabrutinib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00913,Acetohydroxamic acid,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02889,Afatinib dimaleate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03620,Alectinib hydrochloride,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02888,Alogliptin benzoate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00502,Altretamine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00503,Amantadine hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00618,Ambrisentan,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03895,Amifampridine phosphate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00256,Amoxapine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01055,Amprenavir,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00964,Anagrelide hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01195,Aprepitant,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01230,Armodafinil,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01865,Artesunate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03625,Asciminib hydrochloride,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03626,Atogepant,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01096,Atovaquone,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03627,Avacopan,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03628,Avapritinib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02399,Axitinib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01028,Azacitidine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01110,Aztreonam,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00512,Balsalazide disodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03632,Baricitinib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02400,Bedaquiline fumarate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03612,Belinostat,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03633,Belumosudil mesylate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03634,Belzutifan,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03635,Bempedoic acid,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02756,Benznidazole,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03636,Berotralstat hydrochloride,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01132,Betaxolol hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03637,Binimetinib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01136,Bisoprolol fumarate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03641,Brigatinib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01145,Bumetanide,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01148,Buspirone hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00707,Butabarbital sodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02900,Cabazitaxel,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03644,Cabotegravir sodium,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02429,Cabozantinib s-malate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03645,Cannabidiol,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01160,Carbidopa,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03647,Cariprazine hydrochloride,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03649,Cefiderocol sulfate tosylate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01178,Cefotetan disodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01179,Cefoxitin sodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01180,Cefpodoxime proxetil,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01183,Ceftibuten dihydrate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01281,Ceftizoxime sodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03650,Cenobamate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01279,Cephradine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01048,Cevimeline hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01213,Chlorthalidone,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00529,Cholic acid,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01216,Cidofovir,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01025,Cilostazol,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01542,Clobazam,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01206,Clofarabine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01231,Clonidine hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00341,Clorazepate dipotassium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03578,Cobicistat,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03613,Cobimetinib fumarate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00076,Colchicine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01253,Cycloserine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01256,Cysteamine bitartrate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02904,Dabrafenib mesylate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03654,Darolutamide,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00385,Decitabine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00541,Deferiprone,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03656,Delafloxacin meglumine,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00996,Delavirdine mesylate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00081,Demeclocycline hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01265,Desipramine hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00082,Dexamethasone,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01063,Dexmedetomidine hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01273,Dexrazoxane hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00865,Diazoxide,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00294,Dipyridamole,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03660,Diroximel fumarate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00986,Dolasetron mesylate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03661,Doravirine,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00623,Doripenem,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00464,Doxercalciferol,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00909,Dronabinol,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03662,Duvelisib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03664,Edoxaban tosylate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03665,Elagolix sodium,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02024,Eletriptan hydrobromide,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03605,Eluxadoline,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00515,Emtricitabine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00381,Enalaprilat,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03668,Enasidenib mesylate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03669,Encorafenib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00538,Entecavir,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03670,Entrectinib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00091,Epirubicin hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00971,Epoprostenol sodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01001,Eprosartan mesylate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03671,Eravacycline dihydrochloride,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03672,Erdafitinib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02386,Eribulin mesylate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01122,Ertapenem sodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02881,Eslicarbazepine acetate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02043,Estrone,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00677,Estropipate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01344,Ethacrynic acid,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00831,Ethosuximide,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00795,Ethotoin,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01193,Etonogestrel,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00270,Famciclovir,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03676,Fedratinib hydrochloride,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03678,Fexinidazole,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01381,Flucytosine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02031,Fluoxymesterone,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00400,Fluphenazine hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01396,Fluvoxamine maleate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00494,Fomepizole,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01194,Fosamprenavir calcium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01257,Fosaprepitant dimeglumine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01397,Foscarnet sodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03682,Fostamatinib disodium,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03683,Fostemsavir tromethamine,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00401,Fulvestrant,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00299,Furosemide,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01086,Galantamine hydrobromide,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01406,Ganciclovir sodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03685,Gilteritinib fumarate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03687,Glasdegib maleate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00557,Granisetron hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01422,Guanfacine hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00708,Guanidine hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00814,Hydroflumethiazide,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00919,Hydromorphone hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00110,Hydroxyprogesterone caproate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03689,Ibrexafungerp citrate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01440,Idarubicin hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00654,Iloperidone,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01076,Inamrinone lactate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01444,Indapamide,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01446,Indinavir sulfate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03692,Infigratinib phosphate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03694,Isavuconazonium sulfate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01469,Isocarboxazid,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00340,Isosorbide mononitrate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03696,Ivosidenib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02203,Ixabepilone,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03697,Ixazomib citrate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00660,Lacosamide,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03698,Larotrectinib sulfate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00933,L-Cysteine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03852,Lefamulin acetate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03616,Lenvatinib mesylate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03702,Levamlodipine maleate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00482,L-glutamine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01491,Lincomycin hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00571,Lisdexamfetamine dimesylate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00574,Lomefloxacin hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03703,Lonafarnib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03704,Lorlatinib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01501,Loxapine succinate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03706,Lumateperone tosylate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03707,Lurbinectedin,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01503,Maprotiline hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03710,Maralixibat chloride,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01509,Mechlorethamine hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01511,Meclofenamate sodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01513,Medroxyprogesterone acetate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00220,Megestrol acetate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01520,Mephenytoin,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01526,Mesna,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01527,Mesoridazine besylate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00723,Methadone hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00322,Methenamine hippurate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00581,Methocarbamol,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00803,Methohexital sodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00833,Methyclothiazide,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02046,Metolazone,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00946,Metoprolol succinate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03751,Midostaurin,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00931,Milrinone lactate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02956,Miltefosine,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02388,Mirabegron,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00922,Misoprostol,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03713,Mobocertinib succinate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01567,Moexipril hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03714,Monomethyl fumarate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01571,Moricizine hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03715,Moxidectin,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00310,Mycophenolic sodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01581,Nabumetone,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01582,Nadolol,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01587,Nalidixic acid,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01588,Nalmefene hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00311,Naltrexone hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01007,Naratriptan hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00594,Nateglinide,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01212,Nebivolol hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03582,Neratinib maleate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01595,Nicardipine hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01601,Nimodipine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03719,Niraparib tosylate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00217,Nisoldipine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01092,Nitisinone,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00211,Norethindrone,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03721,Odevixibat,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03723,Oliceridine,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02145,Omacetaxine mepesuccinate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03896,Omadacycline tosylate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03726,Osilodrostat phosphate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00847,Oxazepam,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00605,Oxytetracycline,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03728,Ozanimod hydrochloride,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01130,Palonosetron hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01916,Pamidronate disodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03565,Panobinostat lactate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01015,Paricalcitol,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01157,Pemetrexed disodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03733,Pemigatinib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00130,Pentobarbital sodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01652,Pentoxifylline,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03734,Peramivir,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00216,Pergolide mesylate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00955,Perindopril erbumine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01671,Pilocarpine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01675,Piperacillin sodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00668,Pitavastatin calcium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03738,Plazomicin sulfate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01688,Polythiazide,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02434,Ponatinib hydrochloride,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03740,Ponesimod,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00673,Pralatrexate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00610,Pralidoxime chloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03741,Pralsetinib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00991,Pramipexole dihydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00225,Praziquantel,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00435,Prazosin hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03742,Pretomanid,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01698,Probenecid,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01706,Propranolol hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01204,Rasagiline mesylate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03743,Relugolix,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01057,Rifapentine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01128,Rifaximin,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03747,Ripretinib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01020,Risedronate sodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03750,Rucaparib camsylate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00564,Rufinamide,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02441,Ruxolitinib phosphate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03143,Secnidazole,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00624,Secobarbital sodium,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03756,Selinexor,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03757,Selpercatinib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03758,Selumetinib sulfate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00656,Silodosin,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03761,Siponimod,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02343,Sodium phenylbutyrate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03764,Sonidegib phosphate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00627,Sotalol hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03765,Sotorasib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01757,Spectinomycin hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00628,Streptozocin,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01779,Sumatriptan succinate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03898,Tafenoquine succinate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03768,Talazoparib tosylate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02884,Tasimelteon,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03769,Tazemetostat hydrobromide,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03771,Tedizolid phosphate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00485,Tegaserod maleate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00577,Telbivudine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03772,Telotristat etiprate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01785,Temazepam,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03775,Tepotinib hydrochloride,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01239,Tetrabenazine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01805,Thiothixene,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00989,Tiagabine hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01815,Timolol maleate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01818,Tiopronin,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03776,Tivozanib hydrochloride,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02392,Tofacitinib citrate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00453,Tolbutamide,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00158,Toremifene citrate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00639,Torsemide,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03165,Trabectedin,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01834,Triazolam,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03076,Triclabendazole,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03778,Trilaciclib dihydrochloride,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01840,Trimethadione,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01841,Trimethobenzamide hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01843,Trimetrexate glucuronate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01844,Trimipramine maleate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00213,Tromethamine,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03779,Tucatinib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03781,Umbralisib tosylate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03783,Upadacitinib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01855,Ursodiol,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT03785,Valbenazine tosylate,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01109,Valganciclovir hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02389,Vandetanib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01135,Vardenafil hydrochloride,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00969,Vigabatrin,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00262,Vinorelbine tartrate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT02410,Vismodegib,True,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT01010,Zolmitriptan,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
+LT00164,Zolpidem tartrate,False,ambiguous,,,,,,,,,,,,,,,,,,,,,,,,,
