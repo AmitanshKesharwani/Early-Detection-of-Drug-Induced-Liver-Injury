@@ -1,0 +1,14 @@
+drug_name,query_name,cid_override,note
+Benztropine mesylate,,238053,exact-title match; same formula as 3246155
+Nystatin,,4568,title is exactly Nystatin; other candidates share formula C47H75NO17
+Scopolamine,,5184,title is exactly Scopolamine; first CID was a brand-name record
+Tirofiban hydrochloride,,64781,anhydrous form; parent identical to monohydrate 60946
+Trospium chloride,,5284631,"unchanged, now explicit"
+Dolasetron mesylate,,3033817,reverted to the original record: formula must equal the original; 22058225 is a hydrate (C20H26N2O7S); parents to be compared in Step 5
+Granisetron hydrochloride,,65264,title equals name
+Ivermectin,"22,23-dihydroavermectin B1a",6321424,"major component (B1a, at least 90%) represents the mixture"
+Pafuraidine,pafuramidine,5480200,misspelling of pafuramidine
+Tetracycline phosphate complex,tetracycline,54675776,drug-carrier complex; structure = active moiety; label inherited from the listed product
+Phentermine resin complex,phentermine,4771,drug-carrier complex; structure = active moiety; label inherited from the listed product
+Polythiazide,346-18-9,4870,resolved by CAS number 346-18-9; formula verified C11H13ClF3N3O4S3
+Dextromethorphan polistirex,dextromethorphan,5360696,drug-carrier resin complex; structure = active moiety; label inherited from the listed product

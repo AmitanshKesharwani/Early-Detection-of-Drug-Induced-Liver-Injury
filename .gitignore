@@ -22,4 +22,5 @@ data/**/*
 !data/**/.gitkeep
 !data/**/README*
 !data/**/readme*
-
+!data/**/aliases.csv
+!data/**/parent_overrides.csv

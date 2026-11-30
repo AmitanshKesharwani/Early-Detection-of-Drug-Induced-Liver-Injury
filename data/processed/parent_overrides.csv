@@ -1,0 +1,5 @@
+drug_name,keep_formula,reason
+Fosfomycin tromethamine,C3H7O4P,"tie broken by hand: drug is fosfomycin, tromethamine is the counterion"
+Methenamine hippurate,C6H12N4,"active moiety is methenamine; hippuric acid is the counterpart"
+Cysteamine bitartrate,C2H7NS,"active moiety is cysteamine; the tartrate counterion is larger and was wrongly chosen by the heavy-atom rule"
+Pyrantel pamoate,C11H14N2S,"active moiety is pyrantel; pamoic acid (29 heavy atoms) is the larger counterion and was wrongly chosen"

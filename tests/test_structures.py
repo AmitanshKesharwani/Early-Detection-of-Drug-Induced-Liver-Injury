@@ -16,24 +16,14 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-try:
-    from tests.expected_counts import (
-        RAW_TOTAL,
-        RAW_LABELED,
-        RAW_POSITIVES,
-        RAW_NEGATIVES,
-        RAW_AMBIGUOUS,
-        EXCLUSIONS_TOTAL,
-    )
-except ImportError:
-    from expected_counts import (
-        RAW_TOTAL,
-        RAW_LABELED,
-        RAW_POSITIVES,
-        RAW_NEGATIVES,
-        RAW_AMBIGUOUS,
-        EXCLUSIONS_TOTAL,
-    )
+from expected_counts import (
+    RAW_TOTAL,
+    RAW_LABELED,
+    RAW_POSITIVES,
+    RAW_NEGATIVES,
+    RAW_AMBIGUOUS,
+    EXCLUSIONS_TOTAL,
+)
 
 RAW_PATH = Path("data/processed/structures_raw.csv")
 RESOLVED_PATH = Path("data/processed/structures_resolved.csv")

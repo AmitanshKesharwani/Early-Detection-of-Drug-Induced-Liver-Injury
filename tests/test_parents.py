@@ -9,30 +9,17 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-try:
-    from tests.expected_counts import (
-        CANDIDATE_TOTAL,
-        FINAL_TOTAL,
-        FINAL_LABELED,
-        FINAL_POSITIVES,
-        FINAL_NEGATIVES,
-        FINAL_AMBIGUOUS,
-        FINAL_NEW_TOTAL,
-        FINAL_NEW_POSITIVES,
-        FINAL_NEW_NEGATIVES,
-    )
-except ImportError:
-    from expected_counts import (
-        CANDIDATE_TOTAL,
-        FINAL_TOTAL,
-        FINAL_LABELED,
-        FINAL_POSITIVES,
-        FINAL_NEGATIVES,
-        FINAL_AMBIGUOUS,
-        FINAL_NEW_TOTAL,
-        FINAL_NEW_POSITIVES,
-        FINAL_NEW_NEGATIVES,
-    )
+from expected_counts import (
+    CANDIDATE_TOTAL,
+    FINAL_TOTAL,
+    FINAL_LABELED,
+    FINAL_POSITIVES,
+    FINAL_NEGATIVES,
+    FINAL_AMBIGUOUS,
+    FINAL_NEW_TOTAL,
+    FINAL_NEW_POSITIVES,
+    FINAL_NEW_NEGATIVES,
+)
 
 RESOLVED_PATH    = Path("data/processed/structures_resolved.csv")
 PARENTS_PATH     = Path("data/processed/parents_candidate.csv")

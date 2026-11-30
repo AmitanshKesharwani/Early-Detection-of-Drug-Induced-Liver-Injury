@@ -3,32 +3,18 @@
 from pathlib import Path
 import pandas as pd
 
-try:
-    from tests.expected_counts import (
-        RAW_LABELED,
-        RAW_POSITIVES,
-        RAW_NEGATIVES,
-        RAW_AMBIGUOUS,
-        RAW_NEW_LABELED,
-        RAW_NEW_POSITIVES,
-        RAW_NEW_NEGATIVES,
-        RAW_OLDER_LABELED,
-        RAW_OLDER_POSITIVES,
-        RAW_OLDER_NEGATIVES,
-    )
-except ImportError:
-    from expected_counts import (
-        RAW_LABELED,
-        RAW_POSITIVES,
-        RAW_NEGATIVES,
-        RAW_AMBIGUOUS,
-        RAW_NEW_LABELED,
-        RAW_NEW_POSITIVES,
-        RAW_NEW_NEGATIVES,
-        RAW_OLDER_LABELED,
-        RAW_OLDER_POSITIVES,
-        RAW_OLDER_NEGATIVES,
-    )
+from expected_counts import (
+    RAW_LABELED,
+    RAW_POSITIVES,
+    RAW_NEGATIVES,
+    RAW_AMBIGUOUS,
+    RAW_NEW_LABELED,
+    RAW_NEW_POSITIVES,
+    RAW_NEW_NEGATIVES,
+    RAW_OLDER_LABELED,
+    RAW_OLDER_POSITIVES,
+    RAW_OLDER_NEGATIVES,
+)
 
 
 def test_labels_file_integrity():

@@ -6,13 +6,9 @@ Tests for data/processed/features_*.csv produced by src/07_features.py.
 
 from pathlib import Path
 import pandas as pd
-import numpy as np
 import pytest
 
-try:
-    from tests.expected_counts import FINAL_TOTAL
-except ImportError:
-    from expected_counts import FINAL_TOTAL
+from expected_counts import FINAL_TOTAL
 
 FINAL_PARENTS_PATH    = Path("data/processed/parents_final.csv")
 MORGAN_PATH           = Path("data/processed/features_morgan.csv")
