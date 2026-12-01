@@ -737,11 +737,71 @@ The project is ready for Step 9 (model training). The remaining work:
   `roc_curves.png`, `pr_curves.png`, `report.md`, `run_config.json`, and
   `checkpoints/`.
 
+### Step 9.8B - Controlled model-family benchmark on E12
+- **Purpose:** Evaluate whether alternative classifier families outperform the
+  Step 9.6.5 baseline E12 (RDKit Path 2048-bit) + LightGBM + Platt pipeline
+  under identical development-only data (`n = 628`), frozen splits, and nested
+  Platt calibration.
+- **Scope & Compatibility:**
+  - Active families (6): `lgbm_ref` (1 fixed config matching `LGBM_PARAMS`),
+    `logreg` (3 configs), `rf` (3 configs), `et` (3 configs), `svm_rbf`
+    (3 configs, `decision_function` margins calibrated directly via Platt),
+    and `mlp` (3 configs) = 16 candidate configurations.
+  - `xgboost`: not installed in `.venv`; recorded as unavailable and skipped
+    without installing packages.
+  - `scikit-learn 1.9.1` compatibility: `SVC` instantiated without the
+    deprecated `probability` keyword (which triggers `FutureWarning` even when
+    `False`); raw `decision_function` margins calibrated directly.
+  - Preprocessing: `TrainFitColumnSelector` on all models, plus `StandardScaler`
+    inside training folds for `logreg`, `svm_rbf`, and `mlp`.
+- **Execution:**
+  - Planned/completed inner fits: `6,000 / 6,000`; planned/completed outer
+    refits: `450 / 450`; failed fits: `0`; Platt fits: `450 / 450` converged.
+  - Elapsed runtime: `2,003.0` s (`resumed_folds = 0`).
+- **Testing:**
+  - `tests/test_step98.py`: `11 passed` (`-W error`), including synthetic
+    outer-validation label and feature invariance checks.
+  - Full project test suite: `528 passed` (`-W error`).
+- **Results (Platt-calibrated OOF AUROC, mean +/- SD across 5 seeds 42-46):**
+  - `cv_random`: `et` `0.7499 +/- 0.0022`, `rf` `0.7451 +/- 0.0040`,
+    `global_selected` `0.7435 +/- 0.0059`, `lgbm_ref` / Step 9.6.5
+    `0.7346 +/- 0.0051`, `svm_rbf` `0.7285 +/- 0.0075`, `logreg`
+    `0.7117 +/- 0.0070`, `mlp` `0.7005 +/- 0.0099`.
+  - `cv_scaffold`: `et` `0.7210 +/- 0.0081`, `global_selected`
+    `0.7145 +/- 0.0122`, `rf` `0.7124 +/- 0.0068`, `lgbm_ref` / Step 9.6.5
+    `0.7122 +/- 0.0076`, `svm_rbf` `0.7088 +/- 0.0064`, `logreg`
+    `0.6941 +/- 0.0138`, `mlp` `0.6761 +/- 0.0099`.
+  - `cv_cluster`: `rf` `0.6800 +/- 0.0162`, `svm_rbf` `0.6776 +/- 0.0154`,
+    `et` `0.6770 +/- 0.0114`, `lgbm_ref` / Step 9.6.5 `0.6725 +/- 0.0112`,
+    `global_selected` `0.6704 +/- 0.0136`, `logreg` `0.6591 +/- 0.0102`,
+    `mlp` `0.6173 +/- 0.0192`.
+- **Key Findings & Conclusion:**
+  - `lgbm_ref` reproduced Step 9.6.5 E12 + Platt identically (`0.7346`, `0.7122`,
+    `0.6725`).
+  - Tree ensembles (`et`, `rf`) achieved the highest observed mean AUROC/AUPRC
+    across all three schemes (`et` improved `5/5` seeds on `cv_random` and
+    `cv_scaffold`, `4/5` on `cv_cluster`; `rf` improved `5/5` on `cv_random`,
+    `3/5` on `cv_scaffold`, `4/5` on `cv_cluster`), whereas `logreg` and `mlp`
+    trailed across every regime and `global_selected` suffered minor inner-CV
+    selection variance on `cv_cluster` (`-0.0021`).
+  - `cv_cluster` remains the primary generalization bottleneck across all
+    model families, indicating that molecular representation / structural
+    novelty dominates classifier choice on 2,048-bit RDKit Path fingerprints.
+  - Development-stage comparison only (no statistical significance claimed; no
+    final model freeze; locked-test and temporal-holdout sets untouched).
+- **Artifacts (`data/processed/step98/`):**
+  `predictions_model_comparison.csv`, `inner_config_scores.csv`,
+  `metrics_by_model.csv`, `metrics_seedagg.csv`, `baseline_comparison.csv`,
+  `model_selection_frequency.csv`, `confusion_matrices.csv`,
+  `reliability_bins.csv`, `fold_metadata.csv`, `roc_curves.png`,
+  `pr_curves.png`, `reliability_diagrams.png`, `model_comparison_report.md`,
+  `run_config.json`, and `checkpoints/`.
+
 ### Data integrity
 - splits.csv SHA-256 unchanged (24b3b071...). All feature matrices,
-  parents_final.csv, and prior step outputs verified unchanged after every stage.
-- 517 tests passing with -W error.
+  parents_final.csv, and prior step outputs (Steps 9.4-9.7) verified unchanged.
+- 528 tests passing with -W error.
 
 ### Next (pending approval)
-- Step 9.6.5 E12 + Platt remains the leading development candidate; await explicit
-  authorization before any next modeling stage or Step 10 locked-test evaluation.
+- Await explicit authorization before any next modeling/representation stage
+  or Step 10 locked-test evaluation.
