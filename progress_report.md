@@ -685,11 +685,63 @@ The project is ready for Step 9 (model training). The remaining work:
   0.397 vs 0.230, driven by false positives.
 - MCC flat across thresholds 0.20-0.80; no threshold change recommended.
 
+### Step 9.7 - E12 nested optimization and Platt calibration
+- **Purpose:** Nested hyperparameter optimization and leakage-safe Platt calibration
+  of E12 (RDKit Path 2048-bit fingerprint + LightGBM).
+- **Evaluation design:**
+  - Development dataset only: 628 drugs (408 positive, 220 negative); locked-test
+    and temporal-holdout sets untouched.
+  - Three validation schemes (`cv_random` / `g_fp`, `cv_scaffold` / `g_scaffold`,
+    `cv_cluster` / `g_cluster`), 5 seeds (42-46), 5 outer folds per scheme/seed,
+    and 5 inner `StratifiedGroupKFold` folds per outer training partition.
+  - Ten structured candidate configurations (`C0-C9`: baseline `LGBM_PARAMS`, tree
+    complexity reduction, stronger regularization, feature/row subsampling, and
+    `class_weight="balanced"`).
+  - Winner selection by pure `argmax(mean_inner_fold_auroc)`, with exact ties
+    preferring `C0` and otherwise the lowest `config_index` (no parsimony margin).
+  - Platt scaling (`LogisticRegression(C=inf, solver="lbfgs", max_iter=1000, tol=1e-8)`
+    on clipped logits, `eps=1e-6`) fitted strictly on the winning candidate's
+    inner out-of-fold predictions and outer-training labels; winning model
+    independently refitted on the complete outer training partition and evaluated
+    once on the untouched outer validation fold.
+- **Execution:**
+  - 3,750 inner LightGBM fits + 75 independent outer refits = 3,825 total
+    LightGBM fits, plus 75/75 converged Platt calibration fits.
+  - Resumed execution elapsed time recorded in `run_config.json`: 3,986.9 s
+    (`2026-12-01T17:02:43Z` to `2026-12-01T18:09:10Z`), resuming validated `cv_random`
+    fold checkpoints from the initial run (`16:08:59Z` until environment cancellation
+    at `16:44:28Z`) and running `cv_scaffold` and `cv_cluster` fresh.
+- **Testing:**
+  - `tests/test_step97.py`: 16 passed (`-W error`).
+  - Full project test suite: 517 passed (`-W error`), zero failures and zero warnings.
+- **Results (mean +/- SD across 5 seeds, 42-46):**
+
+| Scheme | Baseline E12 + Platt AUROC | Tuned E12 + Platt AUROC | Tuned E12 Uncalibrated AUROC |
+|---|---:|---:|---:|
+| Random (`cv_random`) | 0.7346 +/- 0.0051 | 0.7339 +/- 0.0052 | 0.7300 +/- 0.0058 |
+| Scaffold (`cv_scaffold`) | 0.7122 +/- 0.0076 | 0.7086 +/- 0.0123 | 0.7043 +/- 0.0087 |
+| Cluster (`cv_cluster`) | 0.6725 +/- 0.0112 | 0.6721 +/- 0.0136 | 0.6725 +/- 0.0152 |
+
+- **Conclusion:**
+  - Nested tuning did not improve out-of-sample discrimination over the Step 9.6.5
+    baseline E12 + Platt pipeline across random, scaffold, or cluster validation.
+  - Step 9.6.5 baseline E12 + Platt remains the leading development candidate
+    because it is simpler and performs comparably or slightly better across all
+    three validation schemes.
+  - This is a development-stage model selection only, not a final model freeze or
+    clinical validation.
+- **Artifacts (`data/processed/step97/`):**
+  `predictions_tuned_E12.csv`, `inner_config_scores.csv`, `metrics_summary.csv`,
+  `metrics_summary_seedagg.csv`, `baseline_comparison.csv`, `confusion_matrices.csv`,
+  `reliability_bins.csv`, `fold_metadata.csv`, `reliability_diagrams.png`,
+  `roc_curves.png`, `pr_curves.png`, `report.md`, `run_config.json`, and
+  `checkpoints/`.
+
 ### Data integrity
 - splits.csv SHA-256 unchanged (24b3b071...). All feature matrices,
-  parents_final.csv, and step outputs verified unchanged after every stage.
-- 483 tests passing with -W error.
+  parents_final.csv, and prior step outputs verified unchanged after every stage.
+- 517 tests passing with -W error.
 
 ### Next (pending approval)
-- Diagnostic-agent exclusion discussion; probability calibration experiment;
-  then Step 10 locked-test evaluation (E12 candidate), run once.
+- Step 9.6.5 E12 + Platt remains the leading development candidate; await explicit
+  authorization before any next modeling stage or Step 10 locked-test evaluation.
