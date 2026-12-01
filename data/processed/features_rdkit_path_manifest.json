@@ -1,0 +1,46 @@
+{
+  "step": "9.6.2.4",
+  "description": "RDKit Path hashed bit-vector feature matrix, development set only",
+  "rdkit_version": "2026.09.1",
+  "fingerprint": {
+    "type": "RDKitFP (hashed path bit-vector)",
+    "fpSize": 2048,
+    "minPath": 1,
+    "maxPath": 7,
+    "useHs": true,
+    "branchedPaths": true,
+    "useBondOrder": true,
+    "countSimulation": false,
+    "numBitsPerFeature": 2,
+    "includeChirality": false,
+    "column_prefix": "rdkit_path_",
+    "generator_api": "rdFingerprintGenerator.GetRDKitFPGenerator",
+    "generator_info_string": "Common arguments : countSimulation=0 fpSize=2048 bitsPerFeature=2 includeChirality=0 --- RDKitFPArguments minPath=1 maxPath=7 useHs=1 branchedPaths=1 useBondOrder=1 --- RDKitFPEnvGenerator --- RDKitFPAtomInvGenerator --- No bond invariants generator",
+    "representation_note": "Presence/absence hashed bit-vector (countSimulation=False): enumerates all linear and branched subgraphs of bonds from minPath to maxPath bonds long.  Each distinct subgraph sets numBitsPerFeature=2 bits (determined by folding the hash), regardless of how many times that subgraph appears in the molecule.  Molecules with no bonds (single heavy atom) produce all-zero vectors because minPath=1 requires at least one bond.  Encodes path-level topology (up to 7 bonds), complementary to circular ECFP environments, atom-pair distances, and 4-atom torsion paths."
+  },
+  "scope": "development set only (role == 'dev' in splits.csv)",
+  "n_dev_drugs": 628,
+  "matrix_shape": [
+    628,
+    2049
+  ],
+  "n_failed_smiles": 0,
+  "n_valid_all_zero": 0,
+  "diagnostics": {
+    "mean_on_bits_per_drug": 746.5557324840764,
+    "median_on_bits_per_drug": 707.0,
+    "min_on_bits_per_drug": 14,
+    "max_on_bits_per_drug": 1831,
+    "mean_bit_density": 0.36452916625199044,
+    "constant_zero_bits": 0,
+    "constant_one_bits": 0,
+    "singleton_bits": 0,
+    "bits_in_fewer_than_5_drugs": 0,
+    "bits_in_5_or_more_drugs": 2048
+  },
+  "hashes": {
+    "features_rdkit_path_csv": "5e002c88c435a5400456a3882c6d65a12df1bbdc1072d24f7ed63e72ec5e278c",
+    "parents_final_csv": "4efe70b7fd64bf6c5cdf6f26bf51def332a698d706350582aa16b212653e914a",
+    "splits_csv": "24b3b071430a00762acd13e087470daefa787569f1197b7727afb95a1f9e04c2"
+  }
+}

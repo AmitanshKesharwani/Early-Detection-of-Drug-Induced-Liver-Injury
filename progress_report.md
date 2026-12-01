@@ -641,3 +641,55 @@ The project is ready for Step 9 (model training). The remaining work:
 - The seven TB target drugs: Isoniazid, Rifampin, Pyrazinamide, Methotrexate sodium,
   Valproic acid, Carbamazepine, Phenytoin — all in dev (not locked); their predictions
   can be inspected freely.
+
+
+## 14. Steps 9.1-9.6.4: training, tuning, expanded fingerprints, E12 diagnostics
+
+### Step 9.2-9.4 - pipeline and fixed-HP baselines (E1-E5)
+- Preprocessing: TrainFitColumnSelector (constant + exact-duplicate column
+  removal, fitted inside training folds only; label-blind; no scaling).
+- LightGBM fixed configuration: 500 trees, lr 0.05, 31 leaves, colsample 0.6,
+  subsample 0.8, reg_alpha 0.1, reg_lambda 1.0, no early stopping.
+- E3 (ECFP4 + descriptors) reference: cv_cluster AUROC 0.6362 +/- 0.0080,
+  cv_scaffold 0.6820 +/- 0.0106, cv_random 0.7106 +/- 0.0075.
+
+### Step 9.5 - nested HP tuning for E3
+- 20-config random search, nested CV, fold-level JSON checkpoints.
+- Tuning improved Brier (mean delta approx -0.02) but not AUROC
+  (cv_cluster 0.6250 vs 0.6362 baseline). Step 9.4 E3 remains the reference.
+
+### Step 9.6.2 - four new fingerprints (dev set only, 628 drugs)
+- ECFP6 (radius 3), AtomPair (countSimulation=False), Topological Torsion
+  (countSimulation=False, torsionAtomCount=4), RDKit Path (countSimulation=False,
+  numBitsPerFeature=2). All 2048 bits, includeChirality=False, explicit
+  parameters, JSON manifests with SHA-256 provenance.
+- Experiments E6-E13 registered in pipeline_data.py with dev-only loading.
+
+### Step 9.6.3 - fixed-HP comparison of E6-E13 (600 fits)
+- Ranking under cv_cluster AUROC (mean over 5 seeds):
+  E12 (0.6760) > E13 (0.6595) > E9 (0.6415) > E7 (0.6382) > E3 (0.6362)
+  > E6 (0.6316) ~ E8 (0.6296) ~ E11 (0.6295) > E10 (0.5960).
+- E12 (RDKit Path) ranks first on all 5 cluster seeds and 4/5 scaffold seeds.
+- Adding descriptors helps Torsion/AtomPair/ECFP6 but hurts RDKit Path.
+- Paired vs E3 (cv_cluster): E12 AUROC +0.0398, Brier -0.0207, sensitivity
+  +0.0387, specificity +0.0009.
+
+### Step 9.6.4 - E12 read-only diagnostics
+- Threshold 0.5, cv_cluster: accuracy 0.684, sensitivity 0.865,
+  specificity 0.350; 110 always-false-positive drugs, 20 always-false-negative.
+- 9 of 10 dev diagnostic agents are always false positives; 43/110 always-FP
+  are new-in-v2 drugs (2.6x enrichment); always-FN include Acetaminophen,
+  Valproic acid, Verapamil.
+- Calibration slope 0.34-0.37 (over-dispersed probabilities); ECE 0.14-0.16.
+- Structural isolation (low Tanimoto to training fold) raises error rate
+  0.397 vs 0.230, driven by false positives.
+- MCC flat across thresholds 0.20-0.80; no threshold change recommended.
+
+### Data integrity
+- splits.csv SHA-256 unchanged (24b3b071...). All feature matrices,
+  parents_final.csv, and step outputs verified unchanged after every stage.
+- 483 tests passing with -W error.
+
+### Next (pending approval)
+- Diagnostic-agent exclusion discussion; probability calibration experiment;
+  then Step 10 locked-test evaluation (E12 candidate), run once.

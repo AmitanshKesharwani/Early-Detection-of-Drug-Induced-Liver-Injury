@@ -1,0 +1,157 @@
+{
+  "step": "9.6.3",
+  "description": "Expanded fingerprint experiments E6-E13, fixed-HP baseline",
+  "utc_start": "2026-12-01T11:31:59.886695+00:00",
+  "elapsed_seconds": 422.8,
+  "versions": {
+    "python": "3.12.10",
+    "lightgbm": "4.7.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.1",
+    "rdkit": "2026.09.1",
+    "scipy": "1.18.1"
+  },
+  "lgbm_params": {
+    "boosting_type": "gbdt",
+    "n_estimators": 500,
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "max_depth": -1,
+    "min_child_samples": 20,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_alpha": 0.1,
+    "reg_lambda": 1.0,
+    "class_weight": null,
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": -1
+  },
+  "classification_threshold": 0.5,
+  "schemes": [
+    "cv_random",
+    "cv_scaffold",
+    "cv_cluster"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "n_folds": 5,
+  "n_dev": 628,
+  "experiments": [
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13"
+  ],
+  "experiment_definitions": {
+    "E6": [
+      {
+        "path": "data\\processed\\features_ecfp6.csv",
+        "prefix": "ecfp6_"
+      }
+    ],
+    "E7": [
+      {
+        "path": "data\\processed\\features_ecfp6.csv",
+        "prefix": "ecfp6_"
+      },
+      {
+        "path": "data\\processed\\features_descriptors.csv",
+        "prefix": "desc_"
+      }
+    ],
+    "E8": [
+      {
+        "path": "data\\processed\\features_atompair.csv",
+        "prefix": "ap_"
+      }
+    ],
+    "E9": [
+      {
+        "path": "data\\processed\\features_atompair.csv",
+        "prefix": "ap_"
+      },
+      {
+        "path": "data\\processed\\features_descriptors.csv",
+        "prefix": "desc_"
+      }
+    ],
+    "E10": [
+      {
+        "path": "data\\processed\\features_torsion.csv",
+        "prefix": "tt_"
+      }
+    ],
+    "E11": [
+      {
+        "path": "data\\processed\\features_torsion.csv",
+        "prefix": "tt_"
+      },
+      {
+        "path": "data\\processed\\features_descriptors.csv",
+        "prefix": "desc_"
+      }
+    ],
+    "E12": [
+      {
+        "path": "data\\processed\\features_rdkit_path.csv",
+        "prefix": "rdkit_path_"
+      }
+    ],
+    "E13": [
+      {
+        "path": "data\\processed\\features_rdkit_path.csv",
+        "prefix": "rdkit_path_"
+      },
+      {
+        "path": "data\\processed\\features_descriptors.csv",
+        "prefix": "desc_"
+      }
+    ]
+  },
+  "n_fold_fits_total": 600,
+  "input_sha256": {
+    "splits.csv": "24b3b071430a00762acd13e087470daefa787569f1197b7727afb95a1f9e04c2",
+    "parents_final.csv": "4efe70b7fd64bf6c5cdf6f26bf51def332a698d706350582aa16b212653e914a",
+    "features_ecfp6.csv": "e44f06aa1f84323b40aff492d0a6afa377a62c129c20818c387256ac6413b7df",
+    "features_descriptors.csv": "63c092bdaacd309ecc32c7499c126d2253a5e8914657eca1c9ebd6a699af5b43",
+    "features_atompair.csv": "fb28955c6430aed92a4196b13ef4a1ba79c20a5464853a45e68e5bb1c6c9a682",
+    "features_torsion.csv": "72ca7746cfb816083fc51b43252569d9c3f9fed4ea67c38b9da8042a644c3548",
+    "features_rdkit_path.csv": "5e002c88c435a5400456a3882c6d65a12df1bbdc1072d24f7ed63e72ec5e278c"
+  },
+  "oof_sha256": {
+    "predictions_E6.csv": "a28b255a20abafa71113a10f336d570f84892c2612b2091d920540ef41aad492",
+    "predictions_E7.csv": "4602f59fd659a59be825faf07283c738d1ffadfbe50952e839faff9ecfa53c86",
+    "predictions_E8.csv": "762834ea784b43f312577669dce911b95194c9b12bd8bba2db0d96ecd04be230",
+    "predictions_E9.csv": "d4016923815585d64ce384124376b426fe61284f29f8b127a92b2d7a8416f969",
+    "predictions_E10.csv": "d2bdd2f7a97447a6440896392602160560109879776c558cb1808d52bd4e0502",
+    "predictions_E11.csv": "5a2e5bfc318bfb5293850e6c16add163e4c90b549a6dcbfdc1e2a771c2e775b9",
+    "predictions_E12.csv": "f0eb18849b5ee8cfd4d4a6e9e7fd9fb7e8a2b0566211a5fbed876779bf236778",
+    "predictions_E13.csv": "ab2c6286fae9fcd602b414441c0f4fa623b5c4877ce87a3e44f179b3a3ad3f2a"
+  },
+  "metrics_sha256": {
+    "metrics_summary.csv": "94157a2c38ca7a2847a1060b3b618cab1db7c63a6031b310142cdf26156022af",
+    "metrics_summary_seedagg.csv": "e65e5c6138afdaf1cbdf95f10d4ec1d1d99e9a23e33ea4b50ee0b604fb459efe",
+    "fold_metrics.csv": "492bdc45817182177cb562a73b0cf92585fbeb08d9b588af444040bd27dbd77b",
+    "fold_metadata.csv": "558f45898db9f1f3ab8b135dee923100b17cf144357d692bbba59a64450a2733"
+  },
+  "notes": [
+    "Pooled OOF AUROC/AUPRC include cross-fold probability comparisons from separately fitted models (disclosed limitation).",
+    "Seed-level SD is split variability, not a confidence interval.",
+    "Production LGBM_PARAMS verified unchanged before and after the run.",
+    "run_config.json is written last: its absence or incompleteness signals an incomplete run.",
+    "E1-E5 results remain in data/processed/step94/ and are NOT rerun here.",
+    "Step 9.5 tuned E3 results remain in data/processed/step95/ and are reported separately; not mixed with these fixed-HP results."
+  ]
+}

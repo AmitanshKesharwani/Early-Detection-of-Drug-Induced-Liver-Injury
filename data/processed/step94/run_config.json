@@ -1,0 +1,76 @@
+{
+  "step": "9.4",
+  "utc_start": "2026-12-01T05:38:50.493467+00:00",
+  "elapsed_seconds": 247.4,
+  "versions": {
+    "python": "3.12.10",
+    "lightgbm": "4.7.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.1",
+    "rdkit": "2026.09.1",
+    "scipy": "1.18.1"
+  },
+  "lgbm_params": {
+    "boosting_type": "gbdt",
+    "n_estimators": 500,
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "max_depth": -1,
+    "min_child_samples": 20,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_alpha": 0.1,
+    "reg_lambda": 1.0,
+    "class_weight": null,
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": -1
+  },
+  "classification_threshold": 0.5,
+  "schemes": [
+    "cv_random",
+    "cv_scaffold",
+    "cv_cluster"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "n_folds": 5,
+  "n_dev": 628,
+  "experiments": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5"
+  ],
+  "n_fold_fits_total": 375,
+  "input_sha256": {
+    "splits.csv": "24b3b071430a00762acd13e087470daefa787569f1197b7727afb95a1f9e04c2",
+    "parents_final.csv": "4efe70b7fd64bf6c5cdf6f26bf51def332a698d706350582aa16b212653e914a",
+    "features_morgan.csv": "ca4b4168a36b008c95395a7951511e16677b05e6b966cffdbbcb94e4810b4b3c"
+  },
+  "oof_sha256": {
+    "predictions_E1.csv": "83a03b0c2e9e0f68f39bf15ce454d574e268deb0ec8603debdbc7ec653848984",
+    "predictions_E2.csv": "ca070c68d6c34b9adf3e45a1eac1cbbcedcdbdf56df4ed938604236612511163",
+    "predictions_E3.csv": "52a9445e194181c12a3d855efb189dcfdc2f2ac8d6a5b9ea1cb038dc5833893b",
+    "predictions_E4.csv": "74fda9dcaac196ab11083988fd856736385cf8425624f2a65e2dbc4d16d3bbf7",
+    "predictions_E5.csv": "3050cfd977e81e23f16ebc850dee50ab77a412b9999dad1bcbf35bded1b63718"
+  },
+  "metrics_sha256": {
+    "metrics_summary.csv": "33cdd97fac29d62ec3c6550b596cfc554b5cb023d0b83e5f428b6ab24d1fbdcc",
+    "fold_metrics.csv": "d0dc38c7faad936d6a2fe69296ceef5bd25667c28ede25c98828df804b247350",
+    "fold_metadata.csv": "eba7217fab440de21b84f57367b67c88be90efa74394378196b2266929ba7dac"
+  },
+  "notes": [
+    "Pooled OOF AUROC/AUPRC include cross-fold probability comparisons from separately fitted models (disclosed limitation).",
+    "Seed-level SD is split variability, not a confidence interval.",
+    "Production LGBM_PARAMS verified unchanged before and after the run."
+  ]
+}

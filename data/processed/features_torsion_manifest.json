@@ -1,0 +1,41 @@
+{
+  "step": "9.6.2.3",
+  "description": "Topological Torsion hashed bit-vector feature matrix, development set only",
+  "rdkit_version": "2026.09.1",
+  "fingerprint": {
+    "type": "TopologicalTorsion (hashed bit-vector)",
+    "fpSize": 2048,
+    "torsionAtomCount": 4,
+    "includeChirality": false,
+    "countSimulation": false,
+    "column_prefix": "tt_",
+    "generator_api": "rdFingerprintGenerator.GetTopologicalTorsionGenerator",
+    "generator_info_string": "Common arguments : countSimulation=0 fpSize=2048 bitsPerFeature=1 includeChirality=0 --- TopologicalTorsionArguments torsionAtomCount=4 onlyShortestPaths=0 --- TopologicalTorsionEnvGenerator --- AtomPairInvariantGenerator topologicalTorsionCorrection=1 --- No bond invariants generator",
+    "representation_note": "Presence/absence hashed bit-vector (countSimulation=False): each ordered 4-atom bonded path (atom invariants + bond types) activates exactly one bit in the 2048-bit vector, regardless of how many times that path appears in the molecule.  Molecules with fewer than 4 heavy atoms produce all-zero vectors.  Encodes linear connectivity context, complementary to circular ECFP environments and atom-pair distance distributions."
+  },
+  "scope": "development set only (role == 'dev' in splits.csv)",
+  "n_dev_drugs": 628,
+  "matrix_shape": [
+    628,
+    2049
+  ],
+  "n_failed_smiles": 0,
+  "n_valid_all_zero": 1,
+  "diagnostics": {
+    "mean_on_bits_per_drug": 30.955414012738853,
+    "median_on_bits_per_drug": 28.0,
+    "min_on_bits_per_drug": 0,
+    "max_on_bits_per_drug": 99,
+    "mean_bit_density": 0.015114948248407643,
+    "constant_zero_bits": 722,
+    "constant_one_bits": 0,
+    "singleton_bits": 264,
+    "bits_in_fewer_than_5_drugs": 1326,
+    "bits_in_5_or_more_drugs": 722
+  },
+  "hashes": {
+    "features_torsion_csv": "72ca7746cfb816083fc51b43252569d9c3f9fed4ea67c38b9da8042a644c3548",
+    "parents_final_csv": "4efe70b7fd64bf6c5cdf6f26bf51def332a698d706350582aa16b212653e914a",
+    "splits_csv": "24b3b071430a00762acd13e087470daefa787569f1197b7727afb95a1f9e04c2"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "step": "9.6.2.1",
+  "description": "ECFP6 feature matrix, development set only",
+  "rdkit_version": "2026.09.1",
+  "fingerprint": {
+    "type": "Morgan (ECFP6)",
+    "radius": 3,
+    "fpSize": 2048,
+    "useChirality": false,
+    "column_prefix": "ecfp6_",
+    "generator_api": "rdFingerprintGenerator.GetMorganGenerator"
+  },
+  "scope": "development set only (role == 'dev' in splits.csv)",
+  "n_dev_drugs": 628,
+  "matrix_shape": [
+    628,
+    2049
+  ],
+  "n_failed_smiles": 0,
+  "diagnostics": {
+    "constant_bits": 2,
+    "singleton_bits": 11,
+    "bits_in_fewer_than_5_drugs": 158,
+    "bits_in_5_or_more_drugs": 1890,
+    "mean_on_bits_per_drug": 59.404458598726116,
+    "median_on_bits_per_drug": 58.0,
+    "min_on_bits_per_drug": 7,
+    "max_on_bits_per_drug": 151,
+    "mean_bit_density": 0.029006083300159236
+  },
+  "ecfp4_comparison_dev628": {
+    "note": "Values computed on the 628-drug dev subset in dev_lids order. The Step 9.6.1 audit reported 'mean bits set per drug' as 13.5; that was bit_sums.mean() (mean drugs-per-bit / 2048), not on_per_drug.mean(). The correct value is 44.07. Both matrices are correct; only the audit label was wrong.",
+    "mean_on_bits_per_drug": 44.07484076433121,
+    "median_on_bits_per_drug": 42.0,
+    "min_on_bits_per_drug": 7,
+    "max_on_bits_per_drug": 106,
+    "mean_bit_density": 0.0215209183419586,
+    "constant_bits": 58,
+    "singleton_bits": 143,
+    "bits_in_fewer_than_5_drugs": 779,
+    "bits_in_5_or_more_drugs": 1269
+  },
+  "hashes": {
+    "features_ecfp6_csv": "e44f06aa1f84323b40aff492d0a6afa377a62c129c20818c387256ac6413b7df",
+    "parents_final_csv": "4efe70b7fd64bf6c5cdf6f26bf51def332a698d706350582aa16b212653e914a",
+    "splits_csv": "24b3b071430a00762acd13e087470daefa787569f1197b7727afb95a1f9e04c2"
+  }
+}

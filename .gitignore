@@ -26,3 +26,17 @@ data/**/*
 !data/**/parent_overrides.csv
 !data/**/splits.csv
 !data/**/splits_manifest.csv
+# Step 9.6.2 fingerprint feature matrices (checkpoint 9.6.4)
+!data/processed/features_ecfp6.csv
+!data/processed/features_atompair.csv
+!data/processed/features_torsion.csv
+!data/processed/features_rdkit_path.csv
+!data/processed/features_ecfp6_manifest.json
+!data/processed/features_atompair_manifest.json
+!data/processed/features_torsion_manifest.json
+!data/processed/features_rdkit_path_manifest.json
+# Step 9.4 / 9.5 / 9.6.3 / 9.6.4 verified experiment outputs
+!data/processed/step94/**
+!data/processed/step95/**
+!data/processed/step963/**
+!data/processed/step964/**

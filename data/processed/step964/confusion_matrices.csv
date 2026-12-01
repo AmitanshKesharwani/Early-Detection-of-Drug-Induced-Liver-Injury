@@ -1,0 +1,16 @@
+scheme,seed,tp,tn,fp,fn
+cv_random,42,348,106,114,60
+cv_random,43,349,95,125,59
+cv_random,44,345,98,122,63
+cv_random,45,342,103,117,66
+cv_random,46,341,106,114,67
+cv_scaffold,42,350,95,125,58
+cv_scaffold,43,348,92,128,60
+cv_scaffold,44,355,89,131,53
+cv_scaffold,45,345,98,122,63
+cv_scaffold,46,342,95,125,66
+cv_cluster,42,347,77,143,61
+cv_cluster,43,357,80,140,51
+cv_cluster,44,355,81,139,53
+cv_cluster,45,353,69,151,55
+cv_cluster,46,352,78,142,56

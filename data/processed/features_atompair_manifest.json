@@ -1,0 +1,41 @@
+{
+  "step": "9.6.2.2",
+  "description": "AtomPair hashed bit-vector feature matrix, development set only",
+  "rdkit_version": "2026.09.1",
+  "fingerprint": {
+    "type": "AtomPair (hashed bit-vector)",
+    "fpSize": 2048,
+    "minDistance": 1,
+    "maxDistance": 30,
+    "includeChirality": false,
+    "use2D": true,
+    "countSimulation": false,
+    "column_prefix": "ap_",
+    "generator_api": "rdFingerprintGenerator.GetAtomPairGenerator",
+    "generator_info_string": "Common arguments : countSimulation=0 fpSize=2048 bitsPerFeature=1 includeChirality=0 --- AtomPairArguments use2D=1 minDistance=1 maxDistance=30 --- AtomPairEnvironmentGenerator --- AtomPairInvariantGenerator topologicalTorsionCorrection=0 --- No bond invariants generator",
+    "representation_note": "Presence/absence hashed bit-vector (countSimulation=False): each (atom_i_invariant, atom_j_invariant, topological_distance) triple activates exactly one bit in the 2048-bit vector, regardless of how many times that pair appears in the molecule. Directly comparable to ECFP4/6 binary fingerprints."
+  },
+  "scope": "development set only (role == 'dev' in splits.csv)",
+  "n_dev_drugs": 628,
+  "matrix_shape": [
+    628,
+    2049
+  ],
+  "n_failed_smiles": 0,
+  "diagnostics": {
+    "constant_bits": 141,
+    "singleton_bits": 113,
+    "bits_in_fewer_than_5_drugs": 520,
+    "bits_in_5_or_more_drugs": 1528,
+    "mean_on_bits_per_drug": 151.18789808917197,
+    "median_on_bits_per_drug": 125.5,
+    "min_on_bits_per_drug": 6,
+    "max_on_bits_per_drug": 594,
+    "mean_bit_density": 0.0738222158638535
+  },
+  "hashes": {
+    "features_atompair_csv": "fb28955c6430aed92a4196b13ef4a1ba79c20a5464853a45e68e5bb1c6c9a682",
+    "parents_final_csv": "4efe70b7fd64bf6c5cdf6f26bf51def332a698d706350582aa16b212653e914a",
+    "splits_csv": "24b3b071430a00762acd13e087470daefa787569f1197b7727afb95a1f9e04c2"
+  }
+}

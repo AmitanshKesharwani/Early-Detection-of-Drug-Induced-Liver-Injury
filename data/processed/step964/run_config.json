@@ -1,0 +1,43 @@
+{
+  "step": "9.6.4",
+  "description": "Read-only diagnostic analysis of E12 OOF predictions",
+  "utc_start": "2026-12-01T11:53:20.376802+00:00",
+  "elapsed_seconds": 3.1,
+  "analysis_settings": {
+    "threshold_reference": 0.5,
+    "thresholds_analyzed": [
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ],
+    "ece_bins": 10,
+    "ece_binning": "equal-width [0,0.1), [0.1,0.2), ..., [0.9,1.0]",
+    "calibration_slope_method": "sklearn LogisticRegression (penalty=None) of y_true on logit(y_prob); slope 1.0 and intercept 0.0 indicate perfect calibration on the log-odds scale",
+    "structural_similarity": "Tanimoto on ECFP4 Morgan radius=2 fpSize=2048 (production step 7 settings), development compounds only"
+  },
+  "versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.1",
+    "scipy": "1.18.1",
+    "rdkit": "2026.09.1",
+    "matplotlib": "3.11.2",
+    "lightgbm": "4.7.0"
+  },
+  "input_sha256": {
+    "predictions_E12.csv": "f0eb18849b5ee8cfd4d4a6e9e7fd9fb7e8a2b0566211a5fbed876779bf236778",
+    "predictions_E3_step94.csv": "52a9445e194181c12a3d855efb189dcfdc2f2ac8d6a5b9ea1cb038dc5833893b",
+    "splits.csv": "24b3b071430a00762acd13e087470daefa787569f1197b7727afb95a1f9e04c2",
+    "parents_final.csv": "4efe70b7fd64bf6c5cdf6f26bf51def332a698d706350582aa16b212653e914a",
+    "features_morgan.csv": "ca4b4168a36b008c95395a7951511e16677b05e6b966cffdbbcb94e4810b4b3c",
+    "features_rdkit_path.csv": "5e002c88c435a5400456a3882c6d65a12df1bbdc1072d24f7ed63e72ec5e278c"
+  },
+  "no_models_trained": true,
+  "no_predictions_generated": true,
+  "readonly_analysis": true
+}
