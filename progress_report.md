@@ -841,10 +841,58 @@ The project is ready for Step 9 (model training). The remaining work:
   `fold_metadata.csv`, `roc_curves.png`, `pr_curves.png`, `reliability_diagrams.png`,
   `representation_benchmark_report.md`, `run_config.json`, and `checkpoints/`.
 
+### Step 9.10 - Selection-aware validation, threshold optimization & robustness
+- **Purpose:** Evaluate the full 36-pipeline selection procedure (6 representations
+  x 3 families x 2 configs) without outer-validation leakage, optimize screening
+  thresholds for 90% sensitivity using cross-fitted Platt probabilities, and
+  quantify errors, applicability domain, uncertainty, and calibration on the
+  development cohort (`n = 628`).
+- **Selection & Reuse Accounting:**
+  - Validated and reused `13,500` candidate inner-fold fits from Step 9.9
+    (`step99/inner_config_scores.csv`, SHA-256 and package-version checked).
+  - Global winner per outer fold chosen purely by `argmax(mean_inner_fold_auroc)`
+    across all 36 candidates (tie-break lowest `rep_rank, family_rank, config_index`).
+  - Newly executed `375` selected inner OOF fits + `75` independent outer refits
+    (`450` model fits, `0` failed) + `375` cross-fitted Platt + `75/75` converged
+    final Platt fits (`448.1` s elapsed, `runtime_fit_override` `rf/et n_jobs=1, lgbm n_jobs=4`).
+  - `ecfp4_desc + et` (`ET_0`/`ET_1`) selected most often: `16/25` (64%) `cv_random`,
+    `17/25` (68%) `cv_scaffold`, `15/25` (60%) `cv_cluster`.
+- **Selection-Aware Results (Platt OOF, mean +/- SD across 5 seeds 42-46):**
+  - `cv_random`: AUROC `0.7553 +/- 0.0128`, AUPRC `0.8376 +/- 0.0102`, Brier `0.1814`, ECE `0.0427`;
+    - `@0.50`: Sens `0.8936 +/- 0.0153`, Spec `0.4382 +/- 0.0172`, MCC `0.3808`.
+    - `@T90%` (inner thr `0.492`): Sens `0.9000 +/- 0.0113`, Spec `0.4236 +/- 0.0168`, MCC `0.3770`.
+  - `cv_scaffold`: AUROC `0.7333 +/- 0.0094`, AUPRC `0.8167 +/- 0.0060`, Brier `0.1885`, ECE `0.0301`;
+    - `@0.50`: Sens `0.9025 +/- 0.0061`, Spec `0.3745 +/- 0.0229`, MCC `0.3337`.
+    - `@T90%` (inner thr `0.495`): Sens `0.9074 +/- 0.0063`, Spec `0.3736 +/- 0.0264`, MCC `0.3409`.
+  - `cv_cluster`: AUROC `0.6720 +/- 0.0153`, AUPRC `0.7663 +/- 0.0189`, Brier `0.2058`, ECE `0.0503`;
+    - `@0.50`: Sens `0.9059 +/- 0.0230`, Spec `0.3191 +/- 0.0202`, MCC `0.2849`.
+    - `@T90%` (inner thr `0.502`): Sens `0.8985 +/- 0.0264`, Spec `0.3182 +/- 0.0320`, MCC `0.2719`.
+  - Trade-off targets (`85%, 90%, 95%, 98%`) tracked monotonically (`T85%` spec `0.511/0.443/0.396`, `T95%` spec `0.318/0.286/0.227`, `T98%` spec `0.226/0.195/0.146`).
+- **Robustness, AD & Error Findings:**
+  - Selection-aware AUROC is ~`0.012-0.019` below Step 9.9's post-hoc `ecfp4_desc + et`
+    because ~32-40% of folds select alternative pipelines from fold-level inner variance.
+  - Errors concentrate in `diagnostic_agent=True` (`10` drugs: `76-90%` error),
+    `is_new_v2=True` (`94` drugs: `53-57%` error), and `cluster_singleton` (`304` drugs: `33-34%` error).
+  - Applicability domain (training-only ECFP4 Tanimoto): error drops monotonically
+    with similarity in random/scaffold (`38.4%` at `<0.25` to `14.7%/11.1%` at `>=0.60`);
+    cross-seed probability SD (`Q4` vs `Q1`) tracks higher error across all schemes
+    (`37.6%` vs `19.1%` random; `41.9%` vs `19.0%` scaffold; `36.6%` vs `23.7%` cluster).
+  - Development-cohort validation only (not external or clinical validation;
+    no patient-level DILI claims; locked-test and temporal-holdout untouched).
+- **Testing:** `tests/test_step910.py` `9 passed` (`-W error`); full suite `547 passed` (`-W error`).
+- **Artifacts (`data/processed/step910/`):**
+  `selected_pipelines.csv`, `selection_frequency.csv`, `inner_oof_predictions.csv`,
+  `predictions_outer.csv`, `fold_metrics.csv`, `seed_metrics.csv`, `metrics_seedagg.csv`,
+  `threshold_tradeoff_summary.csv`, `error_analysis_compounds.csv`,
+  `error_analysis_summary.csv`, `applicability_domain_summary.csv`,
+  `uncertainty_summary.csv`, `calibration_diagnostics.csv`, `reliability_bins.csv`,
+  `reliability_diagrams.png`, `threshold_tradeoff.png`, `ad_uncertainty.png`,
+  `step910_report.md`, `run_config.json`, and `checkpoints/`.
+
 ### Data integrity
 - splits.csv SHA-256 unchanged (24b3b071...). All feature matrices,
-  parents_final.csv, and prior step outputs (Steps 9.4-9.8) verified unchanged.
-- 538 tests passing with -W error.
+  parents_final.csv, and prior step outputs (Steps 9.4-9.9) verified unchanged.
+- 547 tests passing with -W error.
 
 ### Next (pending approval)
-- Await explicit authorization before any next stage (e.g., Step 9.10 or Step 10 locked-test evaluation).
+- Await explicit authorization before any next stage (e.g., Step 9.11 or Step 10 locked-test evaluation).
