@@ -915,10 +915,19 @@ The project is ready for Step 9 (model training). The remaining work:
   `locked_test_reliability_bins.csv`, `locked_test_ad_summary.csv`,
   `locked_test_subgroup_errors.csv`, `step911_diagnostics.png`, `step911_report.md`, `run_config.json`.
 
+### Step 9.12 - Independent temporal/new-drug evaluation & complete research history
+- **Purpose:** Evaluate the frozen `ecfp4_desc + et (ET_0)` architecture on the `temporal_test` new-drug holdout (`n = 123`, `is_new_v2=True`) without training leakage, and consolidate the complete Steps 0–9.12 methodology and results in `docs/COMPLETE_TRAINING_AND_TESTING_HISTORY.md`.
+- **Protocol Correction & Freeze:** Because `94` of `123` `temporal_test` drugs belonged to Step 9.11's `628`-drug `dev` set (`29` belonged to `locked_test`), Step 9.11 weights were NOT reused. Froze `data/processed/step912/frozen_temporal_protocol.json` (SHA-256 `da8fa1dd...`) and retrained strictly on `temporal_train` (`n = 661`, `464` pos / `197` neg, `70.20%` pos) using `cv_temporal_s42` 5-fold `g_lock` OOF (`AUROC raw 0.7470`, `crossfit_platt 0.7409`, `thr_s90 = 0.5471`, `ad_cutoff_p10 = 0.2449`, `2,149` features).
+- **Temporal-Holdout Results (`n = 123`: 45 pos, 78 neg, `36.59%` pos):**
+  - `AUROC = 0.6214` (`[0.5197, 0.7143]`), `AUPRC = 0.4775` (`[0.3907, 0.6075]`), `Brier = 0.3603`, `LogLoss = 0.9889`, `ECE = 0.3669`, `slope = 0.5652`, `intercept = -1.2407`.
+  - `@T90% (0.5471)`: `TP=42, FP=64, TN=14, FN=3`; `Sens = 0.9333`, `Spec = 0.1795`, `Prec = 0.3962`, `F1 = 0.5563`, `MCC = 0.1575`, `BalAcc = 0.5564`, `Acc = 0.4553`.
+  - **AD & Subgroup summary:** `in_ad_p10_true` (`n=83`, 67.5%): `AUROC=0.5952`; `in_ad_p10_false` (`n=40`, 32.5%): `AUROC=0.6775`. Disclosed `29` drugs overlapping Step 9.11 `locked_test` (`AUROC=0.6471`) vs `94` (`AUROC=0.6130`).
+- **Testing & History:** `tests/test_step912.py` `5 passed` (`-W error`). Full historical synthesis written to `docs/COMPLETE_TRAINING_AND_TESTING_HISTORY.md`.
+
 ### Data integrity
 - splits.csv SHA-256 unchanged (24b3b071...). All feature matrices,
-  parents_final.csv, and prior step outputs (Steps 9.4-9.10) verified unchanged.
-- Temporal holdout (`n = 123`) and ambiguous drugs (`n = 306`) remain untouched.
+  parents_final.csv, and prior step outputs (Steps 9.4-9.11) verified unchanged.
+- Ambiguous drugs (`n = 306`) remain untouched.
 
 ### Next (pending approval)
-- Await explicit authorization before Step 9.12 / Step 11 (new-drug `is_new_v2` holdout evaluation).
+- Step 9.12 and complete historical documentation finished; awaiting explicit authorization before any further stage.
