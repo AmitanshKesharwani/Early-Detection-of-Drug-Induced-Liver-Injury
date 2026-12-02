@@ -889,10 +889,36 @@ The project is ready for Step 9 (model training). The remaining work:
   `reliability_diagrams.png`, `threshold_tradeoff.png`, `ad_uncertainty.png`,
   `step910_report.md`, `run_config.json`, and `checkpoints/`.
 
+### Step 9.11 - Protocol freeze, final development model & locked-test evaluation
+- **Purpose:** Freeze the final modelling and evaluation protocol using development data only (`n = 628`), fit and serialize the final development model/calibrator/thresholds, and perform one independent evaluation on the locked test (`n = 156`) while keeping temporal/new-drug holdout (`n = 123`) and ambiguous drugs (`n = 306`) untouched.
+- **Phase 1 (Protocol Freeze, dev-only):**
+  - Selected `ecfp4_desc + et (ET_0)` across all 36 candidates via highest grand mean inner-fold AUROC across all 75 dev outer folds (`0.724639 ± 0.036881`; also #1 in each scheme: `cv_random=0.759905`, `cv_scaffold=0.727918`, `cv_cluster=0.686094`).
+  - Documented 4-layer prediction provenance and froze `data/processed/step911/frozen_protocol.json` (SHA-256 `e2ed338cb3c687e15315573953912572807258d76810329353a031dea4c7312e`) prior to any locked-test access.
+- **Phase 2 (Final Dev Model, Calibration & Thresholds on `n = 628`):**
+  - Generated 628 unbiased OOF raw scores via 5-fold `g_lock` `StratifiedGroupKFold(seed=42)` (`dev_oof_auroc_raw=0.6916`, `crossfit_platt=0.6880`, `Brier=0.2009`).
+  - Froze primary `T90%` threshold `0.5012` (dev OOF Sens `0.9020`, Spec `0.3045`) and training-only ECFP4 Tanimoto AD cutoff (`p10=0.2321`).
+  - Fitted final Platt calibrator (`coef=1.1619`, `intercept=-0.1636`, `converged=True`) on all 628 OOF scores and final `RepresentationPreprocessor + ET_0` (`2,265 -> 2,166` features) on all 628 dev drugs (`final_dev_model.joblib`, SHA-256 `832f67e3...`).
+- **Phase 3 (Single Independent Locked-Test Evaluation, `n = 156`: 101 pos, 55 neg):**
+  - **Discrimination & calibration (2,000-replicate stratified bootstrap 95% CIs):**
+    - `AUROC = 0.6895` (`[0.6041, 0.7753]`), `AUPRC = 0.7953` (`[0.7344, 0.8579]`)
+    - `Brier = 0.2063` (`[0.1831, 0.2289]`), `LogLoss = 0.6026` (`[0.5458, 0.6581]`), `ECE (10 bins) = 0.0646` (`[0.0575, 0.1448]`), `slope = 0.8529`, `intercept = -0.0941`.
+  - **Operating points (frozen dev thresholds):**
+    - `@T90% (0.5012)` & `@0.5000`: `TP=95, FP=39, TN=16, FN=6`; `Sens=0.9406`, `Spec=0.2909`, `Prec=0.7090`, `F1=0.8085`, `MCC=0.3178`, `BalAcc=0.6158`, `Acc=0.7115`.
+    - `@T85% (0.5621)`: `Sens=0.8713`, `Spec=0.3455`, `MCC=0.2564`; `@T95% (0.4308)`: `Sens=0.9703`, `Spec=0.2000`; `@T98% (0.3569)`: `Sens=0.9802`, `Spec=0.0727`.
+  - **AD & Subgroup findings:** `in_ad_p10_true` (`n=128`, 82.1%): `AUROC=0.7027`; `in_ad_p10_false` (`n=28`, 17.9%): `AUROC=0.6438`. Subgroup split: `is_new_v2=False` (`n=127`) `AUROC=0.7510` (`err@T90%=0.2283`) vs `is_new_v2=True` (`n=29`) `AUROC=0.4706` (`err@T90%=0.5517`).
+- **Testing:** `tests/test_step911.py` `8 passed` (`-W error`).
+- **Artifacts (`data/processed/step911/`):**
+  `frozen_protocol.json`, `frozen_protocol.md`, `frozen_protocol_manifest_sha256.txt`,
+  `candidate_ranking_dev.csv`, `dev_oof_calibration_predictions.csv`,
+  `final_dev_model.joblib`, `final_model_bundle_sha256.txt`, `final_model_metadata.json`,
+  `locked_test_predictions.csv`, `locked_test_metrics.csv`, `locked_test_operating_points.csv`,
+  `locked_test_reliability_bins.csv`, `locked_test_ad_summary.csv`,
+  `locked_test_subgroup_errors.csv`, `step911_diagnostics.png`, `step911_report.md`, `run_config.json`.
+
 ### Data integrity
 - splits.csv SHA-256 unchanged (24b3b071...). All feature matrices,
-  parents_final.csv, and prior step outputs (Steps 9.4-9.9) verified unchanged.
-- 547 tests passing with -W error.
+  parents_final.csv, and prior step outputs (Steps 9.4-9.10) verified unchanged.
+- Temporal holdout (`n = 123`) and ambiguous drugs (`n = 306`) remain untouched.
 
 ### Next (pending approval)
-- Await explicit authorization before any next stage (e.g., Step 9.11 or Step 10 locked-test evaluation).
+- Await explicit authorization before Step 9.12 / Step 11 (new-drug `is_new_v2` holdout evaluation).
