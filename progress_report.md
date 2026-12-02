@@ -924,10 +924,21 @@ The project is ready for Step 9 (model training). The remaining work:
   - **AD & Subgroup summary:** `in_ad_p10_true` (`n=83`, 67.5%): `AUROC=0.5952`; `in_ad_p10_false` (`n=40`, 32.5%): `AUROC=0.6775`. Disclosed `29` drugs overlapping Step 9.11 `locked_test` (`AUROC=0.6471`) vs `94` (`AUROC=0.6130`).
 - **Testing & History:** `tests/test_step912.py` `5 passed` (`-W error`). Full historical synthesis written to `docs/COMPLETE_TRAINING_AND_TESTING_HISTORY.md`.
 
+### Step 10 - Class-imbalance & resampling benchmark (`temporal_train` only)
+- **Purpose:** Determine whether class weighting or fold-local resampling improves class discrimination or sensitivity/specificity balance on `temporal_train` (`n = 661`, `464` pos / `197` neg) without touching `temporal_test` (`n = 123`) or `ambiguous` (`n = 306`).
+- **Design:** `5` candidates (`A_baseline`, `B_balanced`, `C_balanced_subsample`, `D_undersample`, `E_oversample`) × `5` frozen `cv_temporal_s42..s46` (`g_lock`) seeds × `5` outer × `5` inner folds (`750` `ET_0` fits, `100%` converged Platt fits). Note: `C_balanced_subsample` is identical to `B_balanced` because `ET_0` uses `bootstrap=False`.
+- **Results (5-seed calibrated outer OOF, mean ± SD):**
+  - `A_baseline`: `AUROC = 0.7583 ± 0.0084`, `AUPRC = 0.8620 ± 0.0110`, `Brier = 0.1711`, `ECE = 0.0434`, `Sens@0.50 = 0.9259`, `Spec@0.50 = 0.3381`, `MCC@0.50 = 0.3356` (`@T90%`: Sens `0.8987`, Spec `0.4102`, MCC `0.3578`).
+  - `B_balanced` / `C_balanced_subsample`: `AUROC = 0.7540 ± 0.0091` (`-0.0043`, `0/5` seeds improved), `AUPRC = 0.8584`, `Brier = 0.1724`, `Spec@0.50 = 0.3452` (`+0.0071`, `4/5` seeds), `MCC@0.50 = 0.3346` (`-0.0010`, `2/5` seeds).
+  - `D_undersample`: `AUROC = 0.7406 ± 0.0106` (`-0.0177`, `0/5` seeds), `MCC@0.50 = 0.2937` (`-0.0419`, `0/5` seeds).
+  - `E_oversample`: `AUROC = 0.7526 ± 0.0091` (`-0.0058`, `1/5` seeds), `MCC@0.50 = 0.3315` (`-0.0041`, `1/5` seeds).
+- **Conclusion:** Class weighting and random resampling did not reliably improve over `A_baseline`; unweighted `ET_0` remains preferred.
+- **Testing & Artifacts (`data/processed/step10/`):** `tests/test_step10.py` `6 passed` (`-W error`). Added Step 10 to `docs/COMPLETE_TRAINING_AND_TESTING_HISTORY.md`.
+
 ### Data integrity
 - splits.csv SHA-256 unchanged (24b3b071...). All feature matrices,
-  parents_final.csv, and prior step outputs (Steps 9.4-9.11) verified unchanged.
-- Ambiguous drugs (`n = 306`) remain untouched.
+  parents_final.csv, and prior step outputs (Steps 9.4-9.12) verified unchanged.
+- Temporal test (`n = 123`) and ambiguous drugs (`n = 306`) were never accessed in Step 10.
 
 ### Next (pending approval)
-- Step 9.12 and complete historical documentation finished; awaiting explicit authorization before any further stage.
+- Stopped after Step 10 as instructed; awaiting explicit authorization before any further stage.

@@ -148,8 +148,18 @@ Predicting DILI from chemical structure faces three structural challenges that s
 - **Motivation & Protocol Correction:** Evaluate generalization to newer drugs (`temporal_role == "temporal_test"`, `n = 123`, `36.6%` positive) relative to older drugs (`temporal_train`, `n = 661`, `70.2%` positive). Because `94` of the `123` `temporal_test` drugs belonged to Step 9.11's `628`-drug `dev` set, reusing Step 9.11 weights would leak `76.4%` of the test set. Step 9.12 therefore froze the **architecture and protocol** (`ecfp4_desc + et + ET_0`, `RepresentationPreprocessor`, `cv_temporal_s42` 5-fold `g_lock` OOF `cross_fit_platt`, `T90%` rule, `p10` AD cutoff) in `frozen_temporal_protocol.json` (SHA-256 `da8fa1dd...`) and retrained exclusively on `temporal_train` (`n = 661`; `2,149` features, `thr_s90 = 0.5471`, `ad_cutoff_p10 = 0.2449`) before scoring `temporal_test` (`n = 123`) once. Disclosed that `29` of `123` were previously evaluated in Step 9.11 `locked_test` (`n = 156`), while `0` entered `temporal_train`.
 - **Temporal-Holdout Results (`n = 123`: 45 pos, 78 neg):**
   - `AUROC = 0.6214` (`95% CI [0.5197, 0.7143]`), `AUPRC = 0.4775` (`[0.3907, 0.6075]`, vs `0.3659` prevalence).
-  - `Brier = 0.3603`, `LogLoss = 0.9889`, `ECE = 0.3669`, `slope = 0.5652`, `intercept = -1.2407` (reflecting the `-33.6` percentage point prior shift from `70.2%` training to `36.6%` test).
+  - `Brier = 0.3603`, `LogLoss = 0.9889`, `ECE = 0.3669`, `slope = 0.5652`, `intercept = -1.2407` (reflecting the `-33.6` pp prior shift from `70.2%` training to `36.6%` test).
   - `@T90% (0.5471)`: `TP=42, FP=64, TN=14, FN=3` → `Sens = 0.9333`, `Spec = 0.1795`, `Prec = 0.3962`, `F1 = 0.5563`, `MCC = 0.1575`, `BalAcc = 0.5564`, `Acc = 0.4553`.
+
+### Step 10 — Class-Imbalance & Distribution-Shift Benchmark (`temporal_train` Only)
+- **Starting problem / Motivation:** Step 9.12 highlighted low specificity (`0.2909` locked test; `0.1795` temporal holdout) alongside class imbalance in `temporal_train` (`70.20%` positive: `464` pos vs `197` neg). Step 10 tested whether class weighting or fold-local resampling improves class discrimination and sensitivity/specificity balance without touching `temporal_test` (`n = 123`).
+- **Method & Leakage Controls:** Evaluated five controlled variants of the frozen `ecfp4_desc + et (ET_0)` pipeline across all five `cv_temporal_s42..s46` (`g_lock`) seeds (`5` outer × `5` inner `StratifiedGroupKFold` folds = `750` `ET_0` fits, `100%` converged Platt fits). Preprocessing (`RepresentationPreprocessor`) and resampling (`D_undersample`, `E_oversample`) were fitted strictly inside each training fold; validation folds were never resampled or used for threshold selection (`thr_s90`, `thr_s85`, `thr_bal_acc`, `thr_mcc`, `thr_050`).
+- **Results (5-seed mean ± SD on `temporal_train` OOF):**
+  - `A_baseline` (unweighted): **`AUROC 0.7583 ± 0.0084`**, **`AUPRC 0.8620 ± 0.0110`**, `Brier 0.1711`, `ECE 0.0434`, `Sens@0.50 0.9259`, `Spec@0.50 0.3381`, `MCC@0.50 0.3356`.
+  - `B_balanced` & `C_balanced_subsample` (identical because `ET_0` sets `bootstrap=False`): `AUROC 0.7540 ± 0.0091` (`-0.0043`, `0/5` seeds improved), `AUPRC 0.8584` (`-0.0035`, `1/5` seeds), `Spec@0.50 0.3452` (`+0.0071`, `4/5` seeds), `MCC@0.50 0.3346` (`-0.0010`, `2/5` seeds).
+  - `D_undersample`: `AUROC 0.7406 ± 0.0106` (`-0.0177`, `0/5` seeds), `MCC@0.50 0.2937` (`-0.0419`, `0/5` seeds).
+  - `E_oversample`: `AUROC 0.7526 ± 0.0091` (`-0.0058`, `1/5` seeds), `MCC@0.50 0.3315` (`-0.0041`, `1/5` seeds).
+- **Decision & Interpretation:** Class weighting and random resampling did not demonstrate a reliable improvement over `A_baseline`; unweighted `ET_0` remains preferred, and operating-point trade-offs (`T85%`, `max_mcc`, `max_bal_acc`) are better controlled via calibrated threshold selection. No Step 10 candidate was evaluated on `temporal_test`.
 
 ---
 
