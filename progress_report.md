@@ -797,11 +797,54 @@ The project is ready for Step 9 (model training). The remaining work:
   `pr_curves.png`, `reliability_diagrams.png`, `model_comparison_report.md`,
   `run_config.json`, and `checkpoints/`.
 
+### Step 9.9 - Molecular representation benchmark (6 representations x 3 families)
+- **Purpose:** Evaluate whether alternative molecular representations improve
+  DILI prediction over the incumbent RDKit Path fingerprint across random,
+  scaffold, and cluster generalization on the development cohort (`n = 628`).
+- **Representations (`data/processed/step99/features/`, dev-only from `smiles_model`):**
+  1. `rdkit_path`: 2,048-bit RDKit Path FP (`GetRDKitFPGenerator`, `minPath=1, maxPath=7, numBitsPerFeature=2, countSimulation=False`); byte-identical SHA-256 (`5e002c88...`) to `features_rdkit_path.csv`.
+  2. `ecfp4`: 2,048-bit Morgan FP (`radius=2, chirality=False`).
+  3. `ecfp6`: 2,048-bit Morgan FP (`radius=3, chirality=False`); byte-identical SHA-256 (`e44f06aa...`) to `features_ecfp6.csv`.
+  4. `maccs`: 167-bit RDKit MACCS keys (`GenMACCSKeys`; bit 0 always 0).
+  5. `descriptors`: 217 RDKit molecular descriptors (`Descriptors.CalcMolDescriptors`; 0 raw NaNs/infs/failures across 628 dev drugs).
+  6. `ecfp4_desc`: Concatenated `ecfp4` (2,048 bits) + `descriptors` (217 cols) = 2,265 cols.
+- **Preprocessing & Models:**
+  - Fold-local `RepresentationPreprocessor`: median imputation on descriptor columns
+    only + `TrainFitColumnSelector` fitted strictly inside training folds (binary
+    FP bits remain unscaled and untouched).
+  - Three prioritized families (2 configs each = 6 configs/rep): `lgbm` (`LGBM_0`
+    exact `LGBM_PARAMS`, `LGBM_1` depth=4/leaves=15/300 trees/colsample=0.4/L2=10),
+    `rf` (`RF_0` unweighted sqrt, `RF_1` balanced sqrt), and `et` (`ET_0` unweighted
+    sqrt, `ET_1` balanced sqrt).
+  - Pure `argmax(mean_inner_fold_auroc)` within-family selection (tie-break lowest
+    `config_index`) + leakage-safe Platt calibration on inner OOF probs (`eps=1e-6`).
+  - Runtime parallelism note: initial run (`task-981`) hit `sklearn/utils/parallel.py`
+    warning overhead on continuous descriptors (`n_jobs=-1`); resumed cleanly with
+    `runtime_fit_override` (`rf/et n_jobs=1, lgbm n_jobs=4`) for zero-warning execution.
+- **Execution & Testing:**
+  - `13,500 / 13,500` inner fits + `1,350 / 1,350` outer refits + `1,350 / 1,350`
+    converged Platt fits (`0` failed fits); resumed run elapsed `1,542.4` s (`resumed_folds = 2` in resumed phase after `357` prior checkpoints).
+  - `tests/test_step99.py`: `10 passed` (`-W error`). Full suite: `538 passed` (`-W error`).
+- **Key Results (Platt-calibrated OOF AUROC, mean +/- SD across 5 seeds 42-46):**
+  - **Best overall representation x family (`ecfp4_desc + et`):**
+    - `cv_random`: `0.7710 +/- 0.0073` (AUPRC `0.8461`, Brier `0.1761`, ECE `0.0425`, MCC `0.4146`); vs 9.6.5 Path+LGBM `+0.0363` (`5/5` seeds); vs 9.8 Path+ET `+0.0211` (`5/5` seeds).
+    - `cv_scaffold`: `0.7458 +/- 0.0088` (AUPRC `0.8255`, Brier `0.1845`, ECE `0.0343`, MCC `0.3501`); vs 9.6.5 Path+LGBM `+0.0336` (`5/5` seeds); vs 9.8 Path+ET `+0.0248` (`5/5` seeds).
+    - `cv_cluster`: `0.6915 +/- 0.0124` (AUPRC `0.7753`, Brier `0.2008`, ECE `0.0419`, MCC `0.2987`); vs 9.6.5 Path+LGBM `+0.0190` (`5/5` seeds); vs 9.8 Path+ET `+0.0145` (`4/5` seeds).
+  - Strong representation x model interaction: `lgbm` degraded on sparse `ecfp4`/`ecfp6`/`descriptors` (`0.6007-0.6231` cluster), whereas `et` gained substantially from combining `ecfp4 + descriptors` across all three split schemes.
+  - Development benchmark only (no statistical significance claimed from 5 seeds;
+    not an external validation or clinical DILI risk validation; locked-test and
+    temporal-holdout sets remain untouched).
+- **Artifacts (`data/processed/step99/`):**
+  `features/`, `predictions_representation_benchmark.csv`, `inner_config_scores.csv`,
+  `metrics_by_rep_model.csv`, `metrics_seedagg.csv`, `baseline_comparison.csv`,
+  `selection_frequency.csv`, `confusion_matrices.csv`, `reliability_bins.csv`,
+  `fold_metadata.csv`, `roc_curves.png`, `pr_curves.png`, `reliability_diagrams.png`,
+  `representation_benchmark_report.md`, `run_config.json`, and `checkpoints/`.
+
 ### Data integrity
 - splits.csv SHA-256 unchanged (24b3b071...). All feature matrices,
-  parents_final.csv, and prior step outputs (Steps 9.4-9.7) verified unchanged.
-- 528 tests passing with -W error.
+  parents_final.csv, and prior step outputs (Steps 9.4-9.8) verified unchanged.
+- 538 tests passing with -W error.
 
 ### Next (pending approval)
-- Await explicit authorization before any next modeling/representation stage
-  or Step 10 locked-test evaluation.
+- Await explicit authorization before any next stage (e.g., Step 9.10 or Step 10 locked-test evaluation).
