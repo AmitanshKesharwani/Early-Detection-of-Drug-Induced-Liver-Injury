@@ -1,0 +1,53 @@
+ **final model**, **the dataset issues we uncovered**, and **the exact reasons behind each issue**.
+
+---
+
+### 1. How We Chose & Arrived at the Final Model (`ecfp4_desc + Extra Trees ET_0`)
+
+We did **not** guess the final model upfront—every switch was driven by controlled, leakage-free cross-validation on the `628` development drugs across three splits (`cv_random`, `cv_scaffold`, and the strictest structural novelty test, `cv_cluster`):
+
+1. **Started with a LightGBM baseline (`Step 9.4`, `E3`: ECFP4 + 217 RDKit descriptors):**
+   - Gave `0.7106` random / `0.6820` scaffold / `0.6362` cluster AUROC.
+   - **Why we didn't stop there:** Tuning LightGBM's hyperparameters (`Step 9.5`) actually *hurt* cluster AUROC (`0.6250`), showing that tuning LightGBM alone could not solve structural generalization.
+2. **Switched molecular fingerprints (`Step 9.6.3–9.6.5`):**
+   - We tested 4 new 2,048-bit fingerprints (`ECFP6`, `AtomPair`, `Topological Torsion`, `RDKit Path`) and found **RDKit Path (`E12`)** beat `E3` on `cv_cluster` (`0.6760` vs `0.6362`), and adding **Platt calibration** (`Step 9.6.5`) fixed its over-confident raw probabilities (`slope` improved from `0.34–0.37` to ~`1.0`).
+   - Tuning LightGBM on `E12` again failed to improve (`Step 9.7`: `0.6721` vs `0.6725`), proving the bottleneck wasn't LightGBM tuning.
+3. **Benchmarked 6 different model families (`Step 9.8B`):**
+   - On fixed `E12`, **Extra Trees (`et`)** and **Random Forest (`rf`)** consistently beat LightGBM, Logistic Regression, RBF SVM, and MLP (`et`: `0.7499` random, `0.7210` scaffold, `0.6770` cluster).
+4. **Crossed 6 representations × 3 tree families (`Step 9.9`, 36 candidates):**
+   - Testing `rdkit_path`, `ecfp4`, `ecfp6`, `maccs`, `descriptors`, and `ecfp4_desc` across `lgbm`, `rf`, and `et` revealed a strong match: **Extra Trees on `ecfp4_desc` (2,048 ECFP4 bits + 217 RDKit 2D descriptors)** jumped to **`0.7710` random / `0.7458` scaffold / `0.6915` cluster AUROC** (beating `Step 9.6.5` on `5/5` seeds in every scheme).
+   - *Why it worked:* ECFP4 captures local chemical substructures, RDKit descriptors capture whole-molecule properties (lipophilicity, size, polar surface area), and Extra Trees' randomized splits avoid overfitting sparse binary + continuous features (whereas LightGBM degraded on sparse `ecfp4`/`descriptors`).
+5. **Final selection rule (`Step 9.10–9.11`):**
+   - In `Step 9.10`, `ecfp4_desc + et` was selected most often (`48/75` outer folds) when every fold picked its own winner using inner CV only.
+   - In `Step 9.11`, before touching the locked test, we ranked all 36 candidates by **grand mean inner-CV AUROC across all 75 dev folds**. **`ecfp4_desc + et (ET_0)`** ranked **#1 overall (`0.7246`)** and **#1 in every single scheme individually**, so it was frozen as the final model.
+
+---
+
+### 2. Issues Found in the Dataset & Exact Reasons Behind Them
+
+#### Issue 1: Severe Class Imbalance & `-33.61` Percentage-Point Prevalence Shift
+- **What happened:** `temporal_train` (`n=661`) is **`70.20%` positive** (`464` pos / `197` neg), whereas `temporal_test` (`n=123`) is only **`36.59%` positive** (`45` pos / `78` neg). This caused severe probability over-prediction on `temporal_test` (`ECE` jumped from `0.0646` on `locked_test` to `0.3669` on `temporal_test`, `calibration_intercept = -1.2407`).
+- **Exact reasons (proven in `Step 10.1`):**
+  1. **Raw FDA DILIrank 2.0 `New` additions:** In the raw FDA spreadsheet (`version 2`, `1,336` rows), the `300` rows with `Comment == "New"` were mostly `Ambiguous` (`131`) or `vNo-DILI-concern` (`120`), leaving only `49/169` labeled positives (**`28.99%`**), compared with **`63.84%`** (`519/813`) for older `Unchanged + Revised` drugs (and all `49` `Revised` drugs were positive).
+  2. **Filtering amplified both rates:** Excluding `171` non-small-molecule drugs (biologics, polymers, radiotracers, inorganics) and `55` parents `> 1,000` Da disproportionately removed `vNo-DILI-concern` negatives (`103/171` scope exclusions and `27/55` heavy-MW drops were negative), pushing `temporal_train` up (`63.84% → 70.20%`) and `temporal_test` up (`28.99% → 36.59%`).
+
+#### Issue 2: `is_new_v2` Is Not a Verified Approval-Date Split
+- **What happened:** `Step 9.12` is a **DILIrank version-addition split**, not a verified drug-by-drug chronological split.
+- **Exact reason:** In `src/01_labels.py`, `is_new_v2 = (comment == "New")`. The raw FDA Excel file has **no approval-date column**, and the `40` final drugs whose DILIrank labels were `Revised` in v2.0 had `is_new_v2 = False` (kept in `temporal_train`).
+
+#### Issue 3: Orthogonal Split Overlap (`94` Dev + `29` Locked Test Inside `temporal_test`)
+- **What happened:** Step 9.11's `final_dev_model.joblib` (trained on `628` `dev` drugs) could **not** be used to evaluate `temporal_test` (`123` drugs).
+- **Exact reason:** `splits.csv` partitioned the `784` labeled drugs orthogonally: `94` of the `123` `temporal_test` drugs had `role="dev"` (meaning they were inside Step 9.11's training set!), and `29` had `role="locked_test"`. Retraining from scratch on `temporal_train` (`661` drugs) fixed this leakage cleanly.
+
+#### Issue 4: Low Specificity at High Sensitivity (`T90%`) & Class Weighting Didn't Fix It
+- **What happened:** At the `>=90%` sensitivity target (`T90%`), specificity was only **`0.2909`** on `locked_test` (`39` false positives / `55` negatives) and **`0.1795`** on `temporal_test` (`64` false positives / `78` negatives). Class weighting (`balanced`) and resampling (`Step 10`) did **not** beat unweighted `ET_0`.
+- **Exact reasons:**
+  1. **2D structure lacks biological context:** Chemical structure alone cannot see daily dose, systemic exposure, hepatic metabolism, or patient genetics—so safe drugs with similar scaffolds to hepatotoxins get high predicted scores.
+  2. **Conflicting-label structural analogues:** Several structurally very similar pairs have opposite DILI labels in DILIrank (e.g., `Sarecycline` [neg] vs `Minocycline` [pos] at Tanimoto `0.729`; `Rifamycin` [neg] vs `Rifampin` [pos] at `0.697`), directly causing false positives.
+  3. **Structural novelty (`cv_cluster` / out-of-AD):** `32.5%` of `temporal_test` drugs fell outside the training applicability domain (`p10`) vs `17.9%` in `locked_test`, lowering `AUROC` from `0.6895` (`locked_test`) to `0.6214` (`temporal_test`).
+  4. **Why balancing failed (`Step 10`):** Reweighting or duplicating/dropping training rows does not add new structural information; `ExtraTreesClassifier(bootstrap=False)` made `balanced_subsample` identical to `balanced`, and undersampling threw away valuable negative/positive chemical diversity (`AUROC` dropped `-0.0177`).
+
+#### Issue 5: Other Curated Data Hazards Caught Early
+- **354 Ambiguous drugs** (`306` after curation) had to be isolated so uncertain labels wouldn't corrupt binary training/testing.
+- **Stereoisomer label conflict:** `Amphetamine sulfate` (`1`) and `Dextroamphetamine sulfate` (`0`) shared the exact same parent connectivity key (`KWTSXDURSIMDCE`) and both had to be dropped.
+- **Tautomer & counterion traps:** RDKit tautomerization distorted `28%` of parents (e.g., hydroxamic acids → imidic acids) and was rejected; 4 salt drugs had counterions heavier than the active drug (`Fosfomycin tromethamine`, `Methenamine hippurate`, `Cysteamine bitartrate`, `Pyrantel pamoate`) and required manual parent overrides.
